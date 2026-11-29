@@ -1,0 +1,50 @@
+---
+/**
+ * Botones para compartir un artículo: compartir nativo (móvil), copiar enlace, WhatsApp y LinkedIn.
+ * Sin scripts de terceros ni cookies: son enlaces normales y un script propio mínimo.
+ */
+interface Props {
+  url: string;
+  titulo: string;
+}
+const { url, titulo } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(titulo);
+---
+
+<div class="compartir not-prose mx-auto mt-10 flex max-w-2xl flex-wrap items-center gap-2 border-t border-border pt-6" data-compartir data-url={url} data-titulo={titulo}>
+  <span class="mr-2 text-sm font-medium text-ink-muted">¿Te ha servido? Compártelo:</span>
+  <button type="button" class="btn-secondary min-h-11 text-sm" data-compartir-nativo hidden>Compartir</button>
+  <button type="button" class="btn-secondary min-h-11 text-sm" data-compartir-copiar>Copiar enlace</button>
+  <a class="btn-secondary min-h-11 text-sm" href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="btn-secondary min-h-11 text-sm" href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <span class="text-sm text-brand" role="status" aria-live="polite" data-compartir-estado></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compartir]').forEach((bloque) => {
+    const url = bloque.dataset.url ?? location.href;
+    const titulo = bloque.dataset.titulo ?? document.title;
+    const estado = bloque.querySelector<HTMLElement>('[data-compartir-estado]');
+    const aviso = (m: string) => {
+      if (!estado) return;
+      estado.textContent = m;
+      setTimeout(() => (estado.textContent = ''), 2500);
+    };
+    const nativo = bloque.querySelector<HTMLButtonElement>('[data-compartir-nativo]');
+    if (nativo && typeof navigator.share === 'function') {
+      nativo.hidden = false;
+      nativo.addEventListener('click', () => {
+        navigator.share({ title: titulo, url }).catch(() => {});
+      });
+    }
+    bloque.querySelector('[data-compartir-copiar]')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        aviso('Enlace copiado');
+      } catch {
+        aviso('No se ha podido copiar');
+      }
+    });
+  });
+</script>

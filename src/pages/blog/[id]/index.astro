@@ -14,6 +14,7 @@ import SeccionH2 from '../../../components/SeccionH2.astro';
 import { idH2Medio } from '../../../lib/cta-medio';
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import IndiceArticulo from '../../../components/IndiceArticulo.astro';
+import CompartirArticulo from '../../../components/CompartirArticulo.astro';
 import ListadoTarjetas from '../../../components/ListadoTarjetas.astro';
 import { TEMAS_MEDIBLES, VARIANTES_FINAL, ctaDeTema, variantePara } from '../../../config/cta.mjs';
 
@@ -113,6 +114,8 @@ const breadcrumbJsonLd = {
   </article>
   <IndiceArticulo headings={headings} lugar="lateral" />
   </div>
+
+  <CompartirArticulo url={url} titulo={title} />
 
   <div class="mx-auto mt-12 max-w-md">
     <NewsletterSignup compacta posicion="final" variante={varianteFinal} tema={temaCta} fraseTema={ctaDeTema(temaCta).boletin} />

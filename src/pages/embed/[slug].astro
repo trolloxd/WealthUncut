@@ -20,6 +20,7 @@ import AmortizacionHipotecaCalculator from '../../components/AmortizacionHipotec
 import AlquilerVsCompraCalculator from '../../components/AlquilerVsCompraCalculator';
 import PensionVsFundCalculator from '../../components/PensionVsFundCalculator';
 import SalaryCalculator from '../../components/SalaryCalculator';
+import FiniquitoCalculator from '../../components/FiniquitoCalculator';
 import HomeDepositCalculator from '../../components/HomeDepositCalculator';
 import IrpfRankingCalculator from '../../components/IrpfRankingCalculator';
 
@@ -58,6 +59,7 @@ const canonica = new URL(embed.href, SITE.url).href;
       {slug === 'alquilar-o-comprar-vivienda' && <AlquilerVsCompraCalculator client:load euriborInicial={euriborInicial} />}
       {slug === 'plan-pensiones-vs-fondo-indexado' && <PensionVsFundCalculator client:load />}
       {slug === 'calculadora-sueldo-neto' && <SalaryCalculator client:load />}
+      {slug === 'calculadora-finiquito' && <FiniquitoCalculator client:load />}
       {slug === 'ahorro-entrada-piso' && <HomeDepositCalculator client:load />}
       {slug === 'ranking-irpf-comunidades' && <IrpfRankingCalculator client:load />}
 

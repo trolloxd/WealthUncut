@@ -1,7 +1,7 @@
 ---
 termino: "Novación hipotecaria"
 titulo: "Qué es la novación de una hipoteca"
-description: "La novación es cambiar las condiciones de tu hipoteca con el mismo banco, por ejemplo el tipo de interés, el plazo o el diferencial, mediante un acuerdo ante notario."
+description: "La novación es cambiar las condiciones de tu hipoteca con el mismo banco (tipo de interés, plazo o diferencial) mediante un acuerdo ante notario."
 relacionados:
   - label: "Cambiar la hipoteca de variable a fija: costes y cálculo"
     href: "/blog/cambiar-hipoteca-variable-a-fija/"

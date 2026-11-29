@@ -1,7 +1,7 @@
 ---
 termino: "Base reguladora"
 titulo: "Qué es la base reguladora de una prestación"
-description: "La base reguladora es la cantidad, calculada con lo que has cotizado, sobre la que la Seguridad Social aplica un porcentaje para fijar cuánto cobras de una prestación."
+description: "La base reguladora es la cantidad, calculada con lo que has cotizado, sobre la que la Seguridad Social aplica un porcentaje para fijar tu prestación."
 relacionados:
   - label: "Calculadora de la baja laboral"
     href: "/herramientas/calculadora-baja-laboral/"

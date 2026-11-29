@@ -1,7 +1,7 @@
 ---
 termino: "Valor liquidativo"
 titulo: "Qué es el valor liquidativo"
-description: "El valor liquidativo es el precio de una participación de un fondo de inversión, y se calcula cada día hábil dividiendo su patrimonio entre el número de participaciones."
+description: "El valor liquidativo es el precio de una participación de un fondo de inversión: se calcula cada día hábil dividiendo su patrimonio entre las participaciones."
 relacionados:
   - label: "Qué es un fondo indexado (guía)"
     href: "/blog/que-es-un-fondo-indexado/"

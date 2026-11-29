@@ -16,6 +16,7 @@ export const EMBEDS = [
   { slug: 'plan-pensiones-vs-fondo-indexado', nombre: 'Plan de pensiones vs fondo indexado', href: '/herramientas/plan-pensiones-vs-fondo-indexado/', altura: 900 },
   { slug: 'calculadora-sueldo-neto', nombre: 'Calculadora de sueldo neto', href: '/herramientas/calculadora-sueldo-neto/', altura: 800 },
   { slug: 'ahorro-entrada-piso', nombre: '¿Cuánto ahorrar para la entrada de un piso?', href: '/herramientas/ahorro-entrada-piso/', altura: 760 },
+  { slug: 'calculadora-finiquito', nombre: 'Calculadora de finiquito', href: '/herramientas/calculadora-finiquito/', altura: 1100 },
   { slug: 'ranking-irpf-comunidades', nombre: '¿Dónde pagas menos IRPF?', href: '/herramientas/ranking-irpf-comunidades/', altura: 1000 },
 ] as const;
 
