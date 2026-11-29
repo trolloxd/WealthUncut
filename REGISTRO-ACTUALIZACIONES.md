@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-11-29
+- Verificado sin cambios: BCE (instantánea del 2026-11-29 ya en el repo), euríbor (2026-10, al día), IPC y cifras fiscales.
+- No pudo verificarse: `cuentas-remuneradas` (CRÍTICO) y `cuentas-historico` (20 días): HelpMyCash y Finect dan 404 en las páginas de producto y Raisin está bloqueado por el proxy; no hay dos fuentes independientes. `fondos-indexados` (59 días) y `catalogo-carteras` (62 días): sin fuente accesible para el TER. No se toca ningún dato.
+- Solo informar: `mercados-edicion` y `newsletter-semanal` (última 2026-11-08) siguen vencidas; `cola-articulos` con 2 programados.
+- Pendiente de David: cuentas, fondos y catálogo de carteras (revisar con navegador); revisar las rutinas de mercados y newsletter; `keywords-search-console`.
+- Estado del registro al terminar: VENCIDO (cuentas-remuneradas CRÍTICO, cuentas-historico, fondos-indexados, catalogo-carteras); POR VENCER (cola-articulos).
+
 ## 2026-11-28
 - Actualizado: `bce-otras-series` (y BCE tipo/euro-dólar): instantánea del BCE del 2026-11-28 (`src/data/mercados/2026-11-28.json`; facilidad de depósito 2,50 %, €STR 2,445 y bonos a 2 y 10 años del 26/11). Commit `Datos: BCE del 2026-11-28`.
 - No pudo verificarse: `cuentas-remuneradas` y `cuentas-historico` (19 días, CRÍTICO): HelpMyCash y Finect dan 404 en las páginas de producto y Raisin está bloqueado por el proxy; no hay dos fuentes independientes. `fondos-indexados` (58 días) y `catalogo-carteras` (61 días): sin fuente accesible para el TER. No se toca ningún dato.
