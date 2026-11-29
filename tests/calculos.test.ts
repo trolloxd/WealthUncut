@@ -158,3 +158,24 @@ test('reducción del alquiler del RDL 29/2026: más rebaja o renta bajo índice,
   assert.ok(subidas[0] < R.nuevoContratoSinSubida);
   assert.equal(R.fechaCorteContratos, '2026-12-01');
 });
+
+// Finiquito: mismo ejemplo que la guía (1.500 € al mes en 14 pagas, baja el 20-03-2027 con 20 días del mes sin cobrar).
+test('finiquito: coincide con el ejemplo de la guía y con los casos límite', async () => {
+  const { calcularFiniquito } = await import('../src/lib/calculos/finiquito.ts');
+  const base = { salarioAnual: 21000, pagas: 'dos_extras' as const, devengo: 'anual' as const, inicio: '2022-03-01', fin: '2027-03-20', diasMes: 20, vacacionesAnuales: 30, vacacionesDisfrutadas: 0 };
+  const r = calcularFiniquito(base);
+  cerca(r.diasTrabajados, 1000); // 1.500 / 30 x 20
+  cerca(r.vacacionesDevengadas, (30 * 79) / 365, 0.0001);
+  cerca(r.vacaciones, ((30 * 79) / 365) * 50);
+  cerca(r.pagasExtra, (2 * 1500 * 79) / 365);
+  cerca(r.total, 1000 + ((30 * 79) / 365) * 50 + (2 * 1500 * 79) / 365);
+  // Por semestres, baja el 31-10-2026: solo la paga de diciembre, 123 de 184 días.
+  const s = calcularFiniquito({ ...base, devengo: 'semestral', fin: '2026-10-31', diasMes: 30 });
+  cerca(s.fraccionPaga, 123 / 184, 0.0001);
+  cerca(s.pagasExtra, 1500 * (123 / 184));
+  // Prorrateadas: no hay paga extra; si ya cogió más vacaciones de las devengadas no resta.
+  const pr = calcularFiniquito({ ...base, salarioAnual: 24000, pagas: 'prorrateadas', vacacionesDisfrutadas: 30, diasMes: 15 });
+  cerca(pr.pagasExtra, 0);
+  cerca(pr.vacaciones, 0);
+  cerca(pr.diasTrabajados, 1000); // 2.000 / 30 x 15
+});

@@ -167,6 +167,12 @@ export const TOOLS = [
     tags: ['empleo', 'ahorro', 'calculadoras'],
   },
   {
+    href: '/herramientas/calculadora-finiquito/',
+    name: 'Calculadora de finiquito',
+    description: 'Días del último mes, vacaciones no disfrutadas y pagas extra: cuánto te deben al terminar el contrato.',
+    tags: ['empleo', 'ahorro', 'calculadoras'],
+  },
+  {
     href: '/herramientas/calculadora-factura-autonomo/',
     name: 'Factura de autónomo: IVA y retención',
     description: 'El total de una factura con IVA y retención y cuánto debes apartar para Hacienda.',

@@ -18,6 +18,7 @@ export const GUIA_DE_HERRAMIENTA: Record<string, string> = {
   'comparador-fondos-indexados': 'que-es-un-fondo-indexado',
   'calculadora-cuota-autonomos': 'cuota-autonomos-2026-tramos',
   'calculadora-indemnizacion-despido': 'indemnizacion-despido-como-se-calcula',
+  'calculadora-finiquito': 'finiquito-como-se-calcula',
   'calculadora-factura-autonomo': 'como-hacer-factura-autonomo',
   'calculadora-prestamo-tae': 'prestamo-personal-tin-tae-intereses',
   'calculadora-revision-hipoteca': 'revision-hipoteca-euribor-cuanto-sube',

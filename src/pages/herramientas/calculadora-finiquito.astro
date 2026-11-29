@@ -1,0 +1,77 @@
+---
+import { BotonCompartir } from '../../components/CalculatorUI';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ArticleLink from '../../components/ArticleLink.astro';
+import FiniquitoCalculator from '../../components/FiniquitoCalculator';
+---
+
+<ToolLayout
+  title="Calculadora de finiquito 2026: días, vacaciones y pagas"
+  name="Calculadora de finiquito"
+  description="Calcula tu finiquito: días trabajados del último mes, vacaciones no disfrutadas y parte proporcional de las pagas extra, con el método del Estatuto de los Trabajadores."
+  pubDate={new Date('2026-11-29')}
+  sources={[
+    { label: 'BOE: Estatuto de los Trabajadores, arts. 31, 38 y 49.2', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430' },
+  ]}
+  faqs={[
+    {
+      pregunta: '¿Qué incluye el finiquito?',
+      respuesta: 'El salario de los días trabajados del último mes que no se han pagado, las vacaciones generadas y no disfrutadas y la parte proporcional de las pagas extra si no las cobras prorrateadas. No incluye la indemnización por despido.',
+    },
+    {
+      pregunta: '¿Cómo se calculan las vacaciones no disfrutadas?',
+      respuesta: 'Se generan por días naturales del año en que acaba el contrato: con 30 días al año, 30 por los días transcurridos entre 365. A eso se resta lo ya disfrutado y cada día restante se paga a la paga mensual entre 30.',
+    },
+    {
+      pregunta: '¿El finiquito es lo mismo que la indemnización?',
+      respuesta: 'No. El finiquito liquida lo que ya has trabajado y se cobra siempre, sea cual sea el motivo. La indemnización compensa la pérdida del empleo y solo existe en algunos casos, como el despido improcedente o el fin de ciertos contratos temporales.',
+    },
+    {
+      pregunta: '¿El finiquito que sale es bruto o neto?',
+      respuesta: 'Es bruto. Como el finiquito es salario, lleva retención de IRPF y cotización a la Seguridad Social igual que una nómina, así que lo que ingresan en tu cuenta es menos.',
+    },
+  ]}
+>
+  <p>
+    El finiquito es la liquidación de lo que la empresa te debe al terminar el contrato, sea por despido, dimisión o fin de contrato. Esta calculadora estima
+    sus tres partidas: los <strong>días trabajados del último mes</strong>, las <strong>vacaciones no disfrutadas</strong> y la <strong>parte proporcional de las
+    pagas extra</strong>. Si lo que buscas es la compensación por un despido, usa la{' '}
+    <a href="/herramientas/calculadora-indemnizacion-despido/">calculadora de indemnización por despido</a>.
+  </p>
+
+  <FiniquitoCalculator client:load />
+
+  <BotonCompartir client:load />
+
+  <h2>Cómo se calcula cada partida</h2>
+  <ul>
+    <li><strong>Días del mes:</strong> la paga mensual entre 30 por los días trabajados sin cobrar.</li>
+    <li><strong>Vacaciones:</strong> los días generados en el año (30 por los días transcurridos entre 365), menos los disfrutados, a la paga mensual entre 30 por día.</li>
+    <li><strong>Pagas extra:</strong> si no van prorrateadas, la parte de cada paga generada desde el último cobro. Si van prorrateadas en la nómina, ya las has cobrado.</li>
+  </ul>
+  <p>
+    El método, con un ejemplo en euros paso a paso y lo que conviene revisar antes de firmar, está explicado en la guía{' '}
+    <ArticleLink href="/blog/finiquito-como-se-calcula/">finiquito: cómo se calcula, paso a paso y con ejemplo</ArticleLink>.
+  </p>
+
+  <h2>Del bruto al neto</h2>
+  <p>
+    El resultado es bruto. Para hacerte una idea de lo que llegará a tu cuenta, la <a href="/herramientas/calculadora-sueldo-neto/">calculadora de sueldo neto</a> te
+    da el porcentaje que se queda entre retención y cotización. Si además te quedas sin empleo, revisa tu{' '}
+    <a href="/herramientas/calculadora-fondo-de-emergencia/">fondo de emergencia</a> para saber cuántos meses de margen tienes.
+  </p>
+  <p class="text-sm">
+    Esta herramienta es informativa y no sustituye al asesoramiento de un abogado laboral ni al de un sindicato. Si tu convenio o tu contrato mejoran estas cifras, las que valen son esas.
+    Si no estás de acuerdo con la cifra del finiquito, firma con "no conforme" para no renunciar a reclamar.
+  </p>
+
+  <h2>Preguntas frecuentes</h2>
+  <p><strong>¿Qué incluye el finiquito?</strong><br />
+    Los días trabajados sin cobrar, las vacaciones no disfrutadas y las pagas extra proporcionales si no las cobras prorrateadas. No incluye la indemnización.</p>
+  <p><strong>¿Cómo se calculan las vacaciones no disfrutadas?</strong><br />
+    Se generan por días naturales del año de la baja y se pagan a la paga mensual entre 30 por día, restando las ya disfrutadas.</p>
+  <p><strong>¿El finiquito es lo mismo que la indemnización?</strong><br />
+    No. El finiquito se cobra siempre; la indemnización solo en algunos casos, como el despido improcedente.</p>
+  <p><strong>¿El finiquito que sale es bruto o neto?</strong><br />
+    Bruto: lleva retención de IRPF y cotización a la Seguridad Social como una nómina.</p>
+</ToolLayout>
