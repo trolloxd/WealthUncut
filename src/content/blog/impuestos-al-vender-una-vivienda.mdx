@@ -1,0 +1,144 @@
+---
+title: "Impuestos al vender una vivienda: ganancia y exenciones"
+description: "Cómo tributa vender una vivienda en el IRPF: cómo se calcula la ganancia, los tramos del ahorro y las exenciones por reinversión o por ser mayor de 65 años."
+resumen: "Al vender una vivienda tributas solo por la ganancia (precio de venta menos precio de compra, con los gastos de ambas operaciones), y esa ganancia paga con los tramos del IRPF del ahorro. Si es tu vivienda habitual, puedes quedar exento reinvirtiendo en otra vivienda habitual en dos años o, si tienes más de 65 años, sin reinvertir."
+pubDate: 2026-12-11
+updatedDate: 2026-12-11
+author: "Alex Serra Rodríguez"
+tags: ["impuestos", "vivienda"]
+categoria: "vivienda"
+sources:
+  - label: "AEAT, Manual práctico de Renta 2025: reglas generales de cálculo de la ganancia o pérdida patrimonial"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/determinacion-importe-ganancias-perdidas-patrimon-generales/derivadas-transmisiones-onerosas-lucrativas/reglas-generales-calculo.html"
+  - label: "AEAT, Manual práctico de Renta 2025: ganancias patrimoniales exentas (mayores de 65 años y dación en pago)"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-perdidas-patrimoniales-que-no-bi/ganancias-patrimoniales-exentas.html"
+  - label: "AEAT, Manual práctico de Renta 2025: exención por reinversión en vivienda habitual"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-excluidas-gravamen-supuestos-reinversion/transmision-vivienda-habitual-reinversion-importe/requisitos-condiciones-aplicacion-exencion/otros-requisitos-condiciones-aplicacion-exencion.html"
+  - label: "AEAT, Manual práctico de Renta 2025: concepto de vivienda habitual"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-excluidas-gravamen-supuestos-reinversion/transmision-vivienda-habitual-reinversion-importe/requisitos-condiciones-aplicacion-exencion/concepto-vivienda-habitual.html"
+  - label: "BOE: Ley 35/2006 del IRPF, artículos 33, 34, 35, 36 y 38"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+hasAffiliateLinks: false
+draft: false
+---
+
+import { formatEuros } from '../../components/CalculatorUI';
+import { IRPF_AHORRO_BRACKETS, calcularImpuestoAhorro } from '../../config/finance';
+
+export const n2 = (v) => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+export const e2 = (v) => n2(v) + ' €';
+export const pct = (v) => (v * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %';
+
+export const compra = 150000;
+export const gastosCompra = 12000;
+export const venta = 210000;
+export const gastosVenta = 3000;
+export const adquisicion = compra + gastosCompra;
+export const transmision = venta - gastosVenta;
+export const ganancia = transmision - adquisicion;
+export const impuesto = calcularImpuestoAhorro(ganancia);
+
+export const prestamo = 37000;
+export const importeObtenido = transmision - prestamo;
+export const reinvertido = 136000;
+export const proporcion = Math.min(1, reinvertido / importeObtenido);
+export const gananciaExenta = ganancia * proporcion;
+export const gananciaSujeta = ganancia - gananciaExenta;
+export const impuestoParcial = calcularImpuestoAhorro(gananciaSujeta);
+
+Vender una vivienda no se paga por lo que cobras, sino por lo que **ganas**. Tributas por la diferencia entre el precio de venta y lo que
+te costó (con los gastos de las dos operaciones), y esa ganancia entra en la base del ahorro del IRPF. Si además es tu **vivienda habitual**,
+hay exenciones que pueden dejar el impuesto en cero. Esta guía explica el cálculo con un ejemplo en euros y cuándo se aplica cada exención. Los datos
+son los del Manual práctico de Renta 2025 de la AEAT, y las reglas pueden cambiar en campañas futuras.
+
+## Cómo se calcula la ganancia
+
+La ganancia patrimonial es la diferencia entre el **valor de transmisión** y el **valor de adquisición**:
+
+- **Valor de adquisición:** lo que pagaste, más las mejoras que hiciste y los gastos y tributos de la compra (notaría, registro, impuesto de transmisiones
+  o IVA no deducible y similares), sin contar los intereses de la hipoteca.
+- **Valor de transmisión:** lo que cobras por la venta (nunca menos del valor de mercado), menos los gastos y tributos de la venta que pagas tú, como la comisión
+  de la inmobiliaria, sin contar los intereses.
+- **Amortización:** si la vivienda ha estado alquilada, se resta del valor de adquisición la amortización mínima del 3 % anual (no se amortiza el suelo), aunque no la
+  hayas deducido en su día. En una vivienda habitual que no se ha alquilado no hay amortización.
+
+## Un ejemplo calculado
+
+Cifras inventadas para ver el método:
+
+| Concepto | Importe |
+|---|---|
+| Precio de compra | {e2(compra)} |
+| Gastos y tributos de la compra | {e2(gastosCompra)} |
+| **Valor de adquisición** | **{e2(adquisicion)}** |
+| Precio de venta | {e2(venta)} |
+| Gastos de la venta (por ejemplo, la agencia) | {e2(gastosVenta)} |
+| **Valor de transmisión** | **{e2(transmision)}** |
+| **Ganancia patrimonial** | **{e2(ganancia)}** |
+
+Sin ninguna exención, esa ganancia de {e2(ganancia)} tributa en la base del ahorro con los tramos que ves en
+[tramos del IRPF del ahorro](/blog/tramos-irpf-ahorro/): el {pct(IRPF_AHORRO_BRACKETS[0].tipo)} hasta {formatEuros(IRPF_AHORRO_BRACKETS[0].hasta)}, el {pct(IRPF_AHORRO_BRACKETS[1].tipo)} de ahí hasta
+{formatEuros(IRPF_AHORRO_BRACKETS[1].hasta)}, y así hasta el último tramo. En el ejemplo, el IRPF es de **{e2(impuesto)}**. Si vendes por menos de lo que te costó, no hay ganancia y no pagas.
+
+## Primera exención: reinvertir en otra vivienda habitual
+
+Si vendes tu vivienda habitual, la ganancia queda **exenta** si reinviertes el importe obtenido en la compra de otra vivienda habitual. Condiciones que fija la AEAT:
+
+- **Plazo de dos años**, contados de fecha a fecha, y puede ser antes o después de la venta (comprar primero y vender después también vale).
+- **Vivienda habitual:** es aquella en la que resides de forma continuada al menos tres años. La nueva debes ocuparla en un plazo de doce meses desde que la adquieres, y la que vendes
+  cuenta si lo era en el momento de la venta o hasta dos años antes. Hay excepciones si te mudas por matrimonio, separación, traslado laboral u otras causas que obligan a cambiar de domicilio.
+- **Se calcula sobre el importe obtenido:** cuando hay hipoteca, es el valor de transmisión menos el principal del préstamo que aún debes. Por eso cancelar la hipoteca con la venta no es perder la exención.
+- **Total o parcial:** si la nueva vivienda cuesta igual o más que lo obtenido, la reinversión es total y toda la ganancia queda exenta. Si cuesta menos, solo se excluye la **parte proporcional** de la ganancia.
+- **No es automática:** debes manifestar que te acoges a ella. Si reinviertes en los dos ejercicios siguientes a la venta, hay que hacer constar la intención en la declaración del año de la venta.
+
+**Reinversión parcial en el ejemplo.** Vendes la vivienda del ejemplo y aún debes {e2(prestamo)} de la hipoteca, así que el importe obtenido es {e2(transmision)} − {e2(prestamo)} = {e2(importeObtenido)}. Compras otra vivienda habitual por {formatEuros(reinvertido)}:
+
+| Concepto | Importe |
+|---|---|
+| Parte reinvertida | {formatEuros(reinvertido)} de {e2(importeObtenido)} = {pct(proporcion)} |
+| Ganancia exenta | {e2(gananciaExenta)} |
+| Ganancia que tributa | {e2(gananciaSujeta)} |
+| IRPF resultante | {e2(impuestoParcial)} |
+
+Si incumples el plazo, tributa la parte de la ganancia correspondiente, con una autoliquidación complementaria e intereses de demora.
+
+## Segunda exención: mayores de 65 años
+
+La ganancia por vender tu vivienda habitual está **exenta sin tener que reinvertir** si tienes más de 65 años. Requisitos: haber residido en ella de forma continuada al menos tres años y tener su pleno dominio
+(aunque sea compartido). Si la dejaste de usar como vivienda habitual, tienes dos años para venderla sin perder la exención. Se aplica por igual a personas en situación de dependencia severa o gran dependencia. No es
+compatible con repartir el dominio entre nudo propietario y usufructuario: en ese caso ninguno de los dos puede aplicarla.
+
+## Otros casos
+
+- **Dación en pago o ejecución hipotecaria** de tu vivienda habitual: la ganancia está exenta si la entrega cancela la deuda hipotecaria y no tienes otros bienes suficientes para pagarla.
+- **Segunda vivienda o inmueble que no es vivienda habitual:** ninguna exención. La ganancia tributa entera.
+- **Vivienda heredada o donada:** tiene reglas propias para el valor de adquisición. Es un caso con matices que merece asesoramiento.
+
+## Qué más se paga al vender
+
+La **plusvalía municipal** (impuesto sobre el incremento de valor de los terrenos de naturaleza urbana) es un impuesto aparte, municipal, que no se declara en la renta; consulta
+en tu ayuntamiento cuánto toca. Para saber cuánto costó comprar la vivienda, repasa
+[los gastos de comprar una vivienda de segunda mano](/blog/gastos-comprar-vivienda-segunda-mano/) y el [impuesto de transmisiones por comunidades](/herramientas/itp-por-comunidades/).
+
+## Cuándo se declara
+
+La ganancia se declara en la renta del año de la venta. Para saber si te toca presentar declaración o no, mira [quién está obligado a declarar la renta](/blog/quien-esta-obligado-a-declarar-la-renta/).
+Si has alquilado la vivienda antes de venderla, repasa también [cómo declarar un alquiler](/blog/declarar-alquiler-renta-gastos-reducciones/). Y si estás pensando si te compensa comprar o alquilar,
+tienes [las cuentas de alquilar o comprar](/blog/alquilar-o-comprar-vivienda-las-cuentas/).
+
+## Preguntas frecuentes
+
+**¿Se paga impuesto al vender una casa por un precio menor al de compra?**
+No hay ganancia, así que no pagas IRPF por la venta. Si tienes dudas sobre cómo tratar una pérdida, consulta con un asesor.
+
+**¿Qué pasa si vendo mi vivienda habitual y no compro otra?**
+Si tienes menos de 65 años y no reinviertes, la ganancia tributa. Si tienes más de 65, queda exenta sin reinvertir.
+
+**¿Puedo comprar la nueva vivienda antes de vender la actual?**
+Sí. El plazo de reinversión de dos años cuenta también las compras anteriores a la venta.
+
+**¿Hay que declarar la venta aunque la ganancia esté exenta?**
+Sí: la exención no es automática y hay que manifestarla en la declaración del año de la venta.
+
+**¿Esto es asesoramiento fiscal?**
+No. Es una explicación general con el Manual práctico de la AEAT y un ejemplo inventado. Para tu caso, consulta a un asesor.

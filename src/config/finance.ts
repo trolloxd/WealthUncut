@@ -112,6 +112,26 @@ export const MODELO_721 = {
   fechaRegistro: '2026-10-26',
 } as const;
 
+// Obligación de presentar la declaración de la Renta 2025 (la que se presenta en 2026): límites por tipo de renta.
+// Fuente: AEAT, Manual práctico de Renta 2025, capítulo 1, "Delimitación de la obligación de declarar" y su
+// cuadro resumen (página actualizada el 17-03-2026). El límite de 22.000 € baja a 15.876 € con más de un pagador
+// si lo cobrado del segundo y siguientes supera 1.500 € al año. Quien estuvo de alta en el RETA o el RETM debe
+// declarar con cualquier importe. Verificado el 2026-11-29 contra la AEAT. Revisar cada abril con el Manual nuevo.
+export const OBLIGACION_DECLARAR = {
+  ejercicio: 2025,
+  trabajoUnPagador: 22000,
+  trabajoVariosPagadores: 15876,
+  segundoPagador: 1500,
+  capitalMobiliarioYGananciasConRetencion: 1600,
+  inmobiliariasImputadasLetrasSubvenciones: 1000,
+  rentasEscasaCuantia: 1000,
+  perdidasPatrimonialesMenoresDe: 500,
+  url: 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c01-campana-declaracion-renta/quienes-estan-obligados-presentar-declaracion-irpf/delimitacion-obligacion-declarar-irpf.html',
+  urlResumen: 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c01-campana-declaracion-renta/quienes-estan-obligados-presentar-declaracion-irpf/contribuyentes-no-obligados-declarar-cuadro-resumen.html',
+  fechaRegistro: '2026-11-29',
+  verificado: true,
+} as const;
+
 // Cobertura del Fondo de Garantía de Depósitos de Entidades de Crédito para depósitos dinerarios,
 // por titular y entidad. Fuente: fgd.es ("hasta 100.000 € por titular y entidad"). Verificado el
 // 2026-09-23.

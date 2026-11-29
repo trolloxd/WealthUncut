@@ -1,0 +1,123 @@
+---
+title: "Quién está obligado a declarar la renta: límites por ingresos"
+description: "Quién tiene que presentar la declaración de la renta: límites de 22.000, 15.876, 1.600 y 1.000 euros según el tipo de ingreso, con ejemplos y excepciones."
+resumen: "Con un único pagador, solo tienes que declarar si cobras más de 22.000 euros brutos al año; con más de un pagador el límite baja a 15.876 euros cuando lo del segundo y siguientes supera 1.500 euros. Hay otros límites para intereses, ganancias y alquileres, y quien ha estado de alta como autónomo debe declarar siempre."
+pubDate: 2026-12-08
+updatedDate: 2026-12-08
+author: "Alex Serra Rodríguez"
+tags: ["impuestos", "nómina", "educación financiera"]
+categoria: "impuestos"
+sources:
+  - label: "AEAT, Manual práctico de Renta 2025: delimitación de la obligación de declarar"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c01-campana-declaracion-renta/quienes-estan-obligados-presentar-declaracion-irpf/delimitacion-obligacion-declarar-irpf.html"
+  - label: "AEAT, Manual práctico de Renta 2025: cuadro resumen de contribuyentes no obligados a declarar"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c01-campana-declaracion-renta/quienes-estan-obligados-presentar-declaracion-irpf/contribuyentes-no-obligados-declarar-cuadro-resumen.html"
+  - label: "BOE: Ley 35/2006 del IRPF, artículo 96 (obligación de declarar)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+hasAffiliateLinks: false
+draft: false
+---
+
+import { formatEuros } from '../../components/CalculatorUI';
+import { OBLIGACION_DECLARAR as O } from '../../config/finance';
+
+La respuesta corta: **depende de cuánto cobras, de cuántos pagadores tienes y de qué tipo de ingreso es**. Con un único pagador
+solo estás obligado si tus rendimientos del trabajo superan los {formatEuros(O.trabajoUnPagador)} brutos al año. Pero ese no es el único
+límite, y hay casos en los que declarar es obligatorio con cualquier importe. Los límites de esta guía son los de la campaña de
+Renta {O.ejercicio} (la que se presenta en 2026), según el Manual práctico de la AEAT. Se revisan cada año: mira siempre el
+manual de la campaña en curso.
+
+## Los límites, de un vistazo
+
+| Tipo de ingreso | No estás obligado si no superas | Condición |
+|---|---|---|
+| Trabajo (nómina o pensión), un solo pagador | {formatEuros(O.trabajoUnPagador)} | Lo cobrado del segundo pagador, si lo hay, no pasa de {formatEuros(O.segundoPagador)} |
+| Trabajo, más de un pagador | {formatEuros(O.trabajoVariosPagadores)} | Lo del segundo y siguientes supera {formatEuros(O.segundoPagador)} |
+| Intereses, dividendos y ganancias de fondos con retención | {formatEuros(O.capitalMobiliarioYGananciasConRetencion)} (conjunto) | Rendimientos del capital mobiliario y ganancias patrimoniales sujetos a retención |
+| Letras del Tesoro sin retención, rentas inmobiliarias imputadas y subvenciones de vivienda | {formatEuros(O.inmobiliariasImputadasLetrasSubvenciones)} (conjunto) | Sin retención |
+
+Son las cifras de la Agencia Tributaria. Se miran por tipo de renta y basta con superar **uno** de los límites para tener que declarar.
+
+## Trabajo: un pagador o varios
+
+El caso más común. Si cobras de una sola empresa, el límite es de {formatEuros(O.trabajoUnPagador)} brutos al año. Pero si tuviste **más de un
+pagador** (un empleo y otro trabajo, o cambiaste de empresa durante el año), entra una regla que sorprende a mucha gente:
+
+- Se ordenan los pagadores por lo que te pagaron y se suma lo cobrado del segundo y de los siguientes.
+- Si esa suma **no pasa de {formatEuros(O.segundoPagador)}**, el límite sigue siendo {formatEuros(O.trabajoUnPagador)}.
+- Si **la supera**, el límite baja a **{formatEuros(O.trabajoVariosPagadores)}**.
+
+**Ejemplo.** Cobraste {formatEuros(18000)} de una empresa y {formatEuros(2000)} de otra. En total son {formatEuros(20000)}, por debajo de {formatEuros(O.trabajoUnPagador)}, pero el segundo
+pagador te pagó más de {formatEuros(O.segundoPagador)}. Por tanto el límite aplicable es {formatEuros(O.trabajoVariosPagadores)}, lo superas y **tienes que declarar**. Si el segundo pagador te hubiera
+pagado {formatEuros(1200)}, el límite seguiría siendo {formatEuros(O.trabajoUnPagador)} y no estarías obligado.
+
+El mismo límite más bajo ({formatEuros(O.trabajoVariosPagadores)}) se aplica también si cobras pensiones compensatorias del cónyuge o anualidades por alimentos no
+exentas, si tu pagador no está obligado a retener o si parte de tus rendimientos tiene un tipo fijo de retención. Es un detalle que conviene revisar en el
+manual si es tu caso.
+
+Una nota práctica: las **rentas exentas no cuentan** para saber si estás obligado (por ejemplo, las becas públicas), y en declaración conjunta
+no suben los límites: cada miembro de la familia se mira por separado con sus pagadores.
+
+## Intereses, dividendos y ganancias: el límite de {formatEuros(O.capitalMobiliarioYGananciasConRetencion)}
+
+Los rendimientos del capital mobiliario (intereses de cuentas y depósitos, [dividendos](/blog/impuesto-dividendos-espana/)) y las ganancias patrimoniales **con retención** suman en un límite conjunto de {formatEuros(O.capitalMobiliarioYGananciasConRetencion)} al año. Si no lo superan, esos ingresos por sí solos no te obligan a declarar. Las pérdidas no se
+compensan para este cálculo.
+
+Hay una diferencia importante: las ganancias que **no llevan retención** no entran aquí. Es el caso de vender acciones o ETF en un broker:
+la venta no genera retención, así que no entra en este límite y cuenta en la regla de pequeñas rentas que viene a continuación. Si has vendido con ganancias,
+repasa [cómo declarar ganancias de bolsa en la renta](/blog/declarar-ganancias-bolsa-renta/). Los reembolsos de fondos tienen una excepción en el
+cálculo del límite de {formatEuros(O.capitalMobiliarioYGananciasConRetencion)}: el detalle está en el manual de la AEAT.
+
+## Letras del Tesoro, alquileres imputados y ayudas: el límite de {formatEuros(O.inmobiliariasImputadasLetrasSubvenciones)}
+
+Un segundo límite conjunto de {formatEuros(O.inmobiliariasImputadasLetrasSubvenciones)} al año recoge las rentas inmobiliarias imputadas (por ejemplo, una segunda vivienda vacía), los rendimientos de Letras del Tesoro
+que no llevan retención y las subvenciones para vivienda de protección oficial o de precio tasado. No cuentan ni tu vivienda habitual ni hasta dos
+plazas de garaje adquiridas con ella. Las Letras tienen su propia guía: [cómo tributan las Letras del Tesoro](/blog/letras-del-tesoro-como-tributan/). Y si alquilas
+una vivienda, los alquileres cobrados tienen su propio tratamiento en [declarar un alquiler en la renta](/blog/declarar-alquiler-renta-gastos-reducciones/).
+
+## Pequeñas rentas: un último límite de {formatEuros(O.rentasEscasaCuantia)}
+
+Además existe una regla de cierre para ingresos de poca cuantía: si el conjunto de tus rendimientos del trabajo, del capital, de actividades económicas (salvo el
+alta en el RETA o el RETM) y de ganancias patrimoniales no pasa de {formatEuros(O.rentasEscasaCuantia)} al año, y tus pérdidas patrimoniales son inferiores a {formatEuros(O.perdidasPatrimonialesMenoresDe)}, no estás obligado. Pero esta regla no te salva
+si ya te obligaba alguno de los límites anteriores: sirve para rentas muy pequeñas.
+
+## Cuándo tienes que declarar aunque ganes poco
+
+Estos casos obligan **con cualquier importe**:
+
+- **Haber estado de alta como autónomo** (RETA) en algún momento del año, aunque ganaras poco. Esto incluye a los familiares colaboradores.
+- **Ejercer derechos de aportaciones que reducen la base**: planes de pensiones, planes de previsión asegurados, mutualidades y otros sistemas similares, cuando
+  quieres aplicar la reducción (mira [cuánto desgrava un plan de pensiones](/blog/plan-de-pensiones-cuanto-desgrava/)).
+- **Aplicar el régimen transitorio de la deducción por vivienda habitual** o la deducción por doble imposición internacional.
+- **Ser beneficiario del ingreso mínimo vital**, y también las personas de su unidad de convivencia, para mantener la prestación.
+
+## Si no estás obligado, quizá te convenga declarar igual
+
+Puedes presentar la declaración sin estar obligado, y a veces sale a devolver. Es el caso si te retuvieron más IRPF del que te correspondía o si tienes derecho a
+deducciones por maternidad, familia numerosa o discapacidad a cargo: para cobrarlas hay que presentar la declaración. Para tener una idea de cuánto
+te retienen, usa la [calculadora de sueldo neto](/herramientas/calculadora-sueldo-neto/).
+
+## Lo que conviene hacer ahora
+
+1. Suma lo que cobraste de cada pagador y mira si tuviste más de uno.
+2. Separa lo que ha llevado retención de lo que no (intereses y dividendos frente a ventas en un broker).
+3. Revisa si estás en alguno de los casos de obligación con cualquier importe.
+4. Apunta las fechas de la campaña en el [calendario fiscal](/herramientas/calendario-fiscal/), y mira qué decisiones tomar antes de fin de año en
+   [antes del 31 de diciembre](/blog/antes-del-31-de-diciembre-decisiones-fiscales/).
+
+## Preguntas frecuentes
+
+**¿Cuál es el límite para no declarar la renta?**
+Con un único pagador, {formatEuros(O.trabajoUnPagador)} brutos al año de rendimientos del trabajo. Con más de un pagador, {formatEuros(O.trabajoVariosPagadores)} si lo cobrado del segundo y siguientes supera {formatEuros(O.segundoPagador)}.
+
+**¿Tengo que declarar si he estado en paro?**
+Ya no hay una obligación general para los desempleados: el paro se trata como un rendimiento del trabajo y se aplican los mismos límites.
+
+**¿Un autónomo con pocos ingresos tiene que declarar?**
+Sí. Quien ha estado de alta en el RETA en algún momento del año debe declarar, cualquiera que sea la cuantía.
+
+**¿Los límites son los mismos cada año?**
+No necesariamente. Los de esta guía son los de la campaña de Renta {O.ejercicio} según el Manual de la AEAT, y se revisan con cada campaña.
+
+**¿Esto es asesoramiento fiscal?**
+No. Es una explicación general basada en el Manual práctico de la AEAT. Si tu situación es compleja, consulta a un asesor o a la propia Agencia Tributaria.

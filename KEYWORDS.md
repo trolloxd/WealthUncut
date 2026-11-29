@@ -185,6 +185,8 @@ el 2026-09-24; keywords sin validar todavía con autocompletado.
 | letras del tesoro como tributan, letras del tesoro hacienda retencion, letras del tesoro renta | `letras-del-tesoro-como-tributan` (13/11) | Programado | Clúster 4 |
 | edad de jubilacion 2027, a que edad me puedo jubilar, años cotizados para el 100% | `edad-jubilacion-2027` (14/11) | Programado | Clúster 6 |
 | comision cancelar hipoteca, cancelacion anticipada hipoteca comision, cancelar hipoteca al vender | `comision-cancelar-hipoteca` (15/11) | Programado | Clúster 8 |
+| quien esta obligado a declarar la renta, limite para declarar la renta, cuanto hay que ganar para declarar | `quien-esta-obligado-a-declarar-la-renta` (08/12) | Programado | Clúster 4 |
+| impuestos al vender una vivienda, ganancia patrimonial venta piso, exencion reinversion vivienda habitual, exencion mayores de 65 | `impuestos-al-vender-una-vivienda` (11/12) | Programado | Clúster 8 |
 
 Herramientas (añadidas el 2026-09-23) que refuerzan clústeres con intención de "calculadora":
 fondo de emergencia (clúster 5), fondo indexado vs ETF (clúster 3), impuestos al vender un fondo

@@ -125,7 +125,7 @@
    "responsable": "David (pegar las consultas) y wu-seo-auditor"
   },
   {
-   "id": "irpf-ahorro", "descripcion": "Tramos del IRPF del ahorro, retención de fondos, dividendos, compensación, recompra y modelo 720", "donde": "src/config/finance.ts: IRPF_AHORRO_BRACKETS, RETENCION_REEMBOLSO_FONDOS, DIVIDENDOS, COMPENSACION_AHORRO, REGLA_RECOMPRA, MODELO_720, IRPF_AHORRO_FUENTE",
+   "id": "irpf-ahorro", "descripcion": "Tramos del IRPF del ahorro, retención de fondos, dividendos, compensación, recompra y modelo 720", "donde": "src/config/finance.ts: IRPF_AHORRO_BRACKETS, RETENCION_REEMBOLSO_FONDOS, DIVIDENDOS, COMPENSACION_AHORRO, REGLA_RECOMPRA, MODELO_720, IRPF_AHORRO_FUENTE, OBLIGACION_DECLARAR",
    "fuente": "AEAT, Manual práctico de Renta (ejercicio vigente) y Ley 35/2006", "fuenteUrl": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos.html", "frecuencia": "anual",
    "cuando": "abril, con el nuevo Manual de Renta (campaña); y cuando se apruebe una ley que cambie la escala",
    "fecha": { "tipo": "regex", "fichero": "src/config/finance.ts", "patron": "IRPF_AHORRO_FUENTE = \\{[\\s\\S]*?fechaRegistro: '(\\d{4}-\\d{2}-\\d{2})'" }, "vence": { "tipo": "anual", "mes": 4, "dia": 15, "gracia": 30 }, "critico": true,
