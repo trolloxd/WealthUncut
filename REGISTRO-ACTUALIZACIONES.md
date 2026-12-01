@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-01
+- Verificado sin cambios: BCE (tipo y euro/dólar al día), euríbor (2026-10), IPC y cifras fiscales.
+- No pudo verificarse: `cuentas-remuneradas` (CRÍTICO, 22 días) y `cuentas-historico`: HelpMyCash y Finect dan 404, sin dos fuentes independientes. `fondos-indexados` (61 días) y `catalogo-carteras` (64 días): sin fuente accesible para el TER. No se toca ningún dato.
+- Solo informar: `mercados-edicion` (última 2026-11-29), `cola-articulos` con 3 programados, `bce-otras-series` por vencer (2 días).
+- Pendiente de David: cuentas, fondos y catálogo de carteras (revisar con navegador); `keywords-search-console`.
+- Estado del registro al terminar: VENCIDO (cuentas-remuneradas CRÍTICO, cuentas-historico, fondos-indexados, catalogo-carteras); POR VENCER (bce-otras-series, mercados-edicion, cola-articulos).
+
 ## 2026-11-29
 - Verificado sin cambios: BCE (instantánea del 2026-11-29 ya en el repo), euríbor (2026-10, al día), IPC y cifras fiscales.
 - No pudo verificarse: `cuentas-remuneradas` (CRÍTICO) y `cuentas-historico` (20 días): HelpMyCash y Finect dan 404 en las páginas de producto y Raisin está bloqueado por el proxy; no hay dos fuentes independientes. `fondos-indexados` (59 días) y `catalogo-carteras` (62 días): sin fuente accesible para el TER. No se toca ningún dato.
