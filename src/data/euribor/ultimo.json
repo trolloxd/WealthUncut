@@ -1,11 +1,11 @@
 {
- "generado": "2026-11-05T03:42:22.349Z",
+ "generado": "2026-12-08T03:34:17.755Z",
  "fuente": "Banco de España, tipos de interés oficiales de referencia del mercado hipotecario, publicados en el BOE",
- "fuenteUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23168",
- "ultimoMes": "2026-10",
- "ultimoValor": 3.239,
- "ultimoBoe": "BOE-A-2026-23168",
- "ultimoPublicado": "2026-11-04",
+ "fuenteUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354",
+ "ultimoMes": "2026-11",
+ "ultimoValor": 3.314,
+ "ultimoBoe": "BOE-A-2026-25354",
+ "ultimoPublicado": "2026-12-02",
  "historico": [
   {
    "mes": "2021-01",
@@ -426,6 +426,12 @@
    "valor": 3.239,
    "boe": "BOE-A-2026-23168",
    "publicado": "2026-11-04"
+  },
+  {
+   "mes": "2026-11",
+   "valor": 3.314,
+   "boe": "BOE-A-2026-25354",
+   "publicado": "2026-12-02"
   }
  ]
 }
