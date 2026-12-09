@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-09
+- Actualizado: `bce-tipo-deposito`, `bce-eurusd`, `bce-otras-series`: instantánea del BCE del 2026-12-09 (`src/data/mercados/2026-12-09.json`; facilidad de depósito 2,50 %, euro/dólar 1,0846 del 08/12, €STR 2,445 y bonos a 2 y 10 años del 07/12). Commit `Datos: BCE del 2026-12-09`.
+- No pudo verificarse: `cuentas-remuneradas` (CRÍTICO, 30 días) y `cuentas-historico`: HelpMyCash da 404 y no hay segunda fuente accesible. `fondos-indexados` (69 días) y `catalogo-carteras` (72 días): sin fuente accesible para el TER. No se toca ningún dato. La API del INE tampoco responde (IPC no comprobable hoy; toca desde el 2026-12-18).
+- Solo informar: `mercados-edicion` (última 2026-11-29) y `newsletter-semanal` vencidas; `cola-articulos` con 1 programado.
+- Pendiente de David: cuentas, fondos y catálogo de carteras (revisar con navegador); revisar las rutinas de mercados, newsletter y reposición; `keywords-search-console`; calendario fiscal 2027 (AEAT, desde el 20/12).
+- Estado del registro al terminar: VENCIDO (cuentas-remuneradas CRÍTICO, cuentas-historico, fondos-indexados, catalogo-carteras, mercados-edicion, newsletter-semanal, cola-articulos).
+
 ## 2026-12-08
 - Actualizado: `bce-tipo-deposito`, `bce-eurusd`, `bce-otras-series`: instantánea del BCE del 2026-12-08 (`src/data/mercados/2026-12-08.json`; facilidad de depósito 2,50 %, euro/dólar 1,0865 del 07/12, €STR 2,445 y bonos a 2 y 10 años del 04/12). Commit `Datos: BCE del 2026-12-08`. `euribor-boe`: 2026-11 = 3,314 % (BOE-A-2026-25354, BOE del 2026-12-02, confirmado en el texto del BOE, fila "Un año"). Commit `Euríbor: actualización de 2026-11`.
 - No pudo verificarse: `cuentas-remuneradas` (CRÍTICO, 29 días) y `cuentas-historico`: HelpMyCash y Finect dan 404 y Raisin no responde; sin dos fuentes independientes. `fondos-indexados` (68 días) y `catalogo-carteras` (71 días): sin fuente accesible para el TER. No se toca ningún dato.
