@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-10
+- Actualizado: `bce-tipo-deposito`, `bce-eurusd`, `bce-otras-series`: instantánea del BCE del 2026-12-10 (`src/data/mercados/2026-12-10.json`; facilidad de depósito 2,50 %, €STR 2,446 y bonos a 2 y 10 años del 08/12). Commit `Datos: BCE del 2026-12-10`.
+- No pudo verificarse: `cuentas-remuneradas` (CRÍTICO, 31 días) y `cuentas-historico`: HelpMyCash y Finect dan 404, sin dos fuentes independientes. `fondos-indexados` (70 días) y `catalogo-carteras` (73 días): sin fuente accesible para el TER. IPC: la web del INE no responde (toca desde el 2026-12-18). No se toca ningún dato.
+- Solo informar: `mercados-edicion` y `newsletter-semanal` (última 2026-11-29) vencidas; `cola-articulos` con 1 programado.
+- Pendiente de David: cuentas, fondos y catálogo de carteras (revisar con navegador); revisar las rutinas de mercados, newsletter y reposición; `keywords-search-console`; calendario fiscal 2027 (AEAT, desde el 20/12).
+- Estado del registro al terminar: VENCIDO (cuentas-remuneradas CRÍTICO, cuentas-historico, fondos-indexados, catalogo-carteras, mercados-edicion, newsletter-semanal, cola-articulos).
+
 ## 2026-12-09
 - Actualizado: `bce-tipo-deposito`, `bce-eurusd`, `bce-otras-series`: instantánea del BCE del 2026-12-09 (`src/data/mercados/2026-12-09.json`; facilidad de depósito 2,50 %, euro/dólar 1,0846 del 08/12, €STR 2,445 y bonos a 2 y 10 años del 07/12). Commit `Datos: BCE del 2026-12-09`.
 - No pudo verificarse: `cuentas-remuneradas` (CRÍTICO, 30 días) y `cuentas-historico`: HelpMyCash da 404 y no hay segunda fuente accesible. `fondos-indexados` (69 días) y `catalogo-carteras` (72 días): sin fuente accesible para el TER. No se toca ningún dato. La API del INE tampoco responde (IPC no comprobable hoy; toca desde el 2026-12-18).
