@@ -1,0 +1,76 @@
+---
+title: "La Fed sube tipos al 4%-4,25% y el BCE se reúne el 16"
+description: "La Reserva Federal subió ayer los tipos 0,25 puntos, al 4%-4,25%. Qué dice su nueva previsión, qué significa para el euro y tu hipoteca y qué vigilar."
+pubDate: 2026-12-11
+author: "Alex Serra Rodríguez"
+tags: ["mercados", "reserva-federal", "bce", "euribor", "inflacion", "tipos-de-interes"]
+sources:
+  - label: "Reserva Federal: comunicado del FOMC del 9 de diciembre de 2026"
+    url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+  - label: "Reserva Federal: proyecciones económicas del FOMC, diciembre de 2026"
+    url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+  - label: "BCE: calendario de reuniones de política monetaria"
+    url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  - label: "BOE: tipos oficiales de referencia del mercado hipotecario (euríbor a un año, noviembre de 2026)"
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354"
+  - label: "BCE: portal de datos (tipos de cambio, tipos y rentabilidades)"
+    url: "https://data.ecb.europa.eu"
+---
+
+import datos from '../../data/mercados/2026-12-11.json';
+import MarketSnapshot from '../../components/MarketSnapshot.astro';
+import MarketChart from '../../components/MarketChart.astro';
+
+La Reserva Federal de EE. UU. subió ayer los tipos de interés un cuarto de punto, hasta el rango del 4% al 4,25%, y lo hizo por unanimidad. Es el movimiento que más importa esta semana para los mercados, y llega justo antes de la reunión del BCE de la semana que viene. Esta edición se basa en fuentes oficiales: no recogemos cierres de bolsa porque hoy no hemos podido contrastarlos con dos fuentes.
+
+## Lo más importante en 30 segundos
+
+- **Reserva Federal**: el comité de política monetaria (FOMC) decidió ayer, 9 de diciembre, subir el rango objetivo de los tipos 0,25 puntos, hasta el 4%-4,25%, por 12 votos a favor y ninguno en contra, según su comunicado oficial.
+- **Previsión de la Fed**: la mediana de sus miembros espera una inflación PCE (el índice de precios que mira la Fed) del 3,7% en 2026 y del 2,4% en 2027, y un tipo medio del 4,6% a finales de 2027.
+- **BCE**: su tipo de depósito sigue en el 2,50% y su próxima reunión es el 16 y 17 de diciembre, con rueda de prensa el 17.
+- **Euro/dólar**: el BCE fijó el euro en 1,0855 dólares el jueves 10 de diciembre, frente a 1,0880 el miércoles.
+- **Euríbor**: el valor oficial a un año de noviembre, publicado en el BOE, fue del 3,314%.
+
+## La Fed sube tipos: qué ha pasado
+
+El comunicado oficial se publicó ayer a las 14:00 hora de Nueva York, las 20:00 en la España peninsular. El comité decidió "subir el rango objetivo de los tipos de los fondos federales en 1/4 de punto porcentual, hasta el 4 y el 4-1/4 por ciento", y la votación fue de 12 a 0. El rango anterior era del 3,75% al 4%.
+
+El texto describe una economía que crece a buen ritmo: gasto resistente, productividad fuerte e inversión sólida. Del empleo dice que las ganancias de puestos de trabajo han seguido el ritmo del crecimiento de la población activa y que el paro apenas ha cambiado. Sobre los precios es directo: "La inflación sigue siendo elevada". La Fed presenta la subida como un paso para devolver la inflación a su objetivo del 2%.
+
+### Qué prevé ahora la Fed
+
+Junto con la decisión, la Fed publicó sus proyecciones. Son las medianas de lo que espera cada miembro, no una promesa. Comparadas con las de septiembre:
+
+- **Crecimiento de 2026**: 2,9%, frente al 2,3% de septiembre.
+- **Inflación PCE de 2026**: 3,7%, igual que en septiembre. La subyacente (sin energía ni alimentos) baja una décima, del 3,4% al 3,3%.
+- **Tipo a finales de 2026**: 4,1%, sin cambios. Para finales de 2027, la mediana sube del 4,1% al 4,6%.
+
+Dicho de forma sencilla: la Fed ve más crecimiento y espera mantener los tipos altos más tiempo de lo que preveía en septiembre. Son previsiones y pueden cambiar con los datos.
+
+### A qué te afecta
+
+Los tipos de EE. UU. no fijan directamente tu hipoteca ni tu cuenta, pero influyen en el euro/dólar y en las rentabilidades de los bonos de todo el mundo. Si inviertes en fondos indexados globales, parte de tu cartera está en dólares: cuando el euro se mueve frente al dólar, el valor en euros de esa parte cambia. Un solo día no cambia una estrategia a largo plazo.
+
+## Europa: el BCE sigue en el 2,50%
+
+Según el BCE, su tipo de depósito sigue en el 2,50%, frente al 4%-4,25% de la Fed: la distancia entre ambos bancos centrales es grande. Su Consejo de Gobierno se reúne el 16 y 17 de diciembre en Fráncfort, con rueda de prensa el 17. No damos aquí ninguna apuesta sobre su decisión: no hemos podido contrastar una previsión de consenso fiable.
+
+Los datos oficiales del BCE más recientes sitúan la rentabilidad del bono a 10 años de la zona euro (curva AAA) en el 3,23% el 9 de diciembre y la del bono a 2 años en el 2,98%.
+
+<MarketSnapshot datos={datos} />
+
+<MarketChart datos={datos} serie="eurusd" titulo="Euro/dólar, tipo de referencia del BCE" ultimas={90} />
+
+### A qué te afecta
+
+El euríbor a un año, que referencia muchas hipotecas variables, tuvo un valor oficial del 3,314% en noviembre, según la resolución del Banco de España publicada en el BOE el 2 de diciembre. Se mueve por lo que el mercado espera del BCE, así que la reunión de la semana que viene importa para tu próxima revisión. Para estimar el efecto en tu cuota, mira la guía sobre [cuánto sube la hipoteca en la revisión del euríbor](/blog/revision-hipoteca-euribor-cuanto-sube/).
+
+## Qué vigilar hoy
+
+No hemos podido verificar una agenda de datos para hoy, así que no damos horas que no podamos respaldar. Lo que sí está confirmado en el calendario oficial del BCE (hora peninsular):
+
+- **Miércoles 16 y jueves 17 de diciembre**: reunión del Consejo de Gobierno del BCE, con rueda de prensa el jueves 17.
+
+## Para entenderlo mejor
+
+Si los tipos altos te hacen plantearte dónde tener el dinero, la guía sobre [qué interés necesitas para no perder frente a la inflación](/blog/inflacion-que-interes-necesitas-para-no-perder/) te da una referencia, y la de [rentabilidad neta de un fondo indexado](/blog/rentabilidad-neta-fondo-indexado/) explica cuánto te cuesta de verdad invertir. Esto es información general, no una recomendación personalizada.
