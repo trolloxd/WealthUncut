@@ -1,20 +1,104 @@
 {
- "fecha": "2026-11-09",
- "generado": "2026-11-09T06:00:00.000Z",
- "nota": "Verificado el 9 de noviembre de 2026 cruzando dos comparadores independientes (HelpMyCash y Rankia, ambos actualizados el 6 de noviembre) para las cuentas. Cambios de esta actualización: salen Openbank (altas hasta el 16/11/2026) y Kutxabank (altas hasta el 22/11/2026) porque sus ofertas caducan en menos de 2 semanas. El resto de cuentas coincide en ambas fuentes. Los depósitos se mantienen como en la verificación del 30 de octubre de 2026 (HelpMyCash, Finect, Raisin): esta vez no se ha podido recontrastar cada cifra en dos fuentes, así que no se han tocado. No hay una fuente oficial única como el BOE o la AEAT: son ofertas comerciales que cambian con frecuencia.",
+ "fecha": "2026-12-11",
+ "generado": "2026-12-11T06:00:00.000Z",
+ "nota": "Verificado el 11 de diciembre de 2026 cruzando dos comparadores independientes (HelpMyCash, actualizado el 10 de diciembre, y Rankia) para las cuentas. Cambios de esta actualización: Trade Republic sube al 4,07 % TAE hasta 20.000 € (2,53 % el resto); entra Kutxabank (3,10 % el primer año, 0,75 % el segundo, altas hasta el 17/01/2027); Openbank se recupera sin fecha límite publicada. Salen Raisin Cuenta Bienvenida, B100 Cuenta Save (oferta hasta el 31/12/2026) y ABANCA porque ninguno de los dos comparadores los recoge o solo lo hace uno. Bankinter Cuenta Digital (3 %) no se incluye porque su oferta caduca el 16/12/2026. Los depósitos se mantienen como en la verificación del 30 de octubre de 2026: esta vez no se ha podido recontrastar cada cifra en dos fuentes, así que no se han tocado. No hay una fuente oficial única como el BOE o la AEAT: son ofertas comerciales que cambian con frecuencia.",
  "cuentas": [
-  { "banco": "Revolut", "producto": "Cuenta Remunerada (Estándar)", "tae": 3.51, "importeMaximo": 25000, "duracion": "4 meses desde el alta", "requisitos": "Nuevo cliente que la abre en el mes siguiente al registro; desde el segundo mes, 3 pagos con tarjeta de al menos 5 € cada 30 días", "vinculacion": false },
-  { "banco": "Raisin (vía Raisin)", "producto": "Cuenta Bienvenida", "tae": 3.1, "importeMaximo": 60000, "duracion": "3 meses", "requisitos": "Nuevo cliente de Raisin", "vinculacion": false },
-  { "banco": "Trade Republic", "producto": "Cuenta Trade Republic", "tae": 3.04, "importeMaximo": 50000, "duracion": "Indefinida (2,53% TAE sobre el exceso de 50.000 €)", "requisitos": "Nuevo cliente, IBAN español", "vinculacion": false },
-  { "banco": "B100", "producto": "Cuenta Save", "tae": 2.75, "importeMaximo": 100000, "duracion": "Tipo variable (oferta para nuevos clientes hasta el 31/12/2026)", "requisitos": "Ninguno", "vinculacion": false },
-  { "banco": "Bankinter", "producto": "Cuenta Nómina", "tae": 5.0, "importeMaximo": 10000, "duracion": "12 meses (2% TAE el segundo año)", "requisitos": "Domiciliar la nómina (más de 800 € al mes), 3 recibos y 3 pagos con tarjeta al trimestre", "vinculacion": true },
-  { "banco": "ABANCA", "producto": "Cuenta Remunerada", "tae": 2.0, "importeMaximo": null, "duracion": "12 meses", "requisitos": "Nuevo cliente, domiciliar nómina o pensión de 1.200 €+", "vinculacion": true }
+  {
+   "banco": "Trade Republic",
+   "producto": "Cuenta Trade Republic",
+   "tae": 4.07,
+   "importeMaximo": 20000,
+   "duracion": "Indefinida (2,53% TAE sobre el exceso de 20.000 €)",
+   "requisitos": "Nuevo cliente, IBAN español",
+   "vinculacion": false
+  },
+  {
+   "banco": "Revolut",
+   "producto": "Cuenta Remunerada (Estándar)",
+   "tae": 3.51,
+   "importeMaximo": 25000,
+   "duracion": "4 meses desde el alta",
+   "requisitos": "Nuevo cliente que la abre en el mes siguiente al registro; desde el segundo mes, 3 pagos con tarjeta de al menos 5 € cada 30 días",
+   "vinculacion": false
+  },
+  {
+   "banco": "Openbank",
+   "producto": "Cuenta Remunerada",
+   "tae": 3.25,
+   "importeMaximo": null,
+   "duracion": "12 meses",
+   "requisitos": "Nuevo cliente y activar Bizum; sin nómina",
+   "vinculacion": false
+  },
+  {
+   "banco": "Kutxabank",
+   "producto": "Cuenta Remunerada",
+   "tae": 3.1,
+   "importeMaximo": 100000,
+   "duracion": "Primer año (0,75% TAE el segundo)",
+   "requisitos": "Nuevo cliente, alta por la app (hasta el 17/01/2027); sin nómina",
+   "vinculacion": false
+  },
+  {
+   "banco": "Bankinter",
+   "producto": "Cuenta Nómina",
+   "tae": 5.0,
+   "importeMaximo": 10000,
+   "duracion": "12 meses (2% TAE el segundo año)",
+   "requisitos": "Domiciliar la nómina (más de 800 € al mes), 3 recibos y 3 pagos con tarjeta al trimestre",
+   "vinculacion": true
+  }
  ],
  "depositos": [
-  { "banco": "Deutsche Bank", "producto": "Confianza Más DB", "plazoMeses": 12, "tae": 3.5, "importeMinimo": 25000, "importeMaximo": 150000, "requisitos": "Con vinculación: 2,50% de base, más 0,40 puntos con nómina o pensión, 0,20 con tarjeta y 0,40 invirtiendo en un fondo", "cobertura": "FGD España" },
-  { "banco": "Mano Bank (vía Raisin)", "producto": "Depósito a 12 meses", "plazoMeses": 12, "tae": 3.31, "importeMinimo": 20000, "importeMaximo": 100000, "requisitos": "Ninguno", "cobertura": "Fondo de garantía del país de origen del banco (no el FGD español)" },
-  { "banco": "EBN", "producto": "Nuevo Ahorro a 12 meses", "plazoMeses": 12, "tae": 3.1, "importeMinimo": 5000, "importeMaximo": 400000, "requisitos": "Nuevo cliente o dinero nuevo en depósitos; sin cancelación anticipada", "cobertura": "FGD España" },
-  { "banco": "WiZink", "producto": "Depósito a 12 meses", "plazoMeses": 12, "tae": 3.0, "importeMinimo": 5000, "importeMaximo": null, "requisitos": "Ninguno", "cobertura": "FGD España" },
-  { "banco": "Self Bank", "producto": "Depósito a 12 meses", "plazoMeses": 12, "tae": 2.75, "importeMinimo": 6000, "importeMaximo": null, "requisitos": "Solo nuevos clientes, un depósito por titular", "cobertura": "FGD España" }
+  {
+   "banco": "Deutsche Bank",
+   "producto": "Confianza Más DB",
+   "plazoMeses": 12,
+   "tae": 3.5,
+   "importeMinimo": 25000,
+   "importeMaximo": 150000,
+   "requisitos": "Con vinculación: 2,50% de base, más 0,40 puntos con nómina o pensión, 0,20 con tarjeta y 0,40 invirtiendo en un fondo",
+   "cobertura": "FGD España"
+  },
+  {
+   "banco": "Mano Bank (vía Raisin)",
+   "producto": "Depósito a 12 meses",
+   "plazoMeses": 12,
+   "tae": 3.31,
+   "importeMinimo": 20000,
+   "importeMaximo": 100000,
+   "requisitos": "Ninguno",
+   "cobertura": "Fondo de garantía del país de origen del banco (no el FGD español)"
+  },
+  {
+   "banco": "EBN",
+   "producto": "Nuevo Ahorro a 12 meses",
+   "plazoMeses": 12,
+   "tae": 3.1,
+   "importeMinimo": 5000,
+   "importeMaximo": 400000,
+   "requisitos": "Nuevo cliente o dinero nuevo en depósitos; sin cancelación anticipada",
+   "cobertura": "FGD España"
+  },
+  {
+   "banco": "WiZink",
+   "producto": "Depósito a 12 meses",
+   "plazoMeses": 12,
+   "tae": 3.0,
+   "importeMinimo": 5000,
+   "importeMaximo": null,
+   "requisitos": "Ninguno",
+   "cobertura": "FGD España"
+  },
+  {
+   "banco": "Self Bank",
+   "producto": "Depósito a 12 meses",
+   "plazoMeses": 12,
+   "tae": 2.75,
+   "importeMinimo": 6000,
+   "importeMaximo": null,
+   "requisitos": "Solo nuevos clientes, un depósito por titular",
+   "cobertura": "FGD España"
+  }
  ]
 }
