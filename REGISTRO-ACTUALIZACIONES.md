@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-12
+- Actualizado: `bce-tipo-deposito`, `bce-eurusd`, `bce-otras-series`: instantánea del BCE del 2026-12-12 (`src/data/mercados/2026-12-12.json`; facilidad de depósito 2,50 %, euro/dólar 1,0820 del 11/12, €STR 2,443 y bonos a 2 y 10 años del 10/12). Commit `Datos: BCE del 2026-12-12`.
+- No pudo verificarse: `fondos-indexados` (72 días) y `catalogo-carteras` (75 días): sin fuente accesible para el TER. IPC: aún no toca (desde el 2026-12-18). `cuentas-remuneradas` al día (revisada el 2026-12-11).
+- Solo informar: `newsletter-semanal` (última 2026-11-29) y `cola-articulos` (0 programados) vencidas; revisar las rutinas de newsletter y reposición.
+- Pendiente de David: fondos y catálogo de carteras (con navegador); `keywords-search-console`; calendario fiscal 2027 (AEAT, desde el 20/12).
+- Estado del registro al terminar: VENCIDO (fondos-indexados, catalogo-carteras, newsletter-semanal, cola-articulos).
+
 ## 2026-12-11
 - Actualizado: `cuentas-remuneradas` y `cuentas-historico`: comparador revisado con HelpMyCash (`/cuentas/cuentas-remuneradas/`, actualizada el 10/12) y Rankia (ranking de cuentas remuneradas). Trade Republic 4,07 % hasta 20.000 €; entra Kutxabank (3,10 %); Openbank sin fecha límite; salen Raisin Bienvenida, B100 y ABANCA (sin dos fuentes) y no entra Bankinter Cuenta Digital (caduca el 16/12). Depósitos sin tocar (sin segunda fuente). Las URLs antiguas de HelpMyCash daban 404; la vigente es la citada.
 - No pudo verificarse: `fondos-indexados` (71 días) y `catalogo-carteras` (74 días): sin fuente accesible para el TER. IPC: aún no toca (desde el 2026-12-18).
