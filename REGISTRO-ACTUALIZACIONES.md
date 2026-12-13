@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-13
+- Actualizado: nada (BCE, euríbor, cuentas y portada al día según el comprobador).
+- No pudo verificarse: `fondos-indexados` (73 días) y `catalogo-carteras` (76 días). Quefondos (fichas por ISIN) coincide con los 6 TER actuales (0,10; 0,18; 0,12; 0,30; 0,10; 0,23), pero es una sola fuente; Finect no expone el TER de forma legible y Morningstar está bloqueado por la red. Sin segunda fuente independiente no se toca el fichero ni las fechas. El catálogo de MyInvestor no se ha podido contrastar.
+- Solo informar: `cola-articulos` vencida (0 programados; revisar la rutina de reposición) y `mercados-edicion` por vencer (última verificación 2026-12-11).
+- Pendiente de David: fondos y catálogo de carteras (con navegador); `keywords-search-console`; calendario fiscal 2027 (AEAT, desde el 20/12); IPC de noviembre desde el 18/12.
+- Estado del registro al terminar: VENCIDO (fondos-indexados, catalogo-carteras, cola-articulos); POR VENCER (mercados-edicion).
+
 ## 2026-12-12
 - Actualizado: `bce-tipo-deposito`, `bce-eurusd`, `bce-otras-series`: instantánea del BCE del 2026-12-12 (`src/data/mercados/2026-12-12.json`; facilidad de depósito 2,50 %, euro/dólar 1,0820 del 11/12, €STR 2,443 y bonos a 2 y 10 años del 10/12). Commit `Datos: BCE del 2026-12-12`.
 - No pudo verificarse: `fondos-indexados` (72 días) y `catalogo-carteras` (75 días): sin fuente accesible para el TER. IPC: aún no toca (desde el 2026-12-18). `cuentas-remuneradas` al día (revisada el 2026-12-11).
