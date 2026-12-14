@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-14
+- Actualizado: nada (BCE, euríbor, cuentas y portada al día según el comprobador).
+- No pudo verificarse: `fondos-indexados` (74 días) y `catalogo-carteras` (77 días). Quefondos responde, pero Morningstar y Finect redirigen y Rankia da 404: sin segunda fuente independiente no se toca ningún fichero ni fecha.
+- Solo informar: `mercados-edicion` vencida (última verificación 2026-12-11, 3 días; revisar la rutina de mercados) y `cola-articulos` por vencer (2 programados; la reposición actúa con menos de 7).
+- Pendiente de David: fondos y catálogo de carteras (con navegador); `keywords-search-console`; calendario fiscal 2027 (AEAT, desde el 20/12); IPC de noviembre desde el 18/12.
+- Estado del registro al terminar: VENCIDO (mercados-edicion, fondos-indexados, catalogo-carteras); POR VENCER (cola-articulos).
+
 ## 2026-12-13
 - Actualizado: nada (BCE, euríbor, cuentas y portada al día según el comprobador).
 - No pudo verificarse: `fondos-indexados` (73 días) y `catalogo-carteras` (76 días). Quefondos (fichas por ISIN) coincide con los 6 TER actuales (0,10; 0,18; 0,12; 0,30; 0,10; 0,23), pero es una sola fuente; Finect no expone el TER de forma legible y Morningstar está bloqueado por la red. Sin segunda fuente independiente no se toca el fichero ni las fechas. El catálogo de MyInvestor no se ha podido contrastar.
