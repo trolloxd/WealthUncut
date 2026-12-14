@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-11",
- "generado": "2026-12-11T06:00:00.000Z",
+ "fecha": "2026-12-14",
+ "generado": "2026-12-14T06:00:00.000Z",
  "nota": "Verificado el 11 de diciembre de 2026 cruzando dos comparadores independientes (HelpMyCash, actualizado el 10 de diciembre, y Rankia) para las cuentas. Cambios de esta actualización: Trade Republic sube al 4,07 % TAE hasta 20.000 € (2,53 % el resto); entra Kutxabank (3,10 % el primer año, 0,75 % el segundo, altas hasta el 17/01/2027); Openbank se recupera sin fecha límite publicada. Salen Raisin Cuenta Bienvenida, B100 Cuenta Save (oferta hasta el 31/12/2026) y ABANCA porque ninguno de los dos comparadores los recoge o solo lo hace uno. Bankinter Cuenta Digital (3 %) no se incluye porque su oferta caduca el 16/12/2026. Los depósitos se mantienen como en la verificación del 30 de octubre de 2026: esta vez no se ha podido recontrastar cada cifra en dos fuentes, así que no se han tocado. No hay una fuente oficial única como el BOE o la AEAT: son ofertas comerciales que cambian con frecuencia.",
  "cuentas": [
   {
