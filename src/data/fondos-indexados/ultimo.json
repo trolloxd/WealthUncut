@@ -1,7 +1,7 @@
 {
- "fecha": "2026-10-01",
- "generado": "2026-10-01T07:00:00.000Z",
- "nota": "TER e ISIN verificados cruzando al menos dos fuentes independientes por fondo: documento oficial de la gestora (KIID/KID de iShares y Amundi, descripción del índice en los KIID de Vanguard) y comparadores reconocidos (Finect, Rankia, El Economista). El TER mostrado son los gastos corrientes oficiales. Cambios de esta actualización: el fondo de iShares pasa de 0,10% a 0,12% (gastos corrientes según su KIID de febrero de 2026 y Finect; 0,10% es solo la comisión de gestión), y se corrige el índice de los fondos Vanguard Global Stock (MSCI World) y Vanguard Emerging Markets (MSCI Emerging Markets). No hay una fuente oficial única centralizada (a diferencia del IRPF): son datos comerciales de gestoras que pueden cambiar el TER con el tiempo.",
+ "fecha": "2026-12-14",
+ "generado": "2026-12-14T11:30:00.000Z",
+ "nota": "TER e ISIN revisados el 14 de diciembre de 2026 en Finect y Finanzfluss para los seis fondos. Cinco coinciden y no cambian. En Fidelity MSCI World hay discrepancia: Finect y MyInvestor muestran 0,10%, mientras Finanzfluss muestra 0,12% y Quefondos una comisión fija del 0,12%. Se mantiene el 0,10% y conviene confirmarlo en el documento de datos fundamentales del fondo. La disponibilidad por plataforma no se ha revisado esta vez. No hay una fuente oficial única centralizada: son datos comerciales de las gestoras que pueden cambiar.",
  "fondos": [
   {
    "gestora": "Fidelity",

@@ -3,6 +3,10 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-14 (revisión con navegador)
+- Actualizado: `fondos-indexados` (6 fondos contra Finect y Finanzfluss, sin cambios de TER) y `catalogo-carteras` (rentabilidades y TER de myinvestor.es; Vanguard Small-Cap pasa a 0,29%).
+- A confirmar: TER de Fidelity MSCI World (0,10% en Finect y MyInvestor, 0,12% en Finanzfluss; se mantiene 0,10%). Dos fondos propios de MyInvestor ya no salen en su página y conservan cifras del 28/09.
+
 ## 2026-12-14
 - Actualizado: nada (BCE, euríbor, cuentas y portada al día según el comprobador).
 - No pudo verificarse: `fondos-indexados` (74 días) y `catalogo-carteras` (77 días). Quefondos responde, pero Morningstar y Finect redirigen y Rankia da 404: sin segunda fuente independiente no se toca ningún fichero ni fecha.
