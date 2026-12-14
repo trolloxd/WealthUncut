@@ -4,11 +4,18 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
 import ArticleLink from '../../components/ArticleLink.astro';
 import DividendTaxCalculator from '../../components/DividendTaxCalculator';
 import TramosAhorroTabla from '../../components/TramosAhorroTabla.astro';
-import { DIVIDENDOS, IRPF_AHORRO_FUENTE } from '../../config/finance';
+import { calcularImpuestoAhorro, DIVIDENDOS, IRPF_AHORRO_FUENTE } from '../../config/finance';
+import { formatEuros } from '../../components/CalculatorUI';
+
+const ejemplos = [1000, 6000, 20000].map((bruto) => {
+  const retenido = bruto * DIVIDENDOS.retencionEspana;
+  const impuesto = calcularImpuestoAhorro(bruto);
+  return { bruto, retenido, impuesto, neto: bruto - impuesto, diferencia: impuesto - retenido };
+});
 ---
 
 <ToolLayout
-  title="Calculadora de dividendos: cuánto pagas a Hacienda"
+  title="Calculadora de impuestos de dividendos: cuánto pagas"
   name="Impuesto de los dividendos"
   description="Calcula cuánto pagas a Hacienda por tus dividendos: retención del 19 %, tramos del IRPF del ahorro y doble imposición si son extranjeros. Ves lo que te queda neto."
   pubDate={new Date('2026-10-06')}
@@ -29,6 +36,10 @@ import { DIVIDENDOS, IRPF_AHORRO_FUENTE } from '../../config/finance';
     {
       pregunta: '¿Qué pasa con los dividendos de empresas extranjeras?',
       respuesta: 'El país de origen suele retener un porcentaje según su ley o el convenio con España. En la renta puedes deducir ese impuesto, con el límite de lo que en España correspondería pagar por esa renta (la menor de las dos cantidades).',
+    },
+    {
+      pregunta: '¿Cómo tributan los dividendos de mi propia sociedad limitada?',
+      respuesta: `Como socio persona física, igual que cualquier otro dividendo: el bruto va a la base del ahorro del IRPF y la sociedad retiene un ${DIVIDENDOS.retencionEspana * 100}% a cuenta. El Impuesto sobre Sociedades que la empresa ya pagó sobre su beneficio no se deduce en tu renta.`,
     },
   ]}
 >
@@ -55,6 +66,29 @@ import { DIVIDENDOS, IRPF_AHORRO_FUENTE } from '../../config/finance';
     Si tus rentas del ahorro son bajas, puedes salir a devolver; si son altas, puedes tener que pagar más.
   </p>
 
+  <h2>Cuánto se paga: tres ejemplos calculados</h2>
+  <p>
+    Dividendos de empresas españolas, suponiendo que no tienes ninguna otra renta del ahorro en el año:
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr><th>Dividendo bruto</th><th>Retenido</th><th>IRPF real</th><th>Te queda</th><th>En la renta</th></tr>
+      </thead>
+      <tbody>
+        {ejemplos.map((e) => (
+          <tr>
+            <td>{formatEuros(e.bruto)}</td>
+            <td>{formatEuros(e.retenido)}</td>
+            <td>{formatEuros(e.impuesto)}</td>
+            <td>{formatEuros(e.neto)}</td>
+            <td>{e.diferencia > 0.5 ? `Pagas ${formatEuros(e.diferencia)} más` : 'Sin diferencia'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
   <h2>Dividendos de empresas extranjeras</h2>
   <p>
     El país donde está la empresa retiene primero un porcentaje que depende de su ley y del convenio con
@@ -72,6 +106,14 @@ import { DIVIDENDOS, IRPF_AHORRO_FUENTE } from '../../config/finance';
     En cambio, con un producto de distribución cobras los dividendos y tributas por ellos cada año. Esta
     diferencia es una de las razones por las que muchos prefieren acumulación, lo mismo que se compara en
     el <ArticleLink href="/blog/fondo-indexado-vs-etf-diferencias/">artículo de fondo indexado frente a ETF</ArticleLink>.
+  </p>
+
+  <h2>Dividendos de tu propia sociedad limitada</h2>
+  <p>
+    Si eres socio de una SL y te repartes beneficios como persona física, el dividendo tributa igual: va a
+    la base del ahorro y la sociedad retiene un {DIVIDENDOS.retencionEspana * 100}% a cuenta. El Impuesto
+    sobre Sociedades que la empresa ya pagó sobre ese beneficio no se deduce en tu renta. Si quien cobra el
+    dividendo es otra sociedad, las reglas son las del Impuesto sobre Sociedades y esta calculadora no sirve.
   </p>
 
   <h2>Qué no incluye esta calculadora</h2>
@@ -98,4 +140,8 @@ import { DIVIDENDOS, IRPF_AHORRO_FUENTE } from '../../config/finance';
     El país de origen suele retener un porcentaje según su ley o el convenio con España. En la renta puedes
     deducir ese impuesto, con el límite de lo que en España correspondería pagar por esa renta (la menor de
     las dos cantidades).</p>
+  <p><strong>¿Cómo tributan los dividendos de mi propia sociedad limitada?</strong><br />
+    Como socio persona física, igual que cualquier otro dividendo: el bruto va a la base del ahorro del IRPF y
+    la sociedad retiene un {DIVIDENDOS.retencionEspana * 100}% a cuenta. El Impuesto sobre Sociedades que la
+    empresa ya pagó sobre su beneficio no se deduce en tu renta.</p>
 </ToolLayout>

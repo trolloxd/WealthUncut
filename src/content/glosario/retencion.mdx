@@ -1,6 +1,6 @@
 ---
 termino: "Retención"
-titulo: "Qué es una retención en el IRPF y cómo se regulariza"
+titulo: "Retención del IRPF: qué es y qué porcentaje se aplica"
 description: "La retención es un pago a cuenta del IRPF que descuenta quien te paga (empresa, gestora o banco) y se regulariza en la renta. Ejemplos con fondos."
 relacionados:
   - label: "Impuestos al vender un fondo"
@@ -26,6 +26,15 @@ export const casos = [4000, 20000].map((ganancia) => {
 Una retención es un adelanto del impuesto. Quien te paga un ingreso (tu empresa, la gestora de un fondo, un banco, una sociedad que reparte
 dividendos) descuenta un porcentaje y lo ingresa en Hacienda a tu nombre. Tú recibes el resto, y en la declaración de la renta se calcula el
 impuesto real, se resta lo ya retenido y sale **a pagar o a devolver**. La retención es un pago a cuenta, no el impuesto definitivo.
+
+## Tasa de retención: los porcentajes habituales
+
+| Ingreso | Retención | Sobre qué se aplica |
+|---|---|---|
+| Reembolso de un fondo | {pct(RETENCION_REEMBOLSO_FONDOS)} % | La ganancia |
+| Dividendos | {pct(DIVIDENDOS.retencionEspana)} % | El dividendo bruto |
+| Factura de un autónomo profesional | 15 % (7 % el año de alta y los dos siguientes) | La base de la factura |
+| Nómina | Variable | El sueldo, según ingresos y situación personal |
 
 ## Dónde te retienen
 
