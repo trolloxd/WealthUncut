@@ -187,6 +187,8 @@ el 2026-09-24; keywords sin validar todavía con autocompletado.
 | comision cancelar hipoteca, cancelacion anticipada hipoteca comision, cancelar hipoteca al vender | `comision-cancelar-hipoteca` (15/11) | Programado | Clúster 8 |
 | quien esta obligado a declarar la renta, limite para declarar la renta, cuanto hay que ganar para declarar | `quien-esta-obligado-a-declarar-la-renta` (08/12) | Programado | Clúster 4 |
 | impuestos al vender una vivienda, ganancia patrimonial venta piso, exencion reinversion vivienda habitual, exencion mayores de 65 | `impuestos-al-vender-una-vivienda` (11/12) | Programado | Clúster 8 |
+| rescate plan de pensiones tributacion, cuanto tributa rescatar plan de pensiones, rescate plan pensiones 10 años | `rescate-plan-pensiones-cuanto-tributa` (15/12) | Programado | Clúster 6 |
+| cuanto se cobra de paro, calculo prestacion desempleo, paro maximo 2026, cuanto dura el paro | `cuanto-se-cobra-de-paro` (18/12) | Programado | Clúster 7 |
 
 Herramientas (añadidas el 2026-09-23) que refuerzan clústeres con intención de "calculadora":
 fondo de emergencia (clúster 5), fondo indexado vs ETF (clúster 3), impuestos al vender un fondo

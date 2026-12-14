@@ -1,0 +1,216 @@
+---
+title: "Cuánto se cobra de paro: cálculo, topes y tabla"
+description: "Cuánto cobras de paro según tu sueldo: el 70 % y el 60 % de la base, los topes con y sin hijos y cuántos meses dura, con tabla y un ejemplo calculado."
+resumen: "La prestación contributiva por desempleo es el 70 % de tu base reguladora (la media de lo cotizado por desempleo en los últimos 180 días) durante los primeros 180 días y el 60 % desde el día 181, con un mínimo y un máximo que dependen del IPREM y de si tienes hijos a cargo. Dura entre 120 y 720 días según lo cotizado en los últimos seis años."
+pubDate: 2026-12-18
+updatedDate: 2026-12-18
+author: "Alex Serra Rodríguez"
+tags: ["empleo", "ahorro"]
+categoria: "trabajo"
+sources:
+  - label: "BOE: Ley General de la Seguridad Social, arts. 266 (requisitos), 269 (duración), 270 (cuantía) y 273 (cotización durante el desempleo)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+  - label: "Seguridad Social: bases y tipos de cotización 2026 (IPREM mensual de 600 €)"
+    url: "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537"
+  - label: "BOE: Ley 31/2022 de Presupuestos Generales del Estado para 2023, disposición adicional nonagésima (cuantía del IPREM)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128"
+  - label: "BOE: Ley 35/2006 del IRPF, arts. 7.n y 17.1.b (la prestación por desempleo como rendimiento del trabajo)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+hasAffiliateLinks: false
+draft: false
+---
+
+import ArticleLink from '../../components/ArticleLink.astro';
+import { formatEuros } from '../../components/CalculatorUI';
+import { AYUDAS_VIVIENDA_JOVENES as AV } from '../../config/finance';
+
+{/* IPREM mensual (14 pagas / 14) incrementado en una sexta parte, como manda el art. 270.3 LGSS para los topes. */}
+export const ipremMes = AV.iprem14PagasAnual / 14;
+export const ipremTopes = ipremMes * (1 + 1 / 6);
+export const topes = {
+  maxSinHijos: ipremTopes * 1.75,
+  maxUnHijo: ipremTopes * 2,
+  maxDosHijos: ipremTopes * 2.25,
+  minSinHijos: ipremTopes * 0.8,
+  minConHijos: ipremTopes * 1.07,
+};
+export const conTopes = (v, max, min) => Math.min(max, Math.max(min, v));
+export const brutos = [18000, 20000, 24000, 30000, 40000];
+export const fila = (b) => {
+  const base = b / 12;
+  return {
+    b,
+    base,
+    p70: conTopes(base * 0.7, topes.maxSinHijos, topes.minSinHijos),
+    p60: conTopes(base * 0.6, topes.maxSinHijos, topes.minSinHijos),
+    p70h: conTopes(base * 0.7, topes.maxUnHijo, topes.minConHijos),
+    p60h: conTopes(base * 0.6, topes.maxUnHijo, topes.minConHijos),
+  };
+};
+export const ej = fila(24000);
+export const totalEj = ej.p70 * 6 + ej.p60 * 6;
+export const escala = [
+  [360, 539, 120], [540, 719, 180], [720, 899, 240], [900, 1079, 300], [1080, 1259, 360], [1260, 1439, 420],
+  [1440, 1619, 480], [1620, 1799, 540], [1800, 1979, 600], [1980, 2159, 660],
+];
+export const n0 = (v) => v.toLocaleString('es-ES', { useGrouping: 'always' });
+
+El paro (la prestación contributiva por desempleo) es **el 70 % de tu base reguladora durante los primeros 180 días y el 60 % a partir
+del día 181**. La base reguladora es la media de lo que has cotizado por desempleo en los últimos 180 días, que con un sueldo fijo y las
+pagas extra incluidas se parece mucho a tu sueldo bruto anual dividido entre 12. Hay un tope: sin hijos a cargo no puedes cobrar más de
+**{formatEuros(topes.maxSinHijos)} al mes**, ni menos de {formatEuros(topes.minSinHijos)} (con el IPREM de 2026). Con un sueldo de
+{formatEuros(24000)} brutos al año, eso son unos **{formatEuros(ej.p70)} al mes** los seis primeros meses y {formatEuros(ej.p60)} después.
+Abajo tienes la tabla por sueldos, cuánto dura según lo cotizado y un ejemplo completo. Las reglas salen de la Ley General de la
+Seguridad Social (arts. 266 a 273) en el BOE.
+
+## Cómo se calcula el paro, paso a paso
+
+1. **Base reguladora.** Es el promedio de las bases por las que has cotizado por desempleo en los últimos 180 días antes de quedarte sin
+   trabajo. No cuentan las horas extra. Si cobras en 14 pagas, tu base de cotización mensual ya incluye la parte proporcional de las
+   pagas extra, así que la base se acerca a tu **sueldo bruto anual entre 12**. Tu base exacta aparece en tus nóminas.
+2. **Porcentaje.** Se aplica el **70 %** a la base durante los primeros 180 días y el **60 %** desde el día 181 (art. 270.2).
+3. **Topes.** El resultado no puede pasar del máximo ni quedarse por debajo del mínimo, que dependen del IPREM y de tus hijos a cargo.
+4. **Descuentos.** El Servicio Público de Empleo paga tu cotización a la Seguridad Social mientras cobras el paro, pero te descuenta de la
+   prestación la parte que correspondería al trabajador (art. 273.1). Si procede, también te retiene IRPF. Por eso lo que llega a tu
+   cuenta es algo menos que las cifras de este artículo, que son brutas.
+
+## Mínimo y máximo del paro en 2026
+
+Los topes se calculan sobre el **IPREM mensual incrementado en una sexta parte** (para tener en cuenta las pagas extra), el vigente cuando
+nace tu derecho. Con el IPREM de 2026, {formatEuros(ipremMes)} al mes, esa referencia es de {formatEuros(ipremTopes)}:
+
+| Situación | Porcentaje | Importe al mes |
+|---|---|---|
+| Máximo sin hijos a cargo | 175 % | {formatEuros(topes.maxSinHijos)} |
+| Máximo con un hijo a cargo | 200 % | {formatEuros(topes.maxUnHijo)} |
+| Máximo con dos o más hijos a cargo | 225 % | {formatEuros(topes.maxDosHijos)} |
+| Mínimo sin hijos a cargo | 80 % | {formatEuros(topes.minSinHijos)} |
+| Mínimo con hijos a cargo | 107 % | {formatEuros(topes.minConHijos)} |
+
+Si trabajabas a tiempo parcial, los topes se ajustan a las horas que trabajabas en esos 180 días. El IPREM lo fija cada año la ley de
+presupuestos (en el glosario, [qué es el IPREM](/glosario/iprem/)); si cambia, cambian estos topes.
+
+## Tabla: cuánto se cobra de paro según tu sueldo
+
+Supuestos: contrato a jornada completa con el mismo sueldo durante los últimos 180 días, pagas extra incluidas en la base, sin horas extra
+y con el IPREM de 2026. Importes brutos al mes, antes del descuento de la cotización y del IRPF.
+
+<table>
+  <thead>
+    <tr>
+      <th>Sueldo bruto anual</th>
+      <th>Base reguladora (aprox.)</th>
+      <th>Días 1 a 180, sin hijos</th>
+      <th>Desde el día 181, sin hijos</th>
+      <th>Días 1 a 180, con un hijo</th>
+      <th>Desde el día 181, con un hijo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {brutos.map((b) => (
+      <tr>
+        <td>{formatEuros(b)}</td>
+        <td>{formatEuros(fila(b).base)}</td>
+        <td>{formatEuros(fila(b).p70)}</td>
+        <td>{formatEuros(fila(b).p60)}</td>
+        <td>{formatEuros(fila(b).p70h)}</td>
+        <td>{formatEuros(fila(b).p60h)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Lo que enseña la tabla: **a partir de unos {formatEuros(topes.maxSinHijos / 0.7 * 12)} brutos al año, el paro sin hijos ya no sube**,
+porque el 70 % de la base supera el máximo. Con {formatEuros(40000)} se cobra lo mismo que con {formatEuros(24000)} los seis primeros meses.
+Cuanto más alto es tu sueldo, más cae tu ingreso al quedarte en paro, y más importa tener un colchón propio.
+
+## Cuánto dura el paro
+
+La duración depende de los días que hayas cotizado en los **seis años anteriores** y que no hayas usado ya para otro paro (art. 269.1).
+Necesitas un mínimo de 360 días:
+
+<table>
+  <thead>
+    <tr>
+      <th>Días cotizados en los últimos 6 años</th>
+      <th>Días de paro</th>
+    </tr>
+  </thead>
+  <tbody>
+    {escala.map(([d, h, p]) => (
+      <tr>
+        <td>De {n0(d)} a {n0(h)}</td>
+        <td>{p}</td>
+      </tr>
+    ))}
+    <tr>
+      <td>2.160 o más</td>
+      <td>720</td>
+    </tr>
+  </tbody>
+</table>
+
+Es decir, cada año cotizado da unos cuatro meses de paro, hasta un máximo de dos años con seis años cotizados.
+
+## Ejemplo completo: tres años trabajados y 24.000 € de sueldo
+
+Laura lleva tres años seguidos en la misma empresa (1.095 días cotizados), cobra {formatEuros(24000)} brutos al año en 14 pagas, no tiene
+hijos y la despiden.
+
+- **Duración:** 1.095 días están en el tramo de 1.080 a 1.259, así que le corresponden **360 días** (unos 12 meses).
+- **Base reguladora:** unos {formatEuros(ej.base)} al mes ({formatEuros(24000)} entre 12).
+- **Meses 1 a 6:** el 70 % serían {formatEuros(ej.base * 0.7)}, pero el máximo sin hijos es {formatEuros(topes.maxSinHijos)}: cobra
+  **{formatEuros(ej.p70)}**.
+- **Meses 7 a 12:** el 60 % son **{formatEuros(ej.p60)}**, por debajo del máximo.
+- **Total bruto del año:** unos **{formatEuros(totalEj)}**, frente a los {formatEuros(24000)} de su sueldo.
+
+Además del paro, al irse cobra su finiquito y, según el tipo de despido, una indemnización. Puedes calcular los dos con la
+[calculadora de indemnización por despido](/herramientas/calculadora-indemnizacion-despido/) y la
+[calculadora de finiquito](/herramientas/calculadora-finiquito/); la diferencia entre ambos está explicada en
+[finiquito: cómo se calcula](/blog/finiquito-como-se-calcula/).
+
+## Quién puede cobrar el paro
+
+La Ley General de la Seguridad Social (art. 266) exige, en resumen:
+
+- Estar afiliado y de alta (o en situación asimilada) en la Seguridad Social.
+- Haber cotizado al menos **360 días** en los seis años anteriores.
+- Estar en **situación legal de desempleo**: un despido o el fin de un contrato temporal, por ejemplo. Si te vas voluntariamente, en
+  general no lo estás.
+- Inscribirte como demandante de empleo y firmar el acuerdo de actividad (buscar empleo activamente y aceptar una colocación adecuada).
+- No haber cumplido la edad ordinaria de jubilación (salvo que no tengas cotizado lo suficiente para la pensión).
+
+Si no llegas a los 360 días o agotas el paro, existen subsidios asistenciales con otras reglas y cuantías, que este artículo no cubre.
+
+## El paro y tus impuestos
+
+La prestación por desempleo es un **rendimiento del trabajo** en el IRPF (art. 17.1.b de la Ley del IRPF), igual que un sueldo: se suma a
+lo que hayas cobrado ese año de tu empresa. Si te retienen poco, puede salirte a pagar en la declaración, sobre todo si ese año tuviste
+dos pagadores (la empresa y el SEPE); lo explicamos en <ArticleLink href="/blog/quien-esta-obligado-a-declarar-la-renta/">quién está
+obligado a declarar la renta</ArticleLink>. La modalidad de **pago único** (cobrar el paro de una vez para emprender) puede estar exenta con
+las condiciones del art. 7.n de la misma ley.
+
+## Qué hacer con estos números
+
+El paro cubre una parte de tu sueldo y durante un tiempo limitado. Un buen ejercicio es comparar lo que cobrarías con lo que gastas al
+mes: la diferencia, multiplicada por los meses que tardarías en encontrar trabajo, es lo que debería cubrir tu colchón. Cómo dimensionarlo,
+en [fondo de emergencia: cuánto necesitas](/blog/fondo-de-emergencia-cuanto-necesitas/), y con tus cifras en la
+[calculadora de fondo de emergencia](/herramientas/calculadora-fondo-de-emergencia/). Si lo que te preocupa es una baja médica y no un
+despido, las reglas son otras: [baja laboral, cuánto se cobra](/blog/baja-laboral-cuanto-se-cobra/).
+
+## Preguntas frecuentes
+
+**¿Cuánto se cobra de paro?**
+El 70 % de tu base reguladora los primeros 180 días y el 60 % después, con un máximo de {formatEuros(topes.maxSinHijos)} al mes sin hijos
+y un mínimo de {formatEuros(topes.minSinHijos)} (IPREM de 2026). Con hijos a cargo los topes son más altos.
+
+**¿Cuál es el máximo que se puede cobrar de paro?**
+Sin hijos, {formatEuros(topes.maxSinHijos)} al mes; con un hijo, {formatEuros(topes.maxUnHijo)}; con dos o más, {formatEuros(topes.maxDosHijos)}.
+Son el 175 %, el 200 % y el 225 % del IPREM mensual incrementado en una sexta parte.
+
+**¿Cuántos meses de paro me corresponden?**
+Depende de los días cotizados en los seis últimos años: con 360 días cotizados, 120 días de paro; con 2.160 o más, el máximo de 720 días.
+
+**¿Lo que cobro de paro es neto?**
+No. A la cuantía bruta se le descuenta la cotización a la Seguridad Social que corresponde al trabajador y, si procede, la retención de
+IRPF.

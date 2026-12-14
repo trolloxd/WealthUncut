@@ -1,0 +1,213 @@
+---
+title: "Rescate del plan de pensiones: cuánto tributa, con ejemplos"
+description: "Cuánto IRPF pagas al rescatar un plan de pensiones de una vez o en varios años, con tablas calculadas sobre un sueldo de 30.000 € y los tramos de la AEAT."
+resumen: "Todo lo que sacas de un plan de pensiones, lo aportado y lo ganado, tributa como rendimiento del trabajo en la base general del IRPF, sumado a tus otros ingresos de ese año. Por eso rescatarlo de una vez suele costar más que repartirlo en varios años: cuanto más sacas en un mismo año, más parte del rescate cae en los tramos altos."
+pubDate: 2026-12-15
+updatedDate: 2026-12-15
+author: "Alex Serra Rodríguez"
+tags: ["pensiones", "impuestos", "calculadoras"]
+categoria: "jubilacion"
+sources:
+  - label: "AEAT, Manual práctico de Renta 2025: reducciones por aportaciones a sistemas de previsión social (tributación de las prestaciones)"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c13-determinacion-renta-contribuyente-sujeta-gravamen/reducciones-base-imponible-general/reducciones-aportaciones-contribuciones-sistemas-prevision-social/normas-comunes-aplicables-aportaciones-sistemas-social/cuadro-reducciones-aportaciones-contribuciones-sps.html"
+  - label: "AEAT, Manual práctico de Renta 2025: gravamen estatal de la base liquidable general"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-estatal.html"
+  - label: "AEAT, Manual práctico de Renta 2025: escala autonómica de la Comunidad de Madrid"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico/comunidad-madrid.html"
+  - label: "BOE: Ley 35/2006 del IRPF (art. 17.2.a, prestaciones de planes de pensiones como rendimientos del trabajo; art. 20; disposición transitoria duodécima)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+  - label: "BOE: texto refundido de la Ley de Planes y Fondos de Pensiones (art. 8.6 y 8.8, contingencias y disposición a los diez años; disposición transitoria séptima)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2002-24252"
+  - label: "BOE: Reglamento de planes y fondos de pensiones (art. 10, prestación en forma de capital, de renta o mixta)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-3453"
+hasAffiliateLinks: false
+draft: false
+---
+
+import ArticleLink from '../../components/ArticleLink.astro';
+import { formatEuros } from '../../components/CalculatorUI';
+import {
+  PLAN_PENSIONES as PP,
+  OBLIGACION_DECLARAR as OD,
+  IRPF_GENERAL_ESTATAL as EST,
+  IRPF_GENERAL_AUTONOMICO as AUT,
+  IRPF_GASTO_DEDUCIBLE_TRABAJO as GASTO,
+  IRPF_MINIMO_CONTRIBUYENTE as MIN,
+  calcularReduccionTrabajo,
+  calcularProgresivo,
+  calcularCotizacionSSMensual,
+} from '../../config/finance';
+
+{/* IRPF de un contribuyente menor de 65 años con rendimientos del trabajo, en Madrid. El rescate suma rendimiento del trabajo
+    sin cotización a la Seguridad Social. La reducción del art. 20 se calcula sobre el rendimiento antes de los 2.000 € de gastos
+    (art. 20, último párrafo). Con un sueldo de 30.000 € la reducción no se aplica en ningún caso. */}
+export const escalaMadrid = AUT.madrid.brackets;
+export const irpf = (ingresos, ss) => {
+  const rnUmbral = Math.max(0, ingresos - ss);
+  const red = calcularReduccionTrabajo(rnUmbral);
+  const base = Math.max(0, rnUmbral - GASTO - red);
+  const m = MIN.general;
+  return Math.max(0, calcularProgresivo(base, EST.brackets) - calcularProgresivo(m, EST.brackets)) +
+    Math.max(0, calcularProgresivo(base, escalaMadrid) - calcularProgresivo(m, escalaMadrid));
+};
+export const sueldo = 30000;
+export const ss = calcularCotizacionSSMensual(sueldo / 12) * 12;
+export const irpfSueldo = irpf(sueldo, ss);
+export const extra = (rescate, anios) => anios * (irpf(sueldo + rescate / anios, ss) - irpfSueldo);
+export const pctDe = (parte, total) => ((parte / total) * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+export const rescates = [10000, 30000, 60000];
+export const plazos = [1, 3, 5, 10];
+export const baseSueldo = sueldo - ss - GASTO;
+export const tipoTramo = (base) => {
+  const t = (br) => br.find((b) => base < b.hasta).tipo;
+  return t(EST.brackets) + t(escalaMadrid);
+};
+export const pctTipo = (t) => (t * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %';
+export const ahorroRepartir = extra(60000, 1) - extra(60000, 5);
+
+Al rescatar un plan de pensiones, **todo lo que cobras tributa en el IRPF**: lo que aportaste y lo que ha ganado. Hacienda lo trata
+como {PP.tributaComo}, igual que un sueldo, y lo suma a tus demás ingresos de ese año. Por eso no hay un porcentaje fijo: depende de
+cuánto saques y de cuánto ganes ese año. Con un sueldo de {formatEuros(sueldo)} brutos en Madrid, rescatar {formatEuros(60000)} de una
+vez cuesta unos **{formatEuros(extra(60000, 1))}** de IRPF ({pctDe(extra(60000, 1), 60000)} de lo rescatado); repartido en cinco
+años, unos **{formatEuros(extra(60000, 5))}**. Abajo tienes el cálculo, la tabla completa y lo que conviene saber antes de pedir el dinero.
+Es información general, no una recomendación sobre tu caso.
+
+## Cómo tributa el rescate de un plan de pensiones
+
+La Ley del IRPF (art. 17.2.a) incluye las prestaciones de los planes de pensiones entre los **rendimientos del trabajo**. Eso tiene
+tres consecuencias que sorprenden a mucha gente:
+
+1. **Tributa todo, no solo la ganancia.** En un fondo de inversión solo pagas por lo que has ganado (lo explicamos en
+   [cómo tributan los fondos de inversión](/blog/como-tributan-los-fondos-de-inversion-en-espana/)). En el plan de pensiones
+   pagas también por lo que aportaste, porque esas aportaciones ya redujeron tu base imponible cuando las hiciste (hasta
+   {formatEuros(PP.limiteIndividual)} al año en un plan individual).
+2. **Va a la base general, no a la del ahorro.** Se le aplica la misma escala que a un sueldo, con tipos que en Madrid van del
+   {pctTipo(EST.brackets[0].tipo + escalaMadrid[0].tipo)} al {pctTipo(EST.brackets[EST.brackets.length - 1].tipo + escalaMadrid[escalaMadrid.length - 1].tipo)}, y no los tramos más bajos del ahorro que pagan los fondos
+   (los tienes en [tramos del IRPF del ahorro](/blog/tramos-irpf-ahorro/)).
+3. **Se suma a tus otros ingresos del año.** Si ese año cobras sueldo o pensión, el rescate se coloca encima y paga al tipo de los
+   tramos más altos a los que llegues.
+
+Lo mismo vale para el dinero que sacas sin jubilarte, por ejemplo con la regla de los diez años que explicamos más abajo: la ley le da
+el mismo tratamiento fiscal que a una prestación.
+
+## Cuánto IRPF pagas según cómo lo rescates
+
+Supuesto del cálculo: persona menor de 65 años, residente en la Comunidad de Madrid, con un sueldo de {formatEuros(sueldo)} brutos
+al año, sin hijos ni otras rentas. Su IRPF sin rescate es de unos {formatEuros(irpfSueldo)}. La tabla muestra cuánto IRPF **adicional**
+paga por el rescate si lo cobra entero en un año o repartido a partes iguales en 3, 5 o 10 años, manteniendo el mismo sueldo. Escalas
+estatal y autonómica del Manual práctico de Renta 2025 de la AEAT; sin deducciones autonómicas.
+
+<table>
+  <thead>
+    <tr>
+      <th>Rescate total</th>
+      <th>De una vez</th>
+      <th>En 3 años</th>
+      <th>En 5 años</th>
+      <th>En 10 años</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rescates.map((r) => (
+      <tr>
+        <td>{formatEuros(r)}</td>
+        {plazos.map((n) => (
+          <td>{formatEuros(extra(r, n))} ({pctDe(extra(r, n), r)})</td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Entre paréntesis, el IRPF como porcentaje de lo rescatado. Lo que se ve:
+
+- **Con rescates pequeños casi no hay diferencia.** {formatEuros(10000)} encima de un sueldo de {formatEuros(sueldo)} caben casi enteros en
+  el mismo tramo, así que da igual sacarlos de golpe o en partes.
+- **Con rescates grandes, repartir ahorra mucho.** Sacar {formatEuros(60000)} de una vez cuesta unos {formatEuros(ahorroRepartir)} más que
+  repartirlos en cinco años. El motivo es que, de una vez, buena parte del dinero entra en los tramos del {pctTipo(tipoTramo(40000))}, del
+  {pctTipo(tipoTramo(58000))} e incluso del {pctTipo(tipoTramo(70000))}; repartido, la mayor parte se queda en el del {pctTipo(tipoTramo(baseSueldo))}.
+- **El suelo es tu propio tipo.** Repartas lo que repartas, cada euro paga al menos el tipo del tramo en el que ya está tu sueldo
+  (aquí, el {pctTipo(tipoTramo(baseSueldo))}). Repartir solo evita subir de tramo; no lo baja.
+
+## El cálculo paso a paso, con 30.000 € de rescate
+
+1. **Base del sueldo.** {formatEuros(sueldo)} brutos, menos {formatEuros(ss)} de cotización a la Seguridad Social y {formatEuros(GASTO)}
+   de gastos deducibles: base liquidable de {formatEuros(baseSueldo)}. Su tramo combinado en Madrid es el {pctTipo(tipoTramo(baseSueldo))}.
+2. **Rescate de una vez.** Los {formatEuros(30000)} se suman y la base sube a {formatEuros(baseSueldo + 30000)}. Una parte paga el
+   {pctTipo(tipoTramo(baseSueldo))}, otra el {pctTipo(tipoTramo(35300))} y el resto el {pctTipo(tipoTramo(40000))}, porque la base cruza los
+   umbrales de 35.200 € de la escala estatal y de 35.425,68 € de la madrileña. IRPF adicional: {formatEuros(extra(30000, 1))}.
+3. **Rescate en tres años.** Cada año se suman {formatEuros(10000)} y la base llega a {formatEuros(baseSueldo + 10000)}, apenas por encima de
+   esos umbrales: casi todo paga el {pctTipo(tipoTramo(baseSueldo))}. IRPF adicional en total: {formatEuros(extra(30000, 3))}, unos
+   {formatEuros(extra(30000, 1) - extra(30000, 3))} menos.
+
+Si vives en otra comunidad, los umbrales y los tipos cambian: compara la escala de cada una en el
+[ranking de IRPF por comunidades](/herramientas/ranking-irpf-comunidades/).
+
+## Cuándo puedes rescatar el plan
+
+El dinero de un plan de pensiones no está disponible cuando quieras. La Ley de Planes y Fondos de Pensiones fija estos casos:
+
+| Supuesto | Qué dice la ley |
+|---|---|
+| Jubilación | Al jubilarte según tu régimen de la Seguridad Social (o desde los 65 años si no puedes acceder a la jubilación) |
+| Incapacidad permanente | Total para la profesión habitual, absoluta o gran invalidez |
+| Fallecimiento | Cobran los beneficiarios que hayas designado |
+| Dependencia | Severa o gran dependencia |
+| Desempleo de larga duración o enfermedad grave | En las condiciones que fija el reglamento |
+| Aportaciones con diez años de antigüedad | En los planes individuales y asociados, puedes sacar lo aportado hace al menos diez años (y lo que ha rentado); en los de empleo, solo si el plan lo prevé |
+
+La regla de los diez años es la más nueva: las aportaciones hechas hasta el 31 de diciembre de 2015 se pueden rescatar desde el 1 de
+enero de 2025, y cada aportación posterior queda disponible cuando cumple diez años. Ese dinero tributa igual que el resto de
+prestaciones, así que si piensas usarla, la tabla de arriba te sirve para ver cuánto te costaría con tu sueldo actual.
+
+## De una vez, en renta o mixto: las formas de cobrarlo
+
+El Reglamento de planes y fondos de pensiones permite cobrar la prestación de varias formas, según lo que prevea tu plan:
+
+- **En forma de capital:** un único pago, en el momento o más adelante. Es la opción que más IRPF puede costar si el importe es alto.
+- **En forma de renta:** pagos periódicos, con al menos uno cada año. Cada año tributas solo por lo cobrado ese año.
+- **Mixta:** una parte en capital y el resto en renta.
+
+Salvo que tu plan diga otra cosa, el reglamento te deja fijar y cambiar **cuándo** y **cómo** cobras. Por eso puede compensar esperar a
+un año con menos ingresos, por ejemplo uno en el que ya no cobres sueldo y tu pensión sea más baja que él: el mismo rescate cae en tramos
+más bajos.
+
+## Lo que pagas ahora frente a lo que ahorraste al aportar
+
+El plan de pensiones tiene sentido fiscal cuando el tipo al que rescatas es **más bajo** que el tipo al que desgravaste. Si aportaste
+con un tipo marginal del {pctTipo(tipoTramo(baseSueldo))} y rescatas al mismo tipo, la ventaja fiscal desaparece y solo te queda haber
+retrasado el pago. Si rescatas de golpe y llegas al {pctTipo(tipoTramo(40000))}, pagas más de lo que te ahorraste. Lo explicamos con
+cifras en [plan de pensiones: cuánto desgrava y cuándo compensa](/blog/plan-de-pensiones-cuanto-desgrava/), y puedes simular aportación,
+comisiones y tipos al aportar y al rescatar en la herramienta [plan de pensiones vs fondo indexado](/herramientas/plan-pensiones-vs-fondo-indexado/).
+Si dudas entre los dos productos, también está la guía <ArticleLink href="/blog/plan-pensiones-o-fondo-indexado/">plan de pensiones o fondo indexado</ArticleLink>.
+
+## Retención, declaración y otros detalles
+
+- **Retención:** la gestora retiene una parte a cuenta del IRPF al pagarte. No es el impuesto final: se ajusta en la declaración de la
+  renta, donde el rescate se suma a tus demás ingresos.
+- **Obligación de declarar:** si ese año también cobras sueldo o pensión, el plan suele ser un segundo pagador. En la Renta {OD.ejercicio}, con más de un pagador el límite para estar
+  obligado a declarar baja de {formatEuros(OD.trabajoUnPagador)} a {formatEuros(OD.trabajoVariosPagadores)} si lo cobrado del segundo y
+  siguientes supera {formatEuros(OD.segundoPagador)} al año. Los detalles, en <ArticleLink href="/blog/quien-esta-obligado-a-declarar-la-renta/">quién está obligado a declarar la renta</ArticleLink>.
+- **Aportaciones anteriores a 2007:** la ley mantiene un régimen transitorio (disposición transitoria duodécima de la Ley del IRPF) con
+  una reducción para la parte correspondiente a aportaciones hechas hasta el 31 de diciembre de 2006, si se cumplen sus plazos. Afecta a
+  pocas personas jóvenes y este artículo no la incluye en los cálculos.
+- **Cuándo te toca:** si quieres situar la jubilación en el tiempo, la edad y los años cotizados están en
+  <ArticleLink href="/blog/edad-jubilacion-2027/">edad de jubilación en 2027</ArticleLink>.
+
+## Preguntas frecuentes
+
+**¿Cuánto se paga por rescatar un plan de pensiones?**
+No hay un porcentaje fijo. El rescate se suma a tus demás rendimientos del trabajo del año y paga según los tramos de la escala general
+del IRPF. Con un sueldo de {formatEuros(sueldo)} en Madrid, el IRPF del rescate va del {pctDe(extra(10000, 1), 10000)} de lo rescatado
+(con {formatEuros(10000)}) al {pctDe(extra(60000, 1), 60000)} (con {formatEuros(60000)} de una vez).
+
+**¿Tributa solo la rentabilidad o también lo aportado?**
+Todo. Las aportaciones redujeron tu base imponible cuando las hiciste, así que al rescatarlas tributan junto con lo que hayan ganado.
+
+**¿Es mejor rescatarlo de una vez o poco a poco?**
+Con importes pequeños apenas cambia. Con importes grandes, repartirlo en varios años o cobrarlo en un año con menos ingresos suele
+reducir el IRPF, porque evita que el rescate llegue a los tramos altos. La decisión depende también de para qué necesites el dinero.
+
+**¿Puedo sacar el dinero del plan sin jubilarme?**
+Sí, en los supuestos de la ley: incapacidad, dependencia, desempleo de larga duración, enfermedad grave y, en los planes individuales,
+las aportaciones con al menos diez años de antigüedad (en los planes individuales y asociados). Todos tributan igual que el rescate por jubilación.
