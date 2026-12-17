@@ -1,0 +1,164 @@
+---
+title: "Modelo 721: quién debe presentarlo en 2027, con ejemplos"
+description: "Quién tiene que presentar el modelo 721 de criptomonedas en 2027: el umbral conjunto, qué cuenta como extranjero, el plazo y siete casos resueltos."
+resumen: "Tienes que presentar el modelo 721 si a 31 de diciembre tus criptomonedas custodiadas en el extranjero superan, sumadas, los 50.000 €. Se presenta del 1 de enero al 31 de marzo del año siguiente, es informativo (no se paga nada por él) y en años posteriores solo se repite si el saldo sube más de 20.000 € o dejas de tener lo declarado."
+pubDate: 2026-12-29
+updatedDate: 2026-12-29
+author: "Alex Serra Rodríguez"
+tags: ["impuestos", "calculadoras", "educación financiera"]
+categoria: "criptomonedas"
+sources:
+  - label: "AEAT: modelo 721, monedas virtuales respecto de las que no hay obligación de informar"
+    url: "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-721-decla-sobre-monedas-extranjero/preguntas-frecuentes-sobre-modelo-721/respecto-que-monedas-virtuales-no-informacion.html"
+  - label: "AEAT: modelo 721, plazo de presentación y años sucesivos"
+    url: "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-721-decla-sobre-monedas-extranjero/preguntas-frecuentes-sobre-modelo-721/plazo-presentacion-modelo-721.html"
+  - label: "AEAT: modelo 721, cuándo se entiende una moneda virtual situada en el extranjero"
+    url: "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-721-decla-sobre-monedas-extranjero/preguntas-frecuentes-sobre-modelo-721/cuando-se-entiende-moneda-virtual-extranjero.html"
+hasAffiliateLinks: false
+draft: false
+---
+
+import { formatEuros } from '../../components/CalculatorUI';
+import { MODELO_721, MODELO_720 } from '../../config/finance';
+
+export const U = MODELO_721.umbralConjunto;
+export const I = MODELO_721.incrementoParaRepetir;
+export const primera = [
+  { caso: 'Todo en una plataforma extranjera', detalle: [62000] },
+  { caso: 'Dos plataformas extranjeras', detalle: [31000, 24000] },
+  { caso: 'Tres monedas en el extranjero, ninguna grande', detalle: [19000, 18000, 16000] },
+  { caso: 'Dos plataformas extranjeras', detalle: [28000, 15000] },
+].map((c) => {
+  const total = c.detalle.reduce((s, v) => s + v, 0);
+  return { ...c, total, obliga: total > U };
+});
+export const DECLARADO = 62000;
+export const despues = [75000, 81000, 83500, 55000].map((saldo) => ({
+  saldo,
+  cambio: saldo - DECLARADO,
+  obliga: saldo - DECLARADO > I,
+}));
+
+**Tienes que presentar el modelo 721 si, a 31 de diciembre de 2026, tus criptomonedas custodiadas en el extranjero valen en conjunto más de {formatEuros(U)}.** El plazo es del 1 de enero al 31 de marzo de 2027. Es una declaración informativa: por presentarla no pagas ningún impuesto.
+
+Si las guardas tú mismo con tus propias claves, o las tienes en un custodio obligado a informar en España, esas no cuentan para el umbral. El resto del artículo es cómo hacer esa suma sin equivocarse.
+
+## Las tres preguntas que deciden
+
+1. **¿Quién custodia tus criptomonedas?** Para el 721 solo cuentan las que se consideran situadas en el extranjero.
+2. **¿Cuánto valen todas esas juntas, en euros, a 31 de diciembre?** El umbral es conjunto, no por moneda ni por plataforma.
+3. **¿Lo presentaste ya otro año?** Si sí, la regla para volver a presentarlo es distinta.
+
+## Qué se considera "en el extranjero"
+
+La clave es quién guarda las claves privadas, no dónde está la sede que te suena ni en qué idioma está la app.
+
+| Dónde están tus criptomonedas | ¿Cuentan para el 721? |
+|---|---|
+| En una plataforma que las custodia y **no** está obligada a informar en España de tus saldos | Sí |
+| En una plataforma que las custodia y **sí** está obligada a presentar en España esa información | No |
+| En un monedero tuyo, físico o de software, del que **solo tú** controlas las claves privadas | No |
+
+Si no sabes en qué fila cae tu plataforma, pregúntaselo por escrito: si informa de tus saldos a la Agencia Tributaria española. Una marca conocida puede operar a través de una sociedad española o de una extranjera, y el resultado cambia.
+
+## El umbral es conjunto: cuatro ejemplos
+
+El error más habitual es mirar cada moneda o cada app por separado. La AEAT suma todas las monedas virtuales en el extranjero. Con cifras inventadas, a 31 de diciembre:
+
+<table>
+  <thead>
+    <tr><th>Situación</th><th>Saldos</th><th>Suma</th><th>¿Presenta el 721?</th></tr>
+  </thead>
+  <tbody>
+    {primera.map((c) => (
+      <tr>
+        <td>{c.caso}</td>
+        <td>{c.detalle.map((v) => formatEuros(v)).join(' + ')}</td>
+        <td>{formatEuros(c.total)}</td>
+        <td>{c.obliga ? 'Sí' : 'No'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Fíjate en la tercera fila: ninguna posición llega ni a {formatEuros(20000)} y aun así hay que presentarlo. Y cuando se supera el límite, **se informa de todas las monedas virtuales en el extranjero**, no solo de la parte que excede.
+
+## Si ya lo presentaste un año anterior
+
+No hay que repetirlo cada año. La declaración vuelve a ser obligatoria cuando el saldo conjunto a 31 de diciembre **ha subido más de {formatEuros(I)} respecto al que determinó la última declaración**.
+
+Ejemplo: presentaste el 721 con un saldo conjunto de {formatEuros(DECLARADO)}.
+
+<table>
+  <thead>
+    <tr><th>Saldo a 31 de diciembre de 2026</th><th>Diferencia con lo declarado</th><th>¿Vuelve a presentarlo por saldo?</th></tr>
+  </thead>
+  <tbody>
+    {despues.map((d) => (
+      <tr>
+        <td>{formatEuros(d.saldo)}</td>
+        <td>{d.cambio > 0 ? '+' : ''}{formatEuros(d.cambio)}</td>
+        <td>{d.obliga ? 'Sí' : 'No'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+La comparación se hace con la última declaración presentada, no con el 31 de diciembre del año anterior. Si ibas subiendo {formatEuros(12000)} cada año, puedes superar el incremento en el segundo año aunque ninguno de los dos saltos lo supere por sí solo.
+
+Hay un segundo motivo para presentarlo: **haber dejado de ser titular antes del 31 de diciembre** de monedas virtuales por las que estabas obligado a declarar. Si declaraste y este año lo has vendido todo, toca informar de esa baja aunque tu saldo final sea cero.
+
+## Qué se informa
+
+Para cada moneda virtual en el extranjero, la declaración recoge, entre otros datos, su denominación, su valor en euros a 31 de diciembre, la entidad que la custodia y el país o territorio en el que está situada. Por eso conviene reunir antes de fin de año:
+
+- El extracto de saldos a 31 de diciembre de cada plataforma, con fecha.
+- El valor en euros de cada moneda ese día y de dónde sale la cotización.
+- El nombre legal de la sociedad que custodia, su país y su dirección o su web.
+
+Hacer captura o descargar el informe **el propio 31 de diciembre** te ahorra mucho trabajo en marzo. Algunas plataformas cambian lo que dejan exportar.
+
+## El 721 no sustituye a la renta
+
+Son dos obligaciones distintas:
+
+- **El modelo 721 informa de lo que tienes** a 31 de diciembre. No genera cuota.
+- **La declaración de la renta grava lo que has ganado**: ventas por euros, cambios de una criptomoneda por otra o pagos con criptomonedas. Eso se declara aunque tu saldo sea muy inferior a {formatEuros(U)}.
+
+Puedes tener que presentar uno, la otra o los dos. Cómo se calcula la ganancia, con ejemplos, está en [cómo tributan las criptomonedas en España](/blog/criptomonedas-hacienda-como-tributan-espana/). Y si arrastras pérdidas de otros años, mira [cómo compensar pérdidas de años anteriores](/blog/compensar-perdidas-anos-anteriores-renta/).
+
+## En qué se diferencia del modelo 720
+
+Se parecen en el plazo y en la lógica, pero miran cosas distintas.
+
+| | Modelo 720 | Modelo 721 |
+|---|---|---|
+| Qué declara | Cuentas, valores e inmuebles en el extranjero | Monedas virtuales en el extranjero |
+| Umbral | {formatEuros(MODELO_720.umbralPorBloque)} **por cada bloque** | {formatEuros(U)} **en conjunto** |
+| Volver a presentarlo | Si un bloque sube más de {formatEuros(MODELO_720.incrementoParaRepetir)} | Si el saldo conjunto sube más de {formatEuros(I)} |
+| Plazo | Del 1 de enero al 31 de marzo | Del 1 de enero al 31 de marzo |
+
+Las criptomonedas no se suman a tus cuentas o a tus acciones para ver si llegas al umbral del 720. Para esa otra parte tienes la guía de [quién tiene que presentar el modelo 720](/blog/modelo-720-quien-tiene-que-presentarlo/) y el [comprobador del modelo 720](/herramientas/calculadora-modelo-720/).
+
+## Qué hacer antes del 31 de marzo de 2027
+
+1. Haz la lista de todos los sitios donde tienes criptomonedas.
+2. Marca cuáles son de custodia extranjera y cuáles no.
+3. Suma en euros las de custodia extranjera, a 31 de diciembre de 2026.
+4. Compara con {formatEuros(U)} o, si ya presentaste el modelo, con tu última declaración más {formatEuros(I)}.
+5. Si toca, preséntalo en la sede electrónica de la AEAT dentro del plazo. Apúntate la fecha con el [calendario fiscal del inversor](/herramientas/calendario-fiscal/).
+6. Si no toca, guarda la suma y los extractos igualmente.
+
+## Preguntas frecuentes
+
+**¿Tengo que presentar el 721 si no he vendido nada?**
+Sí, si superas el umbral. El 721 depende del saldo a 31 de diciembre, no de que hayas vendido.
+
+**¿Cuentan las criptomonedas de mi monedero físico?**
+No, si solo tú controlas las claves privadas. No se consideran situadas en el extranjero a efectos de este modelo.
+
+**¿El umbral es por cada plataforma?**
+No. Se suman todas las monedas virtuales que tengas custodiadas en el extranjero, estén en una plataforma o en varias.
+
+**¿Se paga algo por presentar el modelo 721?**
+No. Es informativo. Lo que se paga, en su caso, es el IRPF por las ganancias, en la declaración de la renta.

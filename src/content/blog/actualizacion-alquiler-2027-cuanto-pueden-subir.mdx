@@ -1,0 +1,124 @@
+---
+title: "Actualización del alquiler 2027: cuánto te pueden subir"
+description: "Cuánto te pueden subir el alquiler en 2027: el tope del 2 % sin acuerdo, el IRAV, cuándo no cabe ninguna subida y ejemplos calculados por renta."
+resumen: "Si tu contrato cumple años antes del 31 de diciembre de 2027 y no pactas otra cosa con el casero, la subida no puede pasar del 2 %, y no cabe ninguna si tu renta supera el límite del índice de precios de referencia. Sin cláusula de actualización en el contrato, no hay subida anual."
+pubDate: 2026-12-25
+updatedDate: 2026-12-25
+author: "Alex Serra Rodríguez"
+tags: ["vivienda", "ahorro", "educación financiera"]
+categoria: "vivienda"
+sources:
+  - label: "BOE: Real Decreto-ley 29/2026, de 6 de octubre (artículo 3 y disposición final sexta)"
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20823"
+  - label: "BOE: Ley 29/1994, de Arrendamientos Urbanos, texto consolidado (artículo 18)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003"
+  - label: "INE: Índice de referencia de arrendamientos de vivienda (IRAV), últimos datos"
+    url: "https://www.ine.es/dyn/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177110&menu=ultiDatos&idp=1254735976607"
+hasAffiliateLinks: false
+draft: false
+---
+
+import { formatEuros } from '../../components/CalculatorUI';
+
+export const TOPE = 0.02;
+export const IRAV = 0.0232;
+export const pct = (v) => (v * 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+export const rentas = [600, 750, 900, 1100, 1400].map((renta) => ({
+  renta,
+  conTope: renta * (1 + TOPE),
+  conIrav: renta * (1 + IRAV),
+  subidaTope: renta * TOPE,
+  subidaIrav: renta * IRAV,
+}));
+export const eur = (v) => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+
+**Si tu contrato cumple años antes del 31 de diciembre de 2027 y no llegas a un nuevo acuerdo con tu casero, no te pueden subir el alquiler más de un {pct(TOPE)} %.** Y si tu renta ya supera el límite del sistema de índices de precios de referencia, no te la pueden subir nada. Lo dice la disposición final sexta del Real Decreto-ley 29/2026, en vigor desde octubre de 2026.
+
+En euros: un alquiler de 900 € puede pasar, sin acuerdo, a **{eur(900 * (1 + TOPE))}** como máximo. Son {eur(900 * TOPE)} más al mes.
+
+Debajo tienes cómo saber qué caso es el tuyo, los números por renta y qué hacer si te llega una subida mayor.
+
+## Cómo saber cuánto te pueden subir, en cuatro preguntas
+
+Contesta por orden y para en la primera que te afecte.
+
+1. **¿Tu contrato dice que la renta se actualiza?** Si no hay ningún pacto de actualización, no hay subida anual. El artículo 18.1 de la Ley de Arrendamientos Urbanos es claro: en defecto de pacto expreso, la renta no se actualiza.
+2. **¿Se cumple ya el año de contrato?** La actualización solo puede hacerse en la fecha en la que se cumple cada año de vigencia. Si firmaste un 10 de marzo, la fecha es el 10 de marzo.
+3. **¿Tu renta supera el límite del índice de precios de referencia?** Si es así y la anualidad se cumple antes del 31 de diciembre de 2027, no procede ningún incremento.
+4. **¿Has firmado un pacto nuevo con el casero sobre la subida?** Si sí, se aplica lo que hayáis acordado. Si no, el máximo es el {pct(TOPE)} %.
+
+## El tope del 2 % y el IRAV no son lo mismo
+
+Se mezclan mucho, y conviene separarlos:
+
+- **El IRAV** es el Índice de Referencia para la Actualización Anual de los Contratos de Arrendamiento de Vivienda. Lo calcula el INE cada mes. La ley lo usa cuando el contrato prevé actualizar la renta sin concretar con qué índice, y lo fija como límite de la actualización anual. Para cada contrato se toma el último dato publicado en la fecha en la que toca actualizar.
+- **El tope del {pct(TOPE)} %** es una limitación extraordinaria y temporal. Se aplica a las anualidades que se cumplen entre la entrada en vigor del decreto y el 31 de diciembre de 2027, cuando no hay un nuevo pacto entre las partes.
+
+El 15 de diciembre de 2026, el INE publicó el IRAV de noviembre: un **{pct(IRAV)} %**. Con ese dato, el tope del {pct(TOPE)} % es el más bajo de los dos. Si algún mes el IRAV bajara del {pct(TOPE)} %, mandaría el IRAV. Y si tu contrato prevé una subida menor, manda tu contrato.
+
+## Cuánto es en euros, según lo que pagas
+
+| Pagas ahora | Máximo sin acuerdo ({pct(TOPE)} %) | Subida al mes | Subida al año | Referencia: con el IRAV de noviembre de 2026 ({pct(IRAV)} %) |
+|---|---|---|---|---|
+| {formatEuros(rentas[0].renta)} | {eur(rentas[0].conTope)} | {eur(rentas[0].subidaTope)} | {eur(rentas[0].subidaTope * 12)} | {eur(rentas[0].conIrav)} |
+| {formatEuros(rentas[1].renta)} | {eur(rentas[1].conTope)} | {eur(rentas[1].subidaTope)} | {eur(rentas[1].subidaTope * 12)} | {eur(rentas[1].conIrav)} |
+| {formatEuros(rentas[2].renta)} | {eur(rentas[2].conTope)} | {eur(rentas[2].subidaTope)} | {eur(rentas[2].subidaTope * 12)} | {eur(rentas[2].conIrav)} |
+| {formatEuros(rentas[3].renta)} | {eur(rentas[3].conTope)} | {eur(rentas[3].subidaTope)} | {eur(rentas[3].subidaTope * 12)} | {eur(rentas[3].conIrav)} |
+| {formatEuros(rentas[4].renta)} | {eur(rentas[4].conTope)} | {eur(rentas[4].subidaTope)} | {eur(rentas[4].subidaTope * 12)} | {eur(rentas[4].conIrav)} |
+
+Para calcular la tuya, multiplica tu renta por 1,02. Ese es el techo mientras dure la limitación y no haya pacto.
+
+## Tres casos resueltos
+
+**Caso 1. Contrato con cláusula de actualización, renta de 750 €, cumple años en abril de 2027.** El casero te comunica la actualización y no acordáis nada distinto. La renta no puede pasar de {eur(750 * (1 + TOPE))}. Si te pide {eur(750 * 1.04)} (un 4 %), se está pasando en {eur(750 * 1.04 - 750 * (1 + TOPE))} al mes, {eur((750 * 1.04 - 750 * (1 + TOPE)) * 12)} al año.
+
+**Caso 2. Contrato sin ninguna cláusula de actualización, renta de 900 €.** No hay subida anual. Da igual lo que marque el IRAV o el IPC: sin pacto expreso, el artículo 18.1 no permite actualizar.
+
+**Caso 3. Contrato con cláusula, renta de 1.100 € que ya supera el límite del índice de precios de referencia, cumple años en septiembre de 2027.** El incremento es cero. La disposición final sexta excluye cualquier subida en esa situación.
+
+## Cómo te lo tienen que comunicar
+
+El artículo 18.2 de la ley fija la forma:
+
+- **Por escrito**, indicando el porcentaje que se aplica.
+- Vale una **nota en el recibo** de la mensualidad anterior.
+- Si lo pides, deben acompañar la **certificación del INE** del índice usado.
+- La renta actualizada es exigible **a partir del mes siguiente** a la notificación. Si te lo comunican en mayo, la pagas desde junio.
+
+Ese último punto importa. Una subida avisada tarde no se aplica hacia atrás desde la fecha en la que se cumplió el año.
+
+## Qué hacer si te piden más
+
+1. **No firmes un acuerdo nuevo sin leerlo.** El tope del {pct(TOPE)} % opera en ausencia de nuevo pacto. Si firmas que aceptas un 5 %, ese pacto es lo que se aplica.
+2. **Pide la subida por escrito**, con el porcentaje y la base legal.
+3. **Contesta por escrito**, citando el artículo 18 de la LAU y la disposición final sexta del Real Decreto-ley 29/2026, con tu cálculo.
+4. **Guarda contrato, recibos y comunicaciones.** Si la discrepancia sigue, consulta en la oficina de vivienda o de consumo de tu ayuntamiento o comunidad, o con un abogado.
+
+## Qué no cubre este cálculo
+
+- **Contratos nuevos.** Todo lo anterior es la actualización anual de un contrato en vigor. La renta inicial de un contrato nuevo tiene otras reglas, sobre todo en [zonas tensionadas](/blog/zonas-tensionadas-que-cambia-inquilinos-propietarios/).
+- **Mejoras en la vivienda y gastos repercutidos**, que tienen su propio régimen.
+- **Contratos con particularidades** (vivienda protegida, contratos muy antiguos, locales). Ahí hay que mirar la norma concreta.
+
+## Y en la práctica, para tu presupuesto
+
+Aunque el tope sea bajo, la subida es un gasto fijo nuevo. Con 900 € de alquiler son {eur(900 * TOPE * 12)} más al año. Dos cosas que ayudan a encajarla:
+
+- Revisa cuánto de tu sueldo se va en vivienda con la herramienta de [cuánto ahorrar al mes](/herramientas/cuanto-ahorrar-al-mes/) o con la [plantilla de presupuesto](/plantilla-presupuesto/).
+- Comprueba si te corresponde alguna ayuda con el [comprobador de ayudas de vivienda para jóvenes](/herramientas/ayudas-vivienda-jovenes/) o en la guía de [ayudas al alquiler para jóvenes](/blog/ayuda-alquiler-jovenes-requisitos/).
+
+Si eres tú quien alquila tu piso, la subida también cambia lo que declaras: lo tienes en [declarar el alquiler en la renta](/blog/declarar-alquiler-renta-gastos-reducciones/).
+
+## Preguntas frecuentes
+
+**¿Me pueden subir el alquiler con el IPC en 2027?**
+La actualización anual tiene como límite el IRAV y, hasta el 31 de diciembre de 2027 y sin un nuevo pacto, el {pct(TOPE)} %. Aunque el IPC esté más alto, esos límites siguen aplicando.
+
+**¿Qué pasa si mi contrato cumple años en enero de 2028?**
+La limitación extraordinaria cubre las anualidades que se cumplen hasta el 31 de diciembre de 2027. Después habrá que mirar la norma vigente en ese momento.
+
+**¿El 2 % se aplica automáticamente?**
+No. Es un máximo. Si tu contrato no prevé actualización, la subida es cero, y si prevé menos, se aplica lo que diga.
+
+**¿Me pueden cobrar de golpe los meses atrasados?**
+La renta actualizada es exigible desde el mes siguiente a la notificación por escrito. No desde antes.

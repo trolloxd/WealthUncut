@@ -1,0 +1,176 @@
+---
+title: "Compensar pérdidas de años anteriores en la renta: ejemplo"
+description: "Tienes cuatro años para restar una pérdida de inversiones en tu renta. Qué caduca en 2026, en qué orden se compensa y un ejemplo calculado en euros."
+resumen: "Una pérdida de inversiones que no puedas compensar en el año en que la tienes se puede restar en los cuatro años siguientes: primero de las ganancias por ventas y, si sobra, de intereses y dividendos hasta un 25 % de ellos. Las pérdidas de 2022 tienen la Renta de 2026 como último año para usarse."
+pubDate: 2026-12-22
+updatedDate: 2026-12-22
+author: "Alex Serra Rodríguez"
+tags: ["impuestos", "fondos indexados", "calculadoras"]
+categoria: "impuestos"
+sources:
+  - label: "AEAT, Manual práctico de Renta 2025: integración y compensación de rentas en la base imponible del ahorro"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/reglas-integracion-compensacion-rentas/integracion-compensacion-rentas-base-imponible-ahorro.html"
+  - label: "AEAT, Manual práctico de Renta 2025: pérdidas patrimoniales que no se computan (recompra de valores homogéneos)"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-perdidas-patrimoniales-que-no-bi/perdidas-patrimoniales-que-no-se-tales.html"
+  - label: "AEAT, Manual práctico de Renta 2025: gravamen de la base liquidable del ahorro"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-ahorro.html"
+hasAffiliateLinks: false
+draft: false
+---
+
+import TramosAhorroTabla from '../../components/TramosAhorroTabla.astro';
+import { formatEuros } from '../../components/CalculatorUI';
+import { calcularImpuestoAhorro, COMPENSACION_AHORRO, REGLA_RECOMPRA } from '../../config/finance';
+
+export const pct = Math.round(COMPENSACION_AHORRO.limiteCruzado * 100);
+export const calcular = (perdida, ganancias, intereses) => {
+  const contraGanancias = Math.min(perdida, ganancias);
+  const contraIntereses = Math.min(perdida - contraGanancias, intereses * COMPENSACION_AHORRO.limiteCruzado);
+  const usada = contraGanancias + contraIntereses;
+  const base = ganancias + intereses - usada;
+  return {
+    ganancias, intereses, contraGanancias, contraIntereses, usada,
+    sobra: perdida - usada, base,
+    impuesto: calcularImpuestoAhorro(base),
+    sinPerdida: calcularImpuestoAhorro(ganancias + intereses),
+  };
+};
+export const PERDIDA = 4000;
+export const INTERESES = 1200;
+export const a = calcular(PERDIDA, 2500, INTERESES);
+export const b = calcular(PERDIDA, 3700, INTERESES);
+export const tabla = [0, 1000, 2500, 3700, 5000].map((g) => calcular(PERDIDA, g, INTERESES));
+
+**Sí, puedes restar en tu renta las pérdidas de inversiones de años anteriores, y tienes {COMPENSACION_AHORRO.aniosArrastre} años para hacerlo.** Se restan primero de las
+ganancias del mismo tipo y, si todavía sobra, del otro bloque de la base del ahorro hasta un {pct} % de su saldo positivo.
+Lo que no hayas usado al acabar el cuarto año se pierde.
+
+Eso tiene una consecuencia muy concreta en diciembre de 2026: **si vendiste con pérdidas en 2022 y aún tienes una parte sin compensar, 2026 es el último año para usarla.**
+
+## Cuándo caduca cada pérdida
+
+El plazo se cuenta en ejercicios fiscales completos, del 1 de enero al 31 de diciembre. El año de la pérdida no cuenta; los cuatro siguientes, sí.
+
+| Año de la pérdida | Se puede compensar en | Última declaración en la que entra |
+|---|---|---|
+| 2022 | 2023, 2024, 2025 y 2026 | Renta 2026 (se presenta en 2027) |
+| 2023 | 2024, 2025, 2026 y 2027 | Renta 2027 (se presenta en 2028) |
+| 2024 | 2025, 2026, 2027 y 2028 | Renta 2028 (se presenta en 2029) |
+| 2025 | 2026, 2027, 2028 y 2029 | Renta 2029 (se presenta en 2030) |
+| 2026 | 2027, 2028, 2029 y 2030 | Renta 2030 (se presenta en 2031) |
+
+La fecha que manda no es la de presentar la declaración. Para que una ganancia sirva para aprovechar una pérdida de 2022, **la ganancia tiene que ser de 2026**. Lo que vendas en enero de 2027 ya es de otro ejercicio.
+
+## Los dos bloques de la base del ahorro
+
+Para entender la compensación hay que separar dos cajones:
+
+- **Ganancias y pérdidas patrimoniales.** Lo que sale de vender algo: fondos, acciones, ETF, criptomonedas.
+- **Rendimientos del capital mobiliario.** Lo que te paga algo mientras lo tienes: intereses de cuentas y depósitos, [dividendos](/blog/impuesto-dividendos-espana/) o el rendimiento de las [letras del Tesoro](/blog/letras-del-tesoro-como-tributan/).
+
+Cada cajón se suma por dentro antes de mirar al otro. Una pérdida por vender un fondo se resta entera de una ganancia por vender acciones. Pero contra tus intereses solo puede ir hasta el {pct} % de esos intereses.
+
+Los dos acaban en la misma base y pagan con los mismos tramos:
+
+<TramosAhorroTabla />
+
+## En qué orden se compensa
+
+Según el Manual de Renta de la AEAT, el orden es este:
+
+1. **Primero, lo del propio año.** Ganancias y pérdidas de 2026 entre sí; rendimientos de 2026 entre sí.
+2. **Después, el cruce del propio año.** Si un cajón de 2026 sale negativo, resta del otro hasta el {pct} % de su saldo positivo.
+3. **Luego, lo pendiente de años anteriores**, contra el saldo positivo de su mismo cajón.
+4. **Por último, lo pendiente contra el otro cajón**, otra vez con el límite del {pct} %.
+
+Hay dos reglas más que se olvidan con facilidad. La compensación **se hace por el máximo que permita cada año**: no puedes guardarte la pérdida para un año que te venga mejor. Y **no se puede alargar el plazo** acumulándola con pérdidas posteriores.
+
+## Ejemplo: una pérdida de 2022 que está a punto de caducar
+
+Supuestos, inventados para ver el método:
+
+- En 2022 vendiste un fondo y te quedaron **{formatEuros(PERDIDA)} de pérdida sin compensar**. La declaraste en su día.
+- En 2026 has vendido otro fondo con **{formatEuros(a.ganancias)} de ganancia**.
+- En 2026 has cobrado **{formatEuros(INTERESES)} de intereses**.
+- No hay nada más en la base del ahorro.
+
+Así queda la Renta de 2026:
+
+| Paso | Importe |
+|---|---|
+| Pérdida pendiente de 2022 | {formatEuros(PERDIDA)} |
+| Se resta de la ganancia de 2026 | {formatEuros(a.contraGanancias)} |
+| Se resta de los intereses ({pct} % de {formatEuros(INTERESES)}) | {formatEuros(a.contraIntereses)} |
+| **Pérdida que caduca sin usarse** | **{formatEuros(a.sobra)}** |
+| Base del ahorro que tributa | {formatEuros(a.base)} |
+| Impuesto | {formatEuros(a.impuesto)} |
+
+Sin la pérdida, el impuesto habría sido de {formatEuros(a.sinPerdida)}. Con ella es de {formatEuros(a.impuesto)}. Aun así, quedan {formatEuros(a.sobra)} que desaparecen el 31 de diciembre.
+
+## ¿Y si hubiera más ganancias en 2026?
+
+Aquí está lo interesante. Imagina que, además, esa persona tenía previsto vender en enero unas acciones con 1.200 € de ganancia. Si esa venta cae en diciembre de 2026, la ganancia del año sube a {formatEuros(b.ganancias)}:
+
+| | Venta en enero de 2027 | Venta en diciembre de 2026 |
+|---|---|---|
+| Ganancias de 2026 | {formatEuros(a.ganancias)} | {formatEuros(b.ganancias)} |
+| Intereses de 2026 | {formatEuros(a.intereses)} | {formatEuros(b.intereses)} |
+| Pérdida de 2022 aprovechada | {formatEuros(a.usada)} | {formatEuros(b.usada)} |
+| Pérdida que caduca | {formatEuros(a.sobra)} | {formatEuros(b.sobra)} |
+| Impuesto de 2026 | {formatEuros(a.impuesto)} | {formatEuros(b.impuesto)} |
+
+El impuesto de 2026 es el mismo en las dos columnas, aunque en la segunda haya 1.200 € más de ganancia. Esa ganancia la absorbe la pérdida que iba a caducar. En la primera columna, en cambio, los 1.200 € tributarían en 2027 sin ninguna pérdida de 2022 que restarles.
+
+Esto no significa que haya que vender. Vender tiene sus propios efectos: comisiones, dejar de estar invertido, o cerrar algo que querías conservar. Es la cuenta que conviene tener hecha antes de decidir.
+
+## Cuánto aprovechas según lo que ganes este año
+
+La misma pérdida de {formatEuros(PERDIDA)} y los mismos {formatEuros(INTERESES)} de intereses, con distintas ganancias por ventas en el año:
+
+<table>
+  <thead>
+    <tr><th>Ganancias por ventas</th><th>Pérdida aprovechada</th><th>Pérdida sin usar</th><th>Impuesto sin la pérdida</th><th>Impuesto con la pérdida</th></tr>
+  </thead>
+  <tbody>
+    {tabla.map((f) => (
+      <tr>
+        <td>{formatEuros(f.ganancias)}</td>
+        <td>{formatEuros(f.usada)}</td>
+        <td>{formatEuros(f.sobra)}</td>
+        <td>{formatEuros(f.sinPerdida)}</td>
+        <td>{formatEuros(f.impuesto)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Sin ninguna ganancia por ventas, la pérdida apenas sirve: solo puede restar el {pct} % de los intereses.
+
+## Cómo saber si tienes pérdidas pendientes
+
+1. **Abre tu última declaración presentada.** Hay un apartado con los saldos negativos pendientes de compensar en ejercicios siguientes, separados por año.
+2. **Mira los datos fiscales** en la sede de la AEAT y compáralos con lo que declaraste.
+3. **Revisa las ventas con pérdidas que no declaraste.** Si no constan en la declaración de su año, no van a aparecer como pendientes. Ahí suele hacer falta corregir esa declaración antes, y es buen momento para hablar con un asesor.
+4. **Calcula lo que llevas ganado este año.** La [calculadora de impuestos al vender un fondo](/herramientas/calculadora-impuestos-venta-fondos/) te da la ganancia con el método FIFO.
+
+Si no tienes claro cómo se calcula la ganancia de cada venta, empieza por [cómo declarar ganancias de bolsa en la renta](/blog/declarar-ganancias-bolsa-renta/).
+
+## Cuidado con vender con pérdidas y recomprar
+
+Hay quien piensa en la jugada contraria: vender en diciembre algo que va mal para generar una pérdida y restarla de sus ganancias. Se puede, pero existe la regla antiaplicación. Si recompras valores homogéneos dentro de **{REGLA_RECOMPRA.valoresCotizados}** antes o después de la venta (valores cotizados) o de **{REGLA_RECOMPRA.valoresNoCotizados}** (valores no cotizados, como las participaciones de fondos), la pérdida no se computa hasta que vendas lo recomprado.
+
+El resto de decisiones de final de año (plan de pensiones, saldos en el extranjero) están en [antes del 31 de diciembre: decisiones fiscales](/blog/antes-del-31-de-diciembre-decisiones-fiscales/), y las fechas, en el [calendario fiscal](/herramientas/calendario-fiscal/).
+
+## Preguntas frecuentes
+
+**¿Puedo restar una pérdida de inversiones de mi sueldo?**
+No con estas reglas. Las pérdidas por vender fondos o acciones se compensan dentro de la base del ahorro. El sueldo tributa en la base general.
+
+**¿Un traspaso entre fondos sirve para aprovechar la pérdida pendiente?**
+Un traspaso que cumple los requisitos no genera ganancia en ese momento, así que no hay nada contra lo que restar la pérdida. Lo explicamos en [cómo tributan los fondos de inversión](/blog/como-tributan-los-fondos-de-inversion-en-espana/).
+
+**¿Puedo elegir no compensar este año y hacerlo el que viene?**
+No. La AEAT exige compensar por el importe máximo que permita cada ejercicio.
+
+**¿Sirven las pérdidas con criptomonedas?**
+Sí, son pérdidas patrimoniales por transmisión y van al mismo cajón que las de fondos y acciones. Tienes ejemplos en [cómo tributan las criptomonedas](/blog/criptomonedas-hacienda-como-tributan-espana/).
