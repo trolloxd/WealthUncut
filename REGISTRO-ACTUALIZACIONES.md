@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-17
+- Actualizado: nada (el único dato vencido no es de esta rutina).
+- Verificado sin cambios: BCE (dato del 2026-12-17), euro/dólar, euríbor (2026-11), cuentas (revisadas el 2026-12-14), portada en producción y el resto del registro (28 entradas al día).
+- Solo informar (no es de esta rutina): `cola-articulos` vencida (1 programado, `cuanto-se-cobra-de-paro`; la reposición actúa con menos de 7). No se redactan artículos aquí.
+- Pendiente de David: IPC de noviembre desde el 18/12 (lo hará la rutina de mañana), calendario fiscal 2027 (AEAT, desde el 20/12), `keywords-search-console`, `lssi-direccion`.
+- Estado del registro al terminar: VENCIDO (cola-articulos); el resto al día.
+
 ## 2026-12-16
 - Actualizado: `bce-otras-series`: instantánea `src/data/mercados/2026-12-16.json` generada con `scripts/datos-mercados.mjs` desde el BCE Data Portal (tipo de depósito 2,50 del 2026-12-16, euro/dólar del 2026-12-15 = 1,0733).
 - Verificado sin cambios: el resto del registro está al día (euríbor, cuentas, fondos, carteras, cifras fiscales).
