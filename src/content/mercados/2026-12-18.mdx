@@ -1,0 +1,63 @@
+---
+title: "El BCE sube el tipo de depósito al 2,75%"
+description: "El BCE subió ayer el tipo de depósito del 2,50% al 2,75%, con efecto el 23 de diciembre. Qué significa para tu hipoteca variable y para tu ahorro."
+pubDate: 2026-12-18
+author: "Alex Serra Rodríguez"
+tags: ["mercados", "bce", "euribor", "tipos-de-interes", "euro-dolar"]
+sources:
+  - label: "BCE: tipos de interés oficiales (serie del tipo de depósito)"
+    url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+  - label: "BCE: calendario de reuniones de política monetaria"
+    url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  - label: "BCE: tipos de cambio de referencia del euro frente al dólar"
+    url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+  - label: "BOE: tipos oficiales de referencia del mercado hipotecario (euríbor a un año, noviembre de 2026)"
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354"
+---
+
+import datos from '../../data/mercados/2026-12-18.json';
+import MarketSnapshot from '../../components/MarketSnapshot.astro';
+import MarketChart from '../../components/MarketChart.astro';
+
+El Banco Central Europeo (BCE) decidió ayer, 17 de diciembre, subir 0,25 puntos su tipo de depósito, del 2,50% al 2,75%. El nuevo tipo se aplica desde el 23 de diciembre, así que hoy la serie oficial todavía marca el 2,50%. Esta edición se limita a datos oficiales: no recogemos cierres de bolsa ni el contenido de la rueda de prensa porque no hemos podido contrastarlos con dos fuentes.
+
+## Lo más importante en 30 segundos
+
+- **BCE**: el tipo de depósito sube al 2,75%, desde el 2,50%, con efecto el 23 de diciembre de 2026, según la serie oficial del BCE.
+- **Antes de esta subida**: el tipo había subido al 2,25% el 17 de junio y al 2,50% el 16 de septiembre de 2026.
+- **Euro/dólar**: el BCE fijó el euro en 1,0711 dólares el 17 de diciembre, frente a 1,0704 el 16 de diciembre.
+- **Deuda**: el 16 de diciembre, la rentabilidad del bono a 10 años de la zona euro (curva AAA) fue del 3,15% y la del bono a 2 años, del 2,87%.
+- **Euríbor**: el valor oficial a un año de noviembre, publicado en el BOE, fue del 3,314%.
+
+## El BCE vuelve a subir tipos: qué ha pasado
+
+El tipo de depósito es lo que el BCE paga a los bancos por dejarle dinero, y es la referencia que más influye en el resto de tipos de la zona euro. Con esta decisión suma tres subidas de 0,25 puntos en 2026: junio, septiembre y diciembre. Según el calendario oficial del BCE, la reunión de diciembre era la última del año.
+
+El tipo a muy corto plazo del mercado, el €STR, fue del 2,443% el 16 de diciembre, pegado al tipo de depósito vigente hasta ahora. Su nivel actual refleja todavía el tipo de depósito anterior.
+
+### A qué te afecta
+
+Si tienes una hipoteca variable, la cuota depende del euríbor a un año, que en noviembre tuvo un valor oficial del 3,314% según la resolución del Banco de España publicada en el BOE el 2 de diciembre. El euríbor se mueve sobre todo por lo que el mercado espera del BCE, así que una subida de tipos tiende a empujarlo al alza, aunque parte de ella ya podía estar en el precio. El efecto real lo verás en tu próxima revisión: para estimarlo, mira la guía sobre [cuánto sube la hipoteca en la revisión del euríbor](/blog/revision-hipoteca-euribor-cuanto-sube/).
+
+Si tienes ahorros en una cuenta remunerada, los bancos suelen ajustar lo que pagan siguiendo, con retraso, los tipos del BCE. No hay garantía de que lo hagan ni de cuánto: compara condiciones antes de mover nada.
+
+## Euro y deuda tras la decisión
+
+El euro apenas se movió frente al dólar entre el 16 y el 17 de diciembre, de 1,0704 a 1,0711, según el tipo de referencia del BCE. Con un solo dato diario no se puede aislar el efecto de la decisión. En deuda, el último dato disponible (16 de diciembre) es anterior a la decisión.
+
+Si inviertes en fondos indexados globales, parte de tu cartera está en dólares: cuando el euro se mueve frente al dólar, el valor en euros de esa parte cambia. Un día no cambia una estrategia a largo plazo.
+
+<MarketSnapshot datos={datos} />
+
+<MarketChart datos={datos} serie="eurusd" titulo="Euro/dólar, tipo de referencia del BCE" ultimas={90} />
+
+## Qué vigilar hoy
+
+No hemos podido verificar la agenda de datos de hoy con fuentes oficiales, así que no damos horas. Lo confirmado:
+
+- **Hasta el 23 de diciembre**: el nuevo tipo de depósito del 2,75% aún no está en vigor. Mira cómo reaccionan en los próximos días el euríbor y las ofertas de las cuentas remuneradas.
+- **Principios de enero**: el BOE publicará el valor oficial del euríbor de diciembre.
+
+## Para entenderlo mejor
+
+Si los tipos te hacen plantearte dónde tener el dinero, la guía sobre [qué interés necesitas para no perder frente a la inflación](/blog/inflacion-que-interes-necesitas-para-no-perder/) te da una referencia, y la de [rentabilidad neta de un fondo indexado](/blog/rentabilidad-neta-fondo-indexado/) explica cuánto te cuesta de verdad invertir. Esto es información general, no una recomendación personalizada.
