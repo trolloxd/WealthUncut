@@ -1,15 +1,15 @@
 ---
 title: "Subida de sueldo e IPC: cuánto necesitas para no perder"
 description: "Cuánto debe subir tu sueldo para no perder poder adquisitivo con el IPC de 2026: fórmula, tabla con ejemplos y datos de salarios del INE."
-resumen: "Para no perder poder adquisitivo, tu sueldo tiene que subir al menos lo mismo que el IPC del mismo periodo. Si los precios suben un 4,9 % y tu sueldo un 2 %, pierdes alrededor de un 2,8 % de capacidad de compra. La cuenta exacta es dividir (1 + subida) entre (1 + inflación) y restar 1."
+resumen: "Para no perder poder adquisitivo, tu sueldo tiene que subir al menos lo mismo que el IPC del mismo periodo. Si los precios suben un 4,0 % y tu sueldo un 2 %, pierdes alrededor de un 1,9 % de capacidad de compra. La cuenta exacta es dividir (1 + subida) entre (1 + inflación) y restar 1."
 pubDate: 2026-11-10
-updatedDate: 2026-11-26
+updatedDate: 2026-12-18
 author: "Alex Serra Rodríguez"
 tags: ["nómina", "educación financiera", "ahorro"]
 categoria: "trabajo"
 sources:
-  - label: "INE: Índice de Precios de Consumo, octubre de 2026 (nota de prensa del 13 de noviembre de 2026)"
-    url: "https://www.ine.es/dyngs/Prensa/IPC1026.htm"
+  - label: "INE: Índice de Precios de Consumo, noviembre de 2026 (nota de prensa del 15 de diciembre de 2026)"
+    url: "https://www.ine.es/dyngs/Prensa/IPC1126.htm"
   - label: "INE: Índice de Precios de Consumo, agosto de 2026"
     url: "https://www.ine.es/dyngs/Prensa/IPC0826.htm"
   - label: "INE: Índice de Precios de Consumo, junio de 2026"
@@ -39,7 +39,7 @@ export const n3 = (v) => v.toLocaleString('es-ES', { minimumFractionDigits: 3, m
 export const acumulado = (anios, s, pi) => (Math.pow((1 + s / 100) / (1 + pi / 100), anios) - 1) * 100;
 
 Para no perder poder adquisitivo, tu sueldo tiene que subir **al menos lo mismo que el IPC** del mismo periodo. Según el
-INE, los precios subieron un **{n1(ipc)} % en el año hasta {IPC_ESPANA.mesTexto}**, la tasa más alta desde febrero de 2023. Con
+INE, los precios subieron un **{n1(ipc)} % en el año hasta {IPC_ESPANA.mesTexto}**, nueve décimas menos que en octubre. Con
 esa [inflación](/glosario/inflacion/), una subida del 2 % no es una mejora: es una pérdida de alrededor del **{n1(-real(2))} %** de lo que puedes
 comprar con tu sueldo. Abajo está la fórmula exacta, una tabla con distintas subidas y lo que dicen los datos de salarios
 de 2026.
@@ -92,10 +92,11 @@ La tasa anual del IPC, según el INE, en cada mes de 2026 publicado cuando se es
 | Julio | 3,6 % |
 | Agosto | 4,3 % |
 | Septiembre | 4,9 % |
-| Octubre | {n1(IPC_ESPANA.general)} % |
+| Octubre | 4,9 % |
+| Noviembre | {n1(IPC_ESPANA.general)} % |
 
-La inflación pasó de algo más del 2 % a principios de año a casi el 5 % en septiembre y octubre de 2026. En octubre, el INE destacó el transporte, con una tasa anual del 10,3 % (dos décimas menos que en septiembre por el abaratamiento de los combustibles), y la vivienda, que subió hasta el 7,6 % por el gas. La inflación
-subyacente, que deja fuera la energía y los alimentos sin elaborar, fue del {n1(IPC_ESPANA.subyacente)} %: menos que la general, aunque por encima del 3 %.
+La inflación pasó de algo más del 2 % a principios de año a casi el 5 % en septiembre y octubre de 2026, y bajó al 4,0 % en noviembre. En noviembre, el INE destacó el descenso del transporte, cuya tasa anual bajó casi cuatro puntos hasta el 6,5 % por los combustibles. La inflación
+subyacente, que deja fuera la energía y los alimentos sin elaborar, fue del {n1(IPC_ESPANA.subyacente)} %: menos que la general.
 
 Para medir tu subida usa la tasa del mismo periodo. Si te suben el sueldo en enero, compárala con la inflación de los doce
 meses anteriores. Para saber cuánto ha subido el IPC entre dos fechas concretas, el INE tiene en su web la herramienta

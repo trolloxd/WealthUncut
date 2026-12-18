@@ -1,15 +1,15 @@
 ---
 title: "Inflación: qué interés necesitas para no perder dinero"
-description: "Con la inflación en el 4,9 % (INE, octubre de 2026), qué interés bruto necesitas para no perder poder de compra tras pagar el IRPF de los intereses."
+description: "Con la inflación en el 4,0 % (INE, noviembre de 2026), qué interés bruto necesitas para no perder poder de compra tras pagar el IRPF de los intereses."
 resumen: "Para que tu dinero no pierda poder de compra necesitas un interés bruto algo mayor que la inflación, porque Hacienda se queda parte de los intereses. La guía calcula esa cifra con el último dato del INE y la compara con lo que ofrecen las cuentas."
 pubDate: 2026-10-26
-updatedDate: 2026-11-26
+updatedDate: 2026-12-18
 author: "Alex Serra Rodríguez"
 tags: ["ahorro", "educación financiera", "cuentas"]
 categoria: "ahorro"
 sources:
-  - label: "INE: Índice de Precios de Consumo (IPC) e IPCA, octubre de 2026 (13 de noviembre de 2026)"
-    url: "https://www.ine.es/dyngs/Prensa/IPC1026.htm"
+  - label: "INE: Índice de Precios de Consumo (IPC) e IPCA, noviembre de 2026 (15 de diciembre de 2026)"
+    url: "https://www.ine.es/dyngs/Prensa/IPC1126.htm"
   - label: "Banco Central Europeo: estrategia de política monetaria (objetivo de inflación del 2 %)"
     url: "https://www.ecb.europa.eu/mopo/strategy/html/index.es.html"
   - label: "AEAT, Manual práctico de Renta 2025: gravamen de la base liquidable del ahorro"
@@ -36,7 +36,7 @@ export const maxTae = Math.max(...cuentas.cuentas.map((c) => c.tae), ...cuentas.
 export const fechaCuentas = new Date(cuentas.fecha + 'T00:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 Según el INE, los precios en España subieron un **{pct(IPC)} % en {IPC_ESPANA.mesTexto}** respecto al mismo mes de
-2025, la tasa más alta desde febrero de 2023. Para que tu dinero no pierda poder de compra con esa [inflación](/glosario/inflacion/),
+2025, nueve décimas menos que en octubre. Para que tu dinero no pierda poder de compra con esa [inflación](/glosario/inflacion/),
 no basta con un interés del {pct(IPC)} %: necesitas en torno a un **{pct(necesario(IPC), 2)} % bruto**, porque Hacienda se queda
 una parte de los intereses. Esta guía explica de dónde sale esa cifra, cuánto pierde el dinero parado y qué
 interés ofrecen hoy las cuentas que seguimos en el sitio.
@@ -45,13 +45,13 @@ interés ofrecen hoy las cuentas que seguimos en el sitio.
 
 Los datos definitivos del INE para {IPC_ESPANA.mesTexto}, publicados el {IPC_ESPANA.publicadoTexto}, fueron estos:
 
-- **IPC general: {pct(IPC)} %** interanual, la misma tasa que en septiembre.
+- **IPC general: {pct(IPC)} %** interanual, nueve décimas menos que en octubre.
 - **Inflación subyacente: {pct(IPC_ESPANA.subyacente)} %.** Es el IPC sin alimentos no elaborados ni productos energéticos, los precios
   que más saltan de un mes a otro. Sirve para ver si la subida se está extendiendo al resto de la cesta.
 - **IPC armonizado (IPCA): {pct(IPC_ESPANA.armonizado)} %.** Es la versión que se usa para comparar países de la Unión Europea.
 
-Según el INE, en octubre destacó la vivienda, cuya tasa anual subió cuatro décimas hasta el 7,6 % por el gas, y el transporte siguió en el 10,3 %, aunque dos décimas menos que en septiembre por el abaratamiento de los combustibles. El Banco Central Europeo tiene como objetivo
-una inflación del 2 % a medio plazo: estamos lejos de esa cifra.
+Según el INE, en noviembre el mayor descenso vino del transporte, cuya tasa anual bajó casi cuatro puntos hasta el 6,5 % por el precio de los combustibles. El Banco Central Europeo tiene como objetivo
+una inflación del 2 % a medio plazo: seguimos por encima de esa cifra.
 
 La inflación de un mes no dice cuál será la del año que viene. Puede bajar si se relaja el precio de la energía o
 seguir alta. Por eso, más abajo verás varios escenarios en vez de una sola cifra.
@@ -144,8 +144,8 @@ Lo que sí puedes hacer hoy es poner tus números: tu saldo, tu interés y la in
 **¿Qué diferencia hay entre el IPC y la inflación subyacente?**
 El IPC mide la subida de precios de toda la cesta de la compra. La subyacente quita los alimentos no elaborados y
 la energía, que son los precios más volátiles. En {IPC_ESPANA.mesTexto} el IPC subió un {pct(IPC)} % y la subyacente un
-{pct(IPC_ESPANA.subyacente)} %, así que buena parte de la subida viene de lo que la subyacente deja fuera, sobre todo la energía (el INE
-destaca los carburantes).
+{pct(IPC_ESPANA.subyacente)} %, así que parte de la subida viene de lo que la subyacente deja fuera, como la energía (el INE
+cita los carburantes entre lo que más pesó en la evolución de noviembre).
 
 **¿Por qué no basta con un interés igual a la inflación?**
 Porque los intereses pagan IRPF. Con un {pct(TIPO * 100, 0)} % de impuesto, un interés del {pct(IPC)} % se queda en un
