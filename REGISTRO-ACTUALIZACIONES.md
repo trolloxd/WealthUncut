@@ -3,6 +3,12 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-19
+- Actualizado: `bce-otras-series`: instantánea `src/data/mercados/2026-12-19.json` con `node scripts/datos-mercados.mjs` (BCE Data Portal; dfr 2,50 de 2026-12-19, euro/dólar 1,0704 de 2026-12-18, €STR y bonos de 2026-12-17).
+- Solo informar: `cola-articulos` por vencer (3 programados; la reposición actúa con menos de 7).
+- Pendiente de David: calendario fiscal 2027 (AEAT, desde el 20/12), `keywords-search-console`, `lssi-direccion`.
+- Estado del registro al terminar: POR VENCER (cola-articulos); el resto al día.
+
 ## 2026-12-18
 - Actualizado: `ipc-espana`: IPC de noviembre de 2026 (general 4,0 %, subyacente 2,6 %, IPCA 4,1 %, publicado el 15/12/2026) desde la nota de prensa del INE (https://www.ine.es/dyngs/Prensa/IPC1126.htm). Cifras coherentes con octubre (4,9 / 3,1 / 4,9 menos los descensos que cita la nota). Textos fijos de `subida-sueldo-ipc-poder-adquisitivo` (resumen 1,9 %, fila de noviembre, narrativa), `inflacion-que-interes-necesitas-para-no-perder` y `cuanto-ahorrar-al-mes-segun-sueldo` ajustados; se retira «la más alta desde febrero de 2023».
 - No pudo contrastarse con la API del INE: `servicios.ine.es` bloqueado por la red de la sesión; la verificación se apoya solo en la nota de prensa oficial. No se verificó la frase de Eurostat (zona euro), que ya no figura en el artículo.
