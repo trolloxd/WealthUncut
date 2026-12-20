@@ -33,6 +33,7 @@ export interface EventoFiscal {
 }
 
 const CAL = 'https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2026';
+const CAL27 = 'https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027';
 const DOMICILIACION = `${CAL}/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html`;
 export const FUENTE_REGLA_DIA_INHABIL = {
   etiqueta: 'AEAT, Calendario del contribuyente 2026: plazos y domiciliación bancaria',
@@ -40,9 +41,10 @@ export const FUENTE_REGLA_DIA_INHABIL = {
 };
 
 const fuenteCal = (etiqueta: string, ruta: string) => ({ etiqueta, url: `${CAL}/calendario-anual/${ruta}.html` });
+const fuenteCal27 = (etiqueta: string, ruta: string) => ({ etiqueta, url: `${CAL27}/calendario-anual/${ruta}.html` });
 
 /** Fecha de la última revisión de las fechas de esta lista (se muestra en la página y va en el .ics). */
-export const CALENDARIO_REVISADO = '2026-10-27';
+export const CALENDARIO_REVISADO = '2026-12-20';
 
 export const EVENTOS_FISCALES: EventoFiscal[] = [
   {
@@ -97,19 +99,19 @@ export const EVENTOS_FISCALES: EventoFiscal[] = [
     fecha: '2027-01-20',
     titulo: 'Cuarto trimestre: retenciones e ingresos a cuenta (modelos 111 y 115)',
     detalle:
-      'Retenciones e ingresos a cuenta sobre rendimientos del trabajo, actividades económicas y alquileres de inmuebles urbanos, si las has practicado. Fecha prevista: el cuarto trimestre de 2025 venció el 20 de enero de 2026 y el 20 de enero de 2027 es miércoles.',
+      'Retenciones e ingresos a cuenta sobre rendimientos del trabajo, actividades económicas y alquileres de inmuebles urbanos, si las has practicado. Fecha oficial del Calendario del contribuyente 2027.',
     perfiles: ['autonomo'],
-    estado: 'previsto',
-    fuente: fuenteCal('AEAT, Calendario del contribuyente 2026: hasta el 20 de enero (cuarto trimestre de 2025)', 'enero/hasta-20-enero'),
+    estado: 'oficial',
+    fuente: fuenteCal27('AEAT, Calendario del contribuyente 2027: hasta el 20 de enero', 'enero/hasta-20-enero'),
   },
   {
     id: 'pago-fraccionado-4t-2026',
     fecha: '2027-02-01',
     titulo: 'Cuarto trimestre: pago fraccionado del IRPF (130 o 131), IVA y resumen anual (303 y 390)',
-    detalle: `El cuarto trimestre de 2025 venció el 30 de enero de 2026. El 30 de enero de 2027 es sábado y, si el último día es inhábil, el plazo termina el primer día hábil siguiente (regla en ${FUENTE_REGLA_DIA_INHABIL.url}): lunes 1 de febrero. Fecha prevista hasta que la AEAT publique el calendario de 2027; la domiciliación bancaria tiene un plazo más corto.`,
+    detalle: `El 30 de enero de 2027 es sábado, así que el plazo termina el lunes 1 de febrero (Calendario del contribuyente 2027 de la AEAT; regla en ${FUENTE_REGLA_DIA_INHABIL.url}). La domiciliación bancaria tiene un plazo más corto.`,
     perfiles: ['autonomo'],
-    estado: 'previsto',
-    fuente: fuenteCal('AEAT, Calendario del contribuyente 2026: hasta el 30 de enero (cuarto trimestre de 2025)', 'enero/hasta-30-enero'),
+    estado: 'oficial',
+    fuente: fuenteCal27('AEAT, Calendario del contribuyente 2027: hasta el 1 de febrero', 'febrero/hasta-1-febrero'),
   },
   {
     id: 'modelo-720-2027',
@@ -131,33 +133,33 @@ export const EVENTOS_FISCALES: EventoFiscal[] = [
   },
   {
     id: 'renta-2026-campana',
-    fecha: null,
-    titulo: 'Campaña de la Renta 2026 (fechas por publicar)',
+    fecha: '2027-04-06',
+    titulo: 'Empieza la campaña de la Renta 2026 (presentación por internet)',
     detalle:
-      'La AEAT anuncia las fechas de cada campaña poco antes de empezar. La de la Renta 2025 fue del 8 de abril al 30 de junio de 2026, con domiciliación hasta el 25 de junio. Cuando se publiquen las de 2027, se añadirán aquí.',
+      'Según el Calendario del contribuyente 2027 de la AEAT, la presentación por internet va del 6 de abril al 30 de junio de 2027, con domiciliación bancaria hasta el 25 de junio. La atención telefónica empieza el 5 de mayo y la presencial el 1 de junio.',
     perfiles: ['asalariado', 'autonomo', 'inversor'],
-    estado: 'previsto',
-    fuente: fuenteCal('AEAT, Calendario del contribuyente 2026: campaña de Renta y Patrimonio 2025', 'abril/8-abril-hasta-30-junio'),
+    estado: 'oficial',
+    fuente: { etiqueta: 'AEAT, Calendario del contribuyente 2027: fechas de la campaña de Renta y Patrimonio', url: `${CAL27}/recuerde/fechas-campana-renta-patrimonio.html` },
   },
   {
     id: 'trimestre-1-2027',
     fecha: '2027-04-20',
     titulo: 'Primer trimestre: retenciones y pago fraccionado (modelos 111, 115, 130 o 131, y 303)',
     detalle:
-      'Fecha prevista: el primer trimestre de 2026 venció el 20 de abril y el 20 de abril de 2027 es martes. Se confirmará con el calendario de 2027.',
+      'Fecha oficial del Calendario del contribuyente 2027.',
     perfiles: ['autonomo'],
-    estado: 'previsto',
-    fuente: fuenteCal('AEAT, Calendario del contribuyente 2026: hasta el 20 de abril', 'abril/hasta-20-abril'),
+    estado: 'oficial',
+    fuente: fuenteCal27('AEAT, Calendario del contribuyente 2027: hasta el 20 de abril', 'abril/hasta-20-abril'),
   },
   {
     id: 'trimestre-2-2027',
     fecha: '2027-07-20',
     titulo: 'Segundo trimestre: retenciones y pago fraccionado (modelos 111, 115, 130 o 131, y 303)',
     detalle:
-      'Fecha prevista: el segundo trimestre de 2026 venció el 20 de julio y el 20 de julio de 2027 es martes. Se confirmará con el calendario de 2027.',
+      'Fecha oficial del Calendario del contribuyente 2027.',
     perfiles: ['autonomo'],
-    estado: 'previsto',
-    fuente: fuenteCal('AEAT, Calendario del contribuyente 2026: hasta el 20 de julio', 'julio/hasta-20-julio'),
+    estado: 'oficial',
+    fuente: fuenteCal27('AEAT, Calendario del contribuyente 2027: hasta el 20 de julio', 'julio/hasta-20-julio'),
   },
 ];
 

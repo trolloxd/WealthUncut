@@ -35,19 +35,19 @@ test('los plazos de presentación no caen en fin de semana', () => {
   }
 });
 
-test('el 30 de enero de 2027 es sábado y el cuarto trimestre se prevé el lunes 1 de febrero', () => {
+test('el 30 de enero de 2027 es sábado y el cuarto trimestre vence el lunes 1 de febrero (oficial)', () => {
   assert.equal(diaSemana('2027-01-30'), 6);
   const e = EVENTOS_FISCALES.find((x) => x.id === 'pago-fraccionado-4t-2026')!;
   assert.equal(e.fecha, '2027-02-01');
   assert.equal(diaSemana(e.fecha!), 1);
-  assert.equal(e.estado, 'previsto');
+  assert.equal(e.estado, 'oficial');
 });
 
 test('estados de las fechas conocidas', () => {
   const segundoPlazo = EVENTOS_FISCALES.find((x) => x.id === 'renta-2025-segundo-plazo')!;
   assert.equal(segundoPlazo.fecha, '2026-11-05');
   assert.equal(segundoPlazo.estado, 'oficial');
-  assert.equal(EVENTOS_FISCALES.find((x) => x.id === 'trimestre-1-2027')!.estado, 'previsto');
+  assert.equal(EVENTOS_FISCALES.find((x) => x.id === 'trimestre-1-2027')!.estado, 'oficial');
   assert.equal(EVENTOS_FISCALES.find((x) => x.id === 'modelo-720-2027')!.fecha, '2027-03-31');
 });
 
@@ -55,7 +55,6 @@ test('filtro por perfil: ordenado, sin pasadas y con las pendientes de fecha al 
   const todos = eventosDePerfil('autonomo');
   const fechas = todos.filter((e) => e.fecha).map((e) => e.fecha!);
   assert.deepEqual(fechas, [...fechas].sort());
-  assert.equal(todos.at(-1)!.fecha, null);
   const desdeEnero = eventosDePerfil('autonomo', '2027-01-01');
   assert.ok(desdeEnero.every((e) => e.fecha === null || e.fecha >= '2027-01-01'));
   assert.ok(!eventosDePerfil('asalariado').some((e) => e.id === 'pago-fraccionado-4t-2026'));
@@ -88,8 +87,7 @@ test('el .ics es válido: CRLF, eventos de día completo, avisos y UID únicos',
   }
   const ics = generarIcs('autonomo', '2026-10-27');
   assert.ok(ics.includes('DTSTART;VALUE=DATE:20270201\r\nDTEND;VALUE=DATE:20270202'));
-  assert.ok(ics.includes('SUMMARY:(Previsto) '));
-  assert.ok(!ics.includes('renta-2026-campana')); // el evento sin fecha no se exporta
+  assert.ok(!ics.includes('SUMMARY:(Previsto) ')); // ya no queda ninguna fecha prevista
 });
 
 test('el texto público no lleva guiones largos', () => {
