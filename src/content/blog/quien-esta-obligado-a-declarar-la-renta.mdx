@@ -18,6 +18,7 @@ hasAffiliateLinks: false
 draft: false
 ---
 
+import ArticleLink from '../../components/ArticleLink.astro';
 import { formatEuros } from '../../components/CalculatorUI';
 import { OBLIGACION_DECLARAR as O } from '../../config/finance';
 
@@ -94,7 +95,8 @@ Estos casos obligan **con cualquier importe**:
 ## Si no estás obligado, quizá te convenga declarar igual
 
 Puedes presentar la declaración sin estar obligado, y a veces sale a devolver. Es el caso si te retuvieron más IRPF del que te correspondía o si tienes derecho a
-deducciones por maternidad, familia numerosa o discapacidad a cargo: para cobrarlas hay que presentar la declaración. Para tener una idea de cuánto
+deducciones por maternidad, familia numerosa o discapacidad a cargo: para cobrarlas hay que presentar la declaración. Lo mismo pasa con la{' '}
+<ArticleLink href="/blog/deduccion-alquiler-vivienda-habitual-irpf/">nueva deducción estatal por alquiler de la vivienda habitual</ArticleLink>. Para tener una idea de cuánto
 te retienen, usa la [calculadora de sueldo neto](/herramientas/calculadora-sueldo-neto/).
 
 ## Lo que conviene hacer ahora

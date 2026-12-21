@@ -1,0 +1,189 @@
+---
+title: "Deducción por alquiler en la renta: quién puede y cuánto"
+description: "La nueva deducción estatal por alquiler devuelve el 10 % de lo que pagas si tu base imponible no llega a 33.007 €. Tabla por sueldo bruto y ejemplos."
+resumen: "Desde el 8 de octubre de 2026, quien vive de alquiler puede deducirse en el IRPF el 10 % de lo que paga por su vivienda habitual si su base imponible es inferior a 33.007,20 euros al año. La base máxima baja a medida que sube la base imponible, y la deducción se pierde si tú o tu unidad familiar tenéis otra vivienda a menos de 50 kilómetros."
+pubDate: 2027-01-01
+updatedDate: 2027-01-01
+author: "Alex Serra Rodríguez"
+tags: ["vivienda", "alquiler", "impuestos"]
+categoria: "vivienda"
+sources:
+  - label: "BOE: Real Decreto-ley 29/2026, de 6 de octubre, artículo 6 (nuevo apartado 6 del artículo 68 de la Ley del IRPF)"
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20823"
+  - label: "BOE: Ley 35/2006 del IRPF, texto consolidado (artículos 15, 67 y 68.6 y disposición transitoria decimoquinta)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+  - label: "BOE: Resolución de 12 de noviembre de 2026 del Congreso, convalidación del Real Decreto-ley 29/2026"
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23755"
+hasAffiliateLinks: false
+draft: false
+---
+
+import ArticleLink from '../../components/ArticleLink.astro';
+import { formatEuros, formatEuros2 } from '../../components/CalculatorUI';
+import { DEDUCCION_ALQUILER_RDL_29_2026 as D, IRPF_GASTO_DEDUCIBLE_TRABAJO, calcularDeduccionAlquilerRDL29 } from '../../config/finance';
+import { calcularSueldoNeto } from '../../lib/calculos/sueldo.ts';
+
+export const pct = (n) => (Math.round(n * 10000) / 100).toLocaleString('es-ES');
+export const baseMaxima = (bi) =>
+  bi >= D.baseImponibleLimite ? 0 : bi <= D.baseImponibleTramoPleno ? D.baseMaxima : Math.max(0, D.baseMaxima - D.factorReduccion * (bi - D.baseImponibleTramoPleno));
+export const baseImponibleDe = (bruto) => calcularSueldoNeto({ brutoAnual: bruto, comunidad: 'madrid', pagas: 14 }).baseLiquidable;
+export const brutoPara = (objetivo) => {
+  let lo = 10000;
+  let hi = 80000;
+  for (let i = 0; i < 80; i++) {
+    const m = (lo + hi) / 2;
+    if (baseImponibleDe(m) < objetivo) lo = m;
+    else hi = m;
+  }
+  return lo;
+};
+export const brutoTramoPleno = brutoPara(D.baseImponibleTramoPleno);
+export const brutoLimite = brutoPara(D.baseImponibleLimite);
+export const alquileres = [500, 700, 900];
+export const filasBruto = [22000, 24000, 26000, 28000, 30000, 32000, 34000, 36000, 38000].map((bruto) => {
+  const bi = baseImponibleDe(bruto);
+  return { bruto, bi, max: baseMaxima(bi), ded: alquileres.map((m) => calcularDeduccionAlquilerRDL29(bi, m * 12)) };
+});
+export const filasBase = [20000, D.baseImponibleTramoPleno, 25000, 28000, 30000, 32000, D.baseImponibleLimite].map((bi) => ({
+  bi,
+  max: baseMaxima(bi),
+  ded: calcularDeduccionAlquilerRDL29(bi, D.baseMaxima),
+}));
+export const rentaMensualTope = D.baseMaxima / 12;
+export const perdidaPorEuro = D.factorReduccion * D.porcentaje;
+export const biLucia = baseImponibleDe(26000);
+export const dedLucia = calcularDeduccionAlquilerRDL29(biLucia, 750 * 12);
+export const biMarcos = baseImponibleDe(30000);
+export const dedMarcos = calcularDeduccionAlquilerRDL29(biMarcos, 750 * 12);
+export const extraAhorro = 1500;
+export const dedMarcosConAhorro = calcularDeduccionAlquilerRDL29(biMarcos + extraAhorro, 750 * 12);
+
+**Si vives de alquiler y tu base imponible del IRPF es inferior a {formatEuros2(D.baseImponibleLimite)} al año, puedes deducirte el {pct(D.porcentaje)} % de lo que
+pagas por tu vivienda habitual, con un máximo de {formatEuros(D.baseMaxima * D.porcentaje)} al año.** Es una deducción estatal nueva: la añadió a la Ley del IRPF el Real
+Decreto-ley 29/2026, en vigor desde el 8 de octubre de 2026, y el Congreso la convalidó el 12 de noviembre de 2026.
+
+Con un sueldo de 26.000 € brutos y un alquiler de 750 € al mes, la deducción sale en nuestro cálculo a **{formatEuros(dedLucia)} al año**. Con 30.000 € brutos y
+el mismo alquiler, baja a **{formatEuros(dedMarcos)}**. Abajo tienes la tabla completa por sueldo y por alquiler, y los detalles que pueden dejarte fuera.
+
+## Qué dice exactamente la nueva deducción
+
+El nuevo apartado 6 del artículo 68 de la Ley del IRPF tiene cuatro piezas:
+
+- **Quién:** contribuyentes con una base imponible inferior a {formatEuros2(D.baseImponibleLimite)} anuales.
+- **Cuánto:** el {pct(D.porcentaje)} % de las cantidades pagadas en el año por el alquiler de la vivienda habitual.
+- **Con qué tope:** la base máxima (lo más que puede contar de tu alquiler) es de {formatEuros(D.baseMaxima)} al año si tu base imponible es de
+  {formatEuros2(D.baseImponibleTramoPleno)} o menos. Entre {formatEuros2(D.baseImponibleTramoPleno)} y {formatEuros2(D.baseImponibleLimite)}, la base máxima es
+  {formatEuros(D.baseMaxima)} menos {D.factorReduccion.toLocaleString('es-ES')} por cada euro que tu base imponible supere los {formatEuros2(D.baseImponibleTramoPleno)}.
+- **Quién queda fuera:** si durante al menos la mitad del año tú o cualquier miembro de tu unidad familiar sois dueños (o tenéis el uso) de otra
+  vivienda a menos de 50 kilómetros de la alquilada, no hay deducción, salvo que una resolución administrativa o judicial os impida vivir en ella.
+
+La deducción se resta de la **cuota estatal** del impuesto, la parte del IRPF que corresponde al Estado. Las deducciones por alquiler que tenga tu
+comunidad autónoma son otra cosa: se restan de la cuota autonómica y tienen sus propios requisitos.
+
+## Cuánto te puedes deducir según tu base imponible
+
+La base máxima de {formatEuros(D.baseMaxima)} equivale a un alquiler de {formatEuros2(rentaMensualTope)} al mes. Si pagas más, la deducción no sube. Esta tabla
+supone un alquiler igual o mayor que la base máxima, es decir, la deducción más alta posible en cada caso:
+
+| Base imponible anual | Base máxima de la deducción | Deducción máxima |
+|---|---|---|
+{filasBase.map((f) => `| ${formatEuros2(f.bi)} | ${formatEuros(f.max)} | ${formatEuros(f.ded)} |`).join('\n')}
+
+Si tu alquiler anual es menor que la base máxima, la deducción es el {pct(D.porcentaje)} % de lo que pagas de verdad. Con 500 € al mes (6.000 € al año) y una base
+imponible de 20.000 €, por ejemplo, te deducirías {formatEuros(calcularDeduccionAlquilerRDL29(20000, 6000))}.
+
+## Qué sueldo bruto da derecho a la deducción
+
+Casi nadie sabe de memoria su base imponible, pero sí su sueldo bruto. Para pasar de uno a otro hemos usado la misma lógica que nuestra
+[calculadora de sueldo neto](/herramientas/calculadora-sueldo-neto/): al bruto se le restan las cotizaciones a la Seguridad Social de 2026, los {formatEuros(IRPF_GASTO_DEDUCIBLE_TRABAJO)}
+de gasto deducible general y, en los sueldos bajos, la reducción por rendimientos del trabajo. Supuestos: trabajador por cuenta ajena todo el año,
+sin otras rentas, sin hijos a cargo y con un alquiler que cumple los requisitos.
+
+| Sueldo bruto anual | Base imponible estimada | Base máxima | Alquiler 500 €/mes | Alquiler 700 €/mes | Alquiler 900 €/mes |
+|---|---|---|---|---|---|
+{filasBruto.map((f) => `| ${formatEuros(f.bruto)} | ${formatEuros(f.bi)} | ${formatEuros(f.max)} | ${f.ded.map((x) => formatEuros(x)).join(' | ')} |`).join('\n')}
+
+Con estos supuestos, la deducción completa (la base máxima entera) llega hasta unos **{formatEuros(brutoTramoPleno)} brutos al año**, y la deducción desaparece del
+todo en torno a **{formatEuros(brutoLimite)} brutos**. Son cifras orientativas: cualquier otra renta (intereses, dividendos, la venta de un fondo, un alquiler
+que cobres) cambia tu base imponible y, con ella, la deducción.
+
+Si quieres ver tu caso con otra comunidad autónoma o con otras pagas, la [calculadora de sueldo neto](/herramientas/calculadora-sueldo-neto/) te da el
+IRPF completo. La base imponible no depende de la comunidad, así que la tabla de arriba vale para todas las de régimen común.
+
+## Por qué cada euro extra te cuesta más en el tramo intermedio
+
+En el tramo en el que la base máxima va bajando, **cada euro más de base imponible te quita {perdidaPorEuro.toLocaleString('es-ES', { maximumFractionDigits: 4 })} € de deducción**
+({D.factorReduccion.toLocaleString('es-ES')} € menos de base por el {pct(D.porcentaje)} %), siempre que tu alquiler llegue a la base máxima. Es como si en ese tramo pagaras un
+{pct(perdidaPorEuro)} % más de impuesto sobre cada euro extra, además de tu tipo marginal.
+
+Un ejemplo con números. Marcos cobra 30.000 € brutos, paga 750 € al mes de alquiler y su deducción es de {formatEuros(dedMarcos)}. Si en el mismo año cobra además
+{formatEuros(extraAhorro)} de intereses de una cuenta o de dividendos, su base imponible sube en {formatEuros(extraAhorro)} y la deducción baja a {formatEuros(dedMarcosConAhorro)}:
+**{formatEuros(dedMarcos - dedMarcosConAhorro)} menos**. Los intereses también tributan por su cuenta, como explicamos en
+[cómo tributan los intereses de una cuenta remunerada](/blog/intereses-cuenta-remunerada-deposito-hacienda/).
+
+Esto pasa porque el artículo 15 de la Ley del IRPF define la base imponible como la suma de la base general (sueldo, alquileres que cobres) y la del
+ahorro (intereses, dividendos, ganancias por vender inversiones). No hay forma de dejar fuera las rentas del ahorro.
+
+## El plan de pensiones no te ayuda a entrar
+
+Hay una trampa fácil: pensar que aportar a un plan de pensiones baja la base y te mete en la deducción. No funciona así. La aportación reduce la
+**base liquidable**, que es un paso posterior: según el mismo artículo 15, la base liquidable es la base imponible menos las reducciones por
+dependencia y envejecimiento, que es donde entran los planes de pensiones. La deducción por alquiler mira la **base imponible**, antes de esa
+reducción.
+
+El plan de pensiones sigue bajando tu IRPF por su lado (lo calculamos en [cuánto desgrava un plan de pensiones](/blog/plan-de-pensiones-cuanto-desgrava/)), pero no cambia si
+tienes derecho a esta deducción ni cuánto te toca.
+
+## Lo que puede dejarte sin deducción (o con menos)
+
+- **Que no sea tu vivienda habitual.** La deducción es por el alquiler de la vivienda en la que vives, no por un piso de vacaciones ni por uno que
+  alquiles para otra persona.
+- **Vivir en el País Vasco o en Navarra.** Tienen su propio IRPF foral, así que esta deducción estatal no se les aplica.
+- **Otra vivienda a menos de 50 km.** Basta con que la tenga cualquier miembro de tu unidad familiar durante al menos medio año, y vale tanto la
+  propiedad completa como un derecho de uso o disfrute. Si la vivienda está más lejos, no impide la deducción.
+- **No tener cuota estatal suficiente.** La deducción se resta de la cuota estatal y el artículo 67.2 de la ley impide que el resultado sea negativo: no
+  te devuelven más de lo que pagas de IRPF estatal. En todos los sueldos de la tabla de arriba la cuota estatal estimada es mayor que la deducción, pero
+  con ingresos más bajos o con otras deducciones el límite sí puede recortarla.
+- **Contratos anteriores a 2015.** Quien aún aplica la antigua deducción por alquiler (régimen transitorio para contratos firmados antes del 1 de enero de
+  2015) no puede aplicar las dos por la misma vivienda en el mismo año: la disposición transitoria decimoquinta lo excluye.
+
+Si además tienes 35 años o menos, mira la [ayuda estatal al alquiler para jóvenes](/blog/ayuda-alquiler-jovenes-requisitos/): es otra cosa (una ayuda que
+paga tu comunidad, no una deducción) y puedes comprobar si te encaja con el [comprobador de ayudas a la vivienda para jóvenes](/herramientas/ayudas-vivienda-jovenes/).
+
+## Desde cuándo se aplica
+
+El Real Decreto-ley 29/2026 introduce la deducción **con efectos desde su entrada en vigor, el 8 de octubre de 2026**. La primera declaración en la que
+puede aparecer es la **Renta 2026**, que se presenta en 2027. El decreto habla de las cantidades satisfechas en el período impositivo y no detalla qué pasa
+con el alquiler pagado entre enero y el 7 de octubre de 2026: antes de contar con esos meses, comprueba cómo lo recoge el manual y el programa de
+Renta 2026 de la Agencia Tributaria cuando se publiquen. Para el alquiler de 2027 ya cuenta el año completo.
+
+Las fechas de la campaña las tienes en el [calendario fiscal](/herramientas/calendario-fiscal/).
+
+## Cómo prepararlo para tu declaración
+
+1. **Guarda los justificantes de pago**: transferencias o recibos a nombre del arrendador, mes a mes. La deducción es sobre lo pagado, no sobre lo que
+   dice el contrato.
+2. **Ten a mano el contrato** y los datos del arrendador (nombre y NIF), por si el programa de la renta te los pide.
+3. **Estima tu base imponible** con tu certificado de retenciones y tus datos fiscales, sumando intereses, dividendos y ventas de inversiones.
+4. **Presenta la declaración aunque no estés obligado** si te sale a devolver: una deducción solo se aplica declarando. Los límites para estar obligado están en
+   [quién está obligado a declarar la renta](/blog/quien-esta-obligado-a-declarar-la-renta/).
+
+Si te han subido el alquiler, comprueba antes si la subida era legal con <ArticleLink href="/blog/actualizacion-alquiler-2027-cuanto-pueden-subir/">cuánto te pueden subir el alquiler en 2027</ArticleLink>.
+
+## Preguntas frecuentes
+
+**¿Puedo aplicarla si alquilo una habitación?**
+El artículo 68.6 habla del alquiler de tu vivienda habitual y no menciona las habitaciones ni los pisos compartidos. Cómo trata la Agencia
+Tributaria esos casos lo concretará su manual de Renta 2026; mientras tanto, guarda los justificantes de lo que pagas tú.
+
+**¿La base imponible es mi sueldo bruto?**
+No. Es lo que queda tras restar las cotizaciones, los gastos deducibles y las reducciones del trabajo, más tus rentas del ahorro. Por eso alguien con
+{formatEuros(brutoTramoPleno)} brutos aún tiene la deducción completa aunque esa cifra supere los {formatEuros2(D.baseImponibleTramoPleno)}.
+
+**¿Es compatible con la deducción por alquiler de mi comunidad?**
+Son dos deducciones distintas: la estatal se resta de la cuota estatal y la autonómica, de la cuota autonómica. Cada una tiene sus requisitos, y la de
+tu comunidad puede pedir edad, ingresos o renta máxima distintos.
+
+**¿Me la aplica la empresa en la nómina?**
+No. Es una deducción de la declaración anual, y el decreto no ha cambiado el cálculo de las retenciones de la nómina. El ahorro llega al hacer la
+renta, como menos a pagar o más a devolver.

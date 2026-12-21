@@ -316,6 +316,12 @@ Revisar esta tabla cada mes con los datos nuevos de Search Console.
 | actualización del alquiler 2027, cuánto me pueden subir el alquiler | `actualizacion-alquiler-2027-cuanto-pueden-subir` | Programado (2026-12-25) |
 | modelo 721 criptomonedas quién debe presentarlo | `modelo-721-criptomonedas-quien-debe-presentarlo` | Programado (2026-12-29) |
 
+### Lote programado el 2026-12-21
+
+| Keyword | Artículo | Estado |
+|---|---|---|
+| deducción por alquiler vivienda habitual, deducción alquiler renta 2026, deducción estatal alquiler 10 % | `deduccion-alquiler-vivienda-habitual-irpf` | Programado (2027-01-01) |
+
 ## Cola de temas prioritarios (2026-10-28)
 
 Salen de un plan de 30 consultas de cola larga (sin volúmenes: orden por autocompletado, competencia y utilidad). La rutina de reposición toma **estos primero**, por este orden, antes que cualquier otro hueco. Cada artículo lleva su tabla o cálculo propio con cifras de `finance.ts` o fuente oficial verificada. **Antes de escribir uno, comprueba que `src/content/blog/` no tiene ya un artículo que lo cubra** (la revisión de calidad del 2026-10-28 quitó de aquí los que ya existen: sueldo neto y 12/14 pagas están en `sueldo-neto-de-bruto-a-neto`, los gastos de formalización de la hipoteca en `gastos-comprar-vivienda-segunda-mano` y la doble imposición de dividendos en `impuesto-dividendos-espana`).

@@ -18,6 +18,7 @@ hasAffiliateLinks: false
 draft: false
 ---
 
+import ArticleLink from '../../components/ArticleLink.astro';
 import { AYUDAS_VIVIENDA_JOVENES as A, DEDUCCION_ALQUILER_RDL_29_2026 as DED, calcularDeduccionAlquilerRDL29 } from '../../config/finance';
 import { evaluarAyudasVivienda } from '../../lib/calculos/ayudas.ts';
 import { formatEuros, formatEuros2 } from '../../components/CalculatorUI';
@@ -155,7 +156,7 @@ durante al menos la mitad del año.
 Con una base imponible de {formatEuros(baseImponibleEjemplo)} y un alquiler de 750 € al mes ({formatEuros(750 * 12)} al año), la deducción sería de
 **{formatEuros(dedEjemplo)}**. Ojo: el decreto fue **convalidado** por la Diputación Permanente del Congreso el 12 de noviembre de 2026
 (BOE-A-2026-23755). Cómo encaja con la ayuda de tu comunidad lo dirán la convocatoria y el manual de la renta: no
-lo des por hecho al hacer tus cuentas.
+lo des por hecho al hacer tus cuentas. La tabla por sueldo bruto y los casos que dejan fuera están en <ArticleLink href="/blog/deduccion-alquiler-vivienda-habitual-irpf/">deducción por alquiler en la renta: quién puede y cuánto</ArticleLink>.
 
 Y si te han avisado de una subida, comprueba antes [cuánto te pueden subir el alquiler en 2027](/blog/actualizacion-alquiler-2027-cuanto-pueden-subir/).
 
