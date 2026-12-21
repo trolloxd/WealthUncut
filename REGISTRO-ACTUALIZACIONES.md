@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-21
+- Actualizado: nada (los datos de esta rutina están al día).
+- Verificado sin cambios: BCE (2026-12-19; el BCE ya publica el del 21/12, que aún no tiene instantánea porque es lunes temprano), euro/dólar, euríbor (2026-11), cuentas (revisadas hoy, 2026-12-21), portada en producción, calendario fiscal (oficial desde el 2026-12-20).
+- Solo informar (no es de esta rutina): `mercados-edicion` VENCIDA (última edición 2026-12-18, faltan 19, 20 y 21; la rutina de mercados no ha publicado) y `cola-articulos` por vencer (4 programados).
+- Pendiente de David: `keywords-search-console`, `lssi-direccion`.
+- Estado del registro al terminar: VENCIDO (mercados-edicion), POR VENCER (cola-articulos); el resto al día.
+
 ## 2026-12-20
 - Actualizado: `calendario-fiscal`: el Calendario del contribuyente 2027 de la AEAT (actualizado el 16/12/2026) ya está publicado. Pasan de `previsto` a `oficial` el 20/01 (111 y 115, cuarto trimestre), el 01/02 (130/131 y 303, cuarto trimestre; el 30/01 es sábado), el 20/04 y el 20/07 (trimestres 1 y 2). Se añade la campaña de la Renta 2026: presentación por internet del 6/04 al 30/06/2027, domiciliación hasta el 25/06 (https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/recuerde/fechas-campana-renta-patrimonio.html). `CALENDARIO_REVISADO` = 2026-12-20; textos de la página y pruebas ajustados. `npm test` (107) y `npm run build` sin errores.
 - Verificado sin cambios: BCE (2026-12-19), euro/dólar, euríbor (2026-11), cuentas (2026-12-14), resto del registro al día.
