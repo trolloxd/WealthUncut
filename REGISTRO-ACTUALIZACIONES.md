@@ -3,6 +3,13 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-24
+- Actualizado: nada (los datos de esta rutina están al día; la instantánea del BCE del 2026-12-24 ya existía y regenerada es idéntica salvo la marca de tiempo).
+- Verificado sin cambios: BCE (2026-12-24), euro/dólar (2026-12-23), euríbor (2026-11), cuentas (2026-12-21), portada en producción, cifras fiscales, calendario fiscal.
+- Solo informar (no es de esta rutina): `cola-articulos` por vencer (3 programados; la reposición actúa con menos de 7). La edición de mercados del 2026-12-24 ya está publicada.
+- Pendiente de David: `keywords-search-console`, `lssi-direccion`.
+- Estado del registro al terminar: POR VENCER (cola-articulos); el resto al día.
+
 ## 2026-12-23
 - Actualizado: `bce-otras-series`: `src/data/mercados/2026-12-23.json` regenerado con `node scripts/datos-mercados.mjs` (BCE Data Portal; dfr 2,75 desde 2026-12-23, coincide con la subida del BCE ya recogida en la edición del 18/12; euro/dólar 1,0690 y euro/libra y euro/yen de 2026-12-22, €STR y bonos de 2026-12-21).
 - Verificado sin cambios: euríbor (2026-11), cuentas (2026-12-21), IPC, cifras fiscales, calendario fiscal, portada en producción.
