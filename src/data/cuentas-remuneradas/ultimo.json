@@ -1,14 +1,14 @@
 {
- "fecha": "2026-12-21",
- "generado": "2026-12-21T06:00:00.000Z",
- "nota": "Verificado el 11 de diciembre de 2026 cruzando dos comparadores independientes (HelpMyCash, actualizado el 10 de diciembre, y Rankia) para las cuentas. Cambios de esta actualización: Trade Republic sube al 4,07 % TAE hasta 20.000 € (2,53 % el resto); entra Kutxabank (3,10 % el primer año, 0,75 % el segundo, altas hasta el 17/01/2027); Openbank se recupera sin fecha límite publicada. Salen Raisin Cuenta Bienvenida, B100 Cuenta Save (oferta hasta el 31/12/2026) y ABANCA porque ninguno de los dos comparadores los recoge o solo lo hace uno. Bankinter Cuenta Digital (3 %) no se incluye porque su oferta caduca el 16/12/2026. Los depósitos se mantienen como en la verificación del 30 de octubre de 2026: esta vez no se ha podido recontrastar cada cifra en dos fuentes, así que no se han tocado. No hay una fuente oficial única como el BOE o la AEAT: son ofertas comerciales que cambian con frecuencia.",
+ "fecha": "2026-12-28",
+ "generado": "2026-12-28T06:00:00.000Z",
+ "nota": "Verificado el 28 de diciembre de 2026 cruzando dos comparadores independientes (HelpMyCash, actualizado el 18 de diciembre, y Rankia, actualizado el 23 de diciembre) para las cuentas. Cambios: Trade Republic mantiene el 4,07 % TAE hasta 20.000 € y el exceso pasa al 2,78 % TAE, con oferta hasta el 01/03/2027; entra Sabadell Cuenta Online (3 % TAE hasta 50.000 € el primer año). Bankinter Cuenta Digital (3 %, oferta hasta el 13/01/2027) y la promoción de ING (hasta el 31/12/2026) no se incluyen por caducar en menos de 3 semanas o ser de solo 3 meses; bunq se descarta porque las fuentes no coinciden (3,58 % frente a 3,16 %). Los depósitos se mantienen como en la verificación del 30 de octubre de 2026: las cifras de Raisin y otras fuentes de diciembre no coinciden entre sí (p. ej. SME Bank 3,80 % frente a 3,71 %), así que no se han tocado. No hay una fuente oficial única como el BOE o la AEAT: son ofertas comerciales que cambian con frecuencia.",
  "cuentas": [
   {
    "banco": "Trade Republic",
    "producto": "Cuenta Trade Republic",
    "tae": 4.07,
    "importeMaximo": 20000,
-   "duracion": "Indefinida (2,53% TAE sobre el exceso de 20.000 €)",
+   "duracion": "Hasta el 01/03/2027 (2,78% TAE sobre el exceso de 20.000 €)",
    "requisitos": "Nuevo cliente, IBAN español",
    "vinculacion": false
   },
@@ -37,6 +37,15 @@
    "importeMaximo": 100000,
    "duracion": "Primer año (0,75% TAE el segundo)",
    "requisitos": "Nuevo cliente, alta por la app (hasta el 17/01/2027); sin nómina",
+   "vinculacion": false
+  },
+  {
+   "banco": "Sabadell",
+   "producto": "Cuenta Online",
+   "tae": 3.0,
+   "importeMaximo": 50000,
+   "duracion": "Primer año",
+   "requisitos": "Nuevo cliente mayor de 18 años y residente fiscal en España, alta online; sin nómina",
    "vinculacion": false
   },
   {
