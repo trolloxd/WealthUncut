@@ -1,0 +1,204 @@
+---
+title: "Acumulación o distribución: cuánto pagas de impuestos"
+description: "Fondo o ETF de acumulación frente a distribución: cuánto IRPF pagas con cada uno y cuánto te queda con 10.000 € a 10, 20 y 30 años, con cálculo propio."
+resumen: "En un fondo o ETF de distribución tributas cada año por los dividendos que cobras, aunque los reinviertas; en uno de acumulación no pagas nada hasta que vendes. Ese impuesto adelantado deja de crecer, así que con la misma rentabilidad la acumulación suele dejar más dinero neto a largo plazo, aunque al final pague un impuesto mayor de una vez."
+pubDate: 2027-01-08
+updatedDate: 2027-01-08
+author: "Alex Serra Rodríguez"
+tags: ["impuestos", "fondos indexados", "etf"]
+categoria: "impuestos"
+sources:
+  - label: "BOE: Ley 35/2006 del IRPF, art. 25.1.a (dividendos como rendimiento del capital mobiliario) y art. 94.1 (rentas de los partícipes de instituciones de inversión colectiva)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+  - label: "Agencia Tributaria: Manual práctico de Renta 2025, gravamen de la base liquidable del ahorro"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-ahorro.html"
+  - label: "Agencia Tributaria: Manual práctico de Renta 2025, rendimientos por la participación en fondos propios de cualquier entidad (ejemplo)"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c05-rendimientos-capital-mobiliario/rendimientos-integrar-base-imponible-ahorro/rendimientos-obtenidos-participacion-fondos-propios-entidad/ejemplo.html"
+hasAffiliateLinks: false
+draft: false
+---
+
+import { calcularImpuestoAhorro, DIVIDENDOS } from '../../config/finance';
+import { formatEuros } from '../../components/CalculatorUI';
+import ArticleLink from '../../components/ArticleLink.astro';
+
+export const pct = (v) => (v * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %';
+export const inicial = 10000;
+export const bruta = 0.07;
+export const ter = 0.002;
+export const reparto = 0.02;
+export const simular = (anios, rep = reparto) => {
+  const neta = bruta - ter;
+  const acumBruto = inicial * Math.pow(1 + neta, anios);
+  const acumImpuesto = calcularImpuestoAhorro(acumBruto - inicial);
+  let valor = inicial;
+  let coste = inicial;
+  let impuestoDividendos = 0;
+  for (let i = 0; i < anios; i++) {
+    const dividendo = valor * rep;
+    const impuesto = calcularImpuestoAhorro(dividendo);
+    valor = valor * (1 + neta - rep) + dividendo - impuesto;
+    coste += dividendo - impuesto;
+    impuestoDividendos += impuesto;
+  }
+  const distImpuestoVenta = calcularImpuestoAhorro(valor - coste);
+  return {
+    acumBruto,
+    acumImpuesto,
+    acumNeto: acumBruto - acumImpuesto,
+    distBruto: valor,
+    impuestoDividendos,
+    distImpuestoVenta,
+    distNeto: valor - distImpuestoVenta,
+  };
+};
+export const r10 = simular(10);
+export const r20 = simular(20);
+export const r30 = simular(30);
+export const rep1 = simular(30, 0.01);
+export const rep3 = simular(30, 0.03);
+export const retirada = 1000;
+export const gananciaRetirada = retirada / 2;
+
+Con la misma rentabilidad, un fondo o ETF de **acumulación** suele dejarte más dinero neto que uno de **distribución**,
+porque en el de distribución pagas IRPF cada año por los dividendos que cobras y ese impuesto ya no sigue invirtiéndose. En
+nuestro ejemplo (10.000 € invertidos una vez, 7 % de rentabilidad bruta, TER del 0,2 % y un {pct(reparto)} anual repartido
+en dividendos), a 30 años y después de vender todo, la acumulación deja **{formatEuros(r30.acumNeto)}** y la distribución
+**{formatEuros(r30.distNeto)}**: unos **{formatEuros(r30.acumNeto - r30.distNeto)} de diferencia**, con exactamente la misma
+inversión. Abajo está el cálculo año a año, cómo cambia si el reparto es mayor o menor y cuándo puede tener sentido cobrar
+dividendos.
+
+## Qué diferencia hay entre acumulación y distribución
+
+Un fondo indexado o un ETF cobra los dividendos de las empresas que tiene dentro. Lo que hace después con ellos depende de
+la clase que compres:
+
+- **Acumulación** (en el nombre suele aparecer «Acc» o «Cap»): reinvierte los dividendos dentro del fondo. A ti no te llega
+  nada; el valor de cada participación sube un poco más.
+- **Distribución** (suele aparecer «Dist» o «Inc»): te paga esos dividendos en efectivo, normalmente cada trimestre,
+  semestre o año.
+
+Ojo con las letras: cada gestora usa las suyas y algunas llaman «D» a una clase de comisiones, no de distribución. El tipo
+de clase viene escrito en el documento de datos fundamentales del fondo.
+
+El índice, la cartera y el TER pueden ser idénticos en las dos versiones. Lo que cambia es **cuándo pagas impuestos**.
+
+## Cómo tributa cada uno en España
+
+- **Distribución.** Lo que te reparte el fondo o el ETF es un rendimiento del capital mobiliario (art. 25.1.a de la Ley del
+  IRPF, y art. 94.1 para las instituciones de inversión colectiva) y va a la base del ahorro **el año en que lo cobras**, lo
+  reinviertas o no. Si te lo abona una entidad española, normalmente te retiene un {pct(DIVIDENDOS.retencionEspana)} a cuenta,
+  que se regulariza en la declaración de la renta.
+- **Acumulación.** No hay nada que declarar mientras no vendes. Al reembolsar o vender, la ganancia (lo que recibes menos lo
+  que pagaste) es una ganancia patrimonial y va también a la base del ahorro.
+
+Las dos rentas tributan con la misma escala progresiva del ahorro: un tipo para los primeros euros y tipos más altos para los
+siguientes. La diferencia no está en el tipo, sino en el **momento**. Pagar antes significa que ese dinero deja de generar
+rentabilidad durante el resto de los años. Es el mismo efecto del [interés compuesto](/blog/interes-compuesto-explicado-con-ejemplos/),
+pero al revés.
+
+## El cálculo: 10.000 euros durante 10, 20 y 30 años
+
+Supuestos, iguales para las dos versiones:
+
+- 10.000 € invertidos de una vez y ninguna aportación más.
+- 7 % de rentabilidad bruta anual antes de comisiones y un TER del 0,2 %, los mismos supuestos que la tabla de
+  [qué es el TER](/blog/ter-fondo-que-es/). De esa rentabilidad, un {pct(reparto)} al año son dividendos. Las tres cifras son
+  supuestos para comparar, no una previsión.
+- En distribución, el dividendo se calcula sobre el valor de principio de año, tributa ese mismo año con la escala del ahorro
+  (suponiendo que no tienes otras rentas del ahorro) y lo que queda se reinvierte en el mismo producto, sin comisiones de
+  compra.
+- Al final se vende todo de una vez y la ganancia tributa con la escala del ahorro.
+
+<table>
+  <thead>
+    <tr><th></th><th>10 años</th><th>20 años</th><th>30 años</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Acumulación: valor antes de vender</td><td>{formatEuros(r10.acumBruto)}</td><td>{formatEuros(r20.acumBruto)}</td><td>{formatEuros(r30.acumBruto)}</td></tr>
+    <tr><td>Acumulación: IRPF al vender</td><td>{formatEuros(r10.acumImpuesto)}</td><td>{formatEuros(r20.acumImpuesto)}</td><td>{formatEuros(r30.acumImpuesto)}</td></tr>
+    <tr><td><strong>Acumulación: neto</strong></td><td><strong>{formatEuros(r10.acumNeto)}</strong></td><td><strong>{formatEuros(r20.acumNeto)}</strong></td><td><strong>{formatEuros(r30.acumNeto)}</strong></td></tr>
+    <tr><td>Distribución: IRPF pagado por los dividendos (suma de todos los años)</td><td>{formatEuros(r10.impuestoDividendos)}</td><td>{formatEuros(r20.impuestoDividendos)}</td><td>{formatEuros(r30.impuestoDividendos)}</td></tr>
+    <tr><td>Distribución: valor antes de vender</td><td>{formatEuros(r10.distBruto)}</td><td>{formatEuros(r20.distBruto)}</td><td>{formatEuros(r30.distBruto)}</td></tr>
+    <tr><td>Distribución: IRPF al vender</td><td>{formatEuros(r10.distImpuestoVenta)}</td><td>{formatEuros(r20.distImpuestoVenta)}</td><td>{formatEuros(r30.distImpuestoVenta)}</td></tr>
+    <tr><td><strong>Distribución: neto</strong></td><td><strong>{formatEuros(r10.distNeto)}</strong></td><td><strong>{formatEuros(r20.distNeto)}</strong></td><td><strong>{formatEuros(r30.distNeto)}</strong></td></tr>
+    <tr><td><strong>Diferencia a favor de la acumulación</strong></td><td>{formatEuros(r10.acumNeto - r10.distNeto)}</td><td>{formatEuros(r20.acumNeto - r20.distNeto)}</td><td>{formatEuros(r30.acumNeto - r30.distNeto)}</td></tr>
+  </tbody>
+</table>
+
+Lo llamativo es que la acumulación paga **más** impuestos en total ({formatEuros(r30.acumImpuesto)} a 30 años, frente a
+{formatEuros(r30.impuestoDividendos + r30.distImpuestoVenta)} sumando los dividendos y la venta en la distribución) y aun así
+deja más dinero. Paga más porque gana más: todo el impuesto que la distribución adelanta cada año, en la acumulación se queda
+invertido décadas. Además, al vender de golpe una ganancia grande, parte de ella cae en tramos más altos: vender poco a poco
+en varios años bajaría el impuesto final, sobre todo en la acumulación, que concentra toda la ganancia al final.
+
+## Qué pasa si el fondo reparte más o menos dividendos
+
+El efecto depende de cuánto reparta el producto. Con los mismos supuestos y 30 años:
+
+| Dividendos al año | Neto en acumulación | Neto en distribución | Diferencia |
+|---|---|---|---|
+| {pct(0.01)} | {formatEuros(rep1.acumNeto)} | {formatEuros(rep1.distNeto)} | {formatEuros(rep1.acumNeto - rep1.distNeto)} |
+| {pct(reparto)} | {formatEuros(r30.acumNeto)} | {formatEuros(r30.distNeto)} | {formatEuros(r30.acumNeto - r30.distNeto)} |
+| {pct(0.03)} | {formatEuros(rep3.acumNeto)} | {formatEuros(rep3.distNeto)} | {formatEuros(rep3.acumNeto - rep3.distNeto)} |
+
+Cuanto más reparte, más impuesto adelantas y mayor es la distancia. Por eso los productos centrados en dividendos altos
+sufren más este efecto que uno de un índice amplio. La cantidad que reparte cada fondo cambia de un año a otro y la publica
+su gestora; los porcentajes de la tabla son solo ejemplos.
+
+## Cuándo puede tener sentido cobrar dividendos
+
+La distribución no es un error: es útil si **necesitas ingresos periódicos** de tu cartera, por ejemplo en la jubilación,
+porque te llegan solos. Pero con un producto de acumulación también puedes vivir de la cartera vendiendo una parte cada cierto
+tiempo, y fiscalmente suele salir mejor:
+
+- Si cobras {formatEuros(retirada)} de dividendos, tributan los {formatEuros(retirada)} enteros.
+- Si vendes {formatEuros(retirada)} de participaciones que han doblado su valor desde que las compraste, la mitad es lo que
+  pagaste y la otra mitad ganancia: solo tributan {formatEuros(gananciaRetirada)}. Con el primer tramo del ahorro, serían
+  {formatEuros(calcularImpuestoAhorro(gananciaRetirada))} de IRPF frente a {formatEuros(calcularImpuestoAhorro(retirada))}.
+
+Además, tú decides cuándo y cuánto vendes, y puedes repartirlo entre años para no subir de tramo. Con dividendos, el calendario
+lo pone la gestora.
+
+## Fondos indexados, ETF y traspasos
+
+Todos los fondos que recoge nuestro [comparador de fondos indexados](/herramientas/comparador-fondos-indexados/) son de
+acumulación (los del MSCI World, con su coste
+en euros, están en <ArticleLink href="/blog/fondo-indexado-msci-world-comisiones/">fondos indexados del MSCI World: comisiones y coste</ArticleLink>).
+Con ellos tienes además el traspaso: puedes cambiar de fondo sin tributar, algo que la ley no permite con los ETF. En los ETF
+hay versiones de los dos tipos, así que conviene mirar la clase antes de comprar. La comparación completa entre ambos está en
+[fondo indexado o ETF](/blog/fondo-indexado-vs-etf-diferencias/).
+
+## Lo que no incluye este cálculo
+
+- **Impuestos dentro del fondo.** Los países de las empresas retienen parte de los dividendos antes de que lleguen al fondo.
+  Eso le pasa igual a la versión de acumulación y a la de distribución, así que no cambia la comparación y no lo hemos incluido.
+- **Otras rentas del ahorro.** Si ya tienes intereses o ganancias ese año, los dividendos pueden caer en un tramo más alto y la
+  ventaja de la acumulación crece. Puedes calcular tu caso con la
+  [calculadora del impuesto de los dividendos](/herramientas/calculadora-impuesto-dividendos/).
+- **Pérdidas.** Si vendes con pérdidas, se pueden compensar con ganancias y, con límites, con dividendos e intereses. Lo
+  explicamos en [cómo tributan los dividendos](/blog/impuesto-dividendos-espana/) y en
+  [cómo tributan los fondos de inversión](/blog/como-tributan-los-fondos-de-inversion-en-espana/).
+- **Comisiones de compra.** Reinvertir dividendos en un ETF suele costar una comisión por operación, que aquí no se ha restado y
+  empeoraría algo más la distribución.
+
+Es un ejemplo con supuestos fijos para entender el mecanismo, no una previsión ni una recomendación de producto.
+
+## Preguntas frecuentes
+
+**¿Qué es mejor, acumulación o distribución?**
+Con la misma rentabilidad y sin necesidad de ingresos periódicos, la acumulación suele dejar más dinero neto porque aplaza el
+impuesto. La distribución tiene sentido si quieres cobrar rentas sin vender, sabiendo que tributas cada año por ellas.
+
+**¿Tengo que declarar los dividendos de un ETF de distribución aunque los reinvierta?**
+Sí. Tributan el año en que se cobran, en la base del ahorro, con independencia de lo que hagas después con el dinero. Lo que
+reinviertes pasa a ser el precio de compra de las nuevas participaciones.
+
+**¿Un fondo de acumulación no paga nunca por los dividendos?**
+Sí paga, pero al vender: los dividendos reinvertidos forman parte del valor del fondo y, por tanto, de la ganancia que tributa
+cuando reembolsas. Lo que evita es pagar cada año.
+
+**¿Se puede traspasar de un fondo de distribución a uno de acumulación sin pagar impuestos?**
+Si los dos son fondos de inversión (no ETF) y el traspaso se hace entre entidades sin que el dinero pase por tu cuenta, sí: el
+traspaso no tributa sea cual sea la clase. Los dividendos ya cobrados antes del traspaso tributan igualmente el año en que los
+recibiste.

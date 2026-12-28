@@ -22,6 +22,7 @@ import TramosAhorroTabla from '../../components/TramosAhorroTabla.astro';
 import { calcularDividendos } from '../../components/DividendTaxCalculator';
 import { formatEuros } from '../../components/CalculatorUI';
 import { DIVIDENDOS } from '../../config/finance';
+import ArticleLink from '../../components/ArticleLink.astro';
 
 export const soloEs = calcularDividendos({ dividendosEspana: 1000, dividendosExtranjero: 0, retencionOrigenPct: 0, otrasRentasAhorro: 0 });
 export const altas = calcularDividendos({ dividendosEspana: 1000, dividendosExtranjero: 0, retencionOrigenPct: 0, otrasRentasAhorro: 20000 });
@@ -96,6 +97,8 @@ Esta es la diferencia que más importa para un inversor a largo plazo:
   te llega nada, así que no tributas por ellos hasta que vendes (y entonces tributa la ganancia total).
 - En un **producto de distribución** (por ejemplo, muchos ETF o fondos de dividendos) cobras los
   dividendos y tributas por ellos cada año, aunque los reinviertas.
+
+Cuánto dinero supone esa diferencia a 10, 20 y 30 años, con un ejemplo calculado, está en <ArticleLink href="/blog/acumulacion-o-distribucion-impuestos/">acumulación o distribución: cuánto pagas de impuestos</ArticleLink>.
 
 Los fondos de inversión españoles, además, permiten traspasar a otro fondo sin tributar en ese momento.
 Lo desarrollamos en [cómo tributan los fondos de inversión](/blog/como-tributan-los-fondos-de-inversion-en-espana/)

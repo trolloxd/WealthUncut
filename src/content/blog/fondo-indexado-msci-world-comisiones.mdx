@@ -1,0 +1,180 @@
+---
+title: "Fondo indexado MSCI World: comisiones y coste en euros"
+description: "Los fondos indexados al MSCI World que se pueden traspasar en España, su TER y cuánto cuesta en euros cada comisión con 150 € al mes a 20 y 30 años."
+resumen: "En España hay varios fondos indexados al MSCI World que se pueden traspasar sin pagar impuestos, y casi todo lo que los separa es la comisión (TER). Con aportaciones de 150 € al mes durante 30 años, unas décimas de TER suponen cientos o miles de euros al final; abajo está el cálculo con el TER de cada fondo del comparador."
+pubDate: 2027-01-05
+updatedDate: 2027-01-05
+author: "Alex Serra Rodríguez"
+tags: ["fondos indexados", "interés compuesto", "calculadoras"]
+categoria: "fondos-indexados"
+sources:
+  - label: "Finect: Fidelity MSCI World Index Fund EUR P Acc (IE00BYX5NX33), gastos corrientes e índice de referencia"
+    url: "https://www.finect.com/fondos-inversion/IE00BYX5NX33-Fidelity_msci_world_index_p_acc_eur"
+  - label: "BOE: Ley 35/2006 del IRPF, art. 94 (traspasos entre fondos sin tributar; excluye los fondos cotizados)"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+  - label: "Agencia Tributaria: Manual práctico de Renta 2025, gravamen de la base liquidable del ahorro"
+    url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-ahorro.html"
+hasAffiliateLinks: false
+draft: false
+---
+
+import datos from '../../data/fondos-indexados/ultimo.json';
+import { calcularImpuestoAhorro } from '../../config/finance';
+import { formatEuros } from '../../components/CalculatorUI';
+
+export const fechaLarga = (f) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${f}T00:00:00Z`));
+export const pctTer = (v) => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
+export const msci = datos.fondos.filter((f) => f.indice === 'MSCI World').sort((a, b) => a.ter - b.ter);
+export const mensual = 150;
+export const bruta = 0.07;
+export const valor = (terPct, anios) => {
+  const r = Math.pow(1 + bruta - terPct / 100, 1 / 12) - 1;
+  return mensual * ((Math.pow(1 + r, anios * 12) - 1) / r);
+};
+export const aportado = (anios) => mensual * 12 * anios;
+export const neto = (terPct, anios) => valor(terPct, anios) - calcularImpuestoAhorro(valor(terPct, anios) - aportado(anios));
+export const barato = msci[0];
+export const caro = msci[msci.length - 1];
+export const terCaro = 1.5;
+export const difCaro30 = valor(barato.ter, 30) - valor(caro.ter, 30);
+export const difCaro20 = valor(barato.ter, 20) - valor(caro.ter, 20);
+
+Nuestro [comparador de fondos indexados](/herramientas/comparador-fondos-indexados/) recoge **{msci.length} fondos indexados al
+MSCI World** que se pueden contratar en España, con un TER que va del **{pctTer(barato.ter)}**
+al **{pctTer(caro.ter)}** (datos revisados el {fechaLarga(datos.fecha)}). Siguen el mismo índice, así que lo que los separa
+es sobre todo lo que cobran: con 150 € al mes durante 30 años y una rentabilidad bruta supuesta del 7 %, la diferencia entre
+el de TER más bajo y el más alto de la lista es de unos **{formatEuros(difCaro30)}** al final. Abajo tienes el cálculo fondo
+por fondo, lo que queda después de impuestos y qué más mirar además del TER. Es información, no una recomendación de compra.
+
+## Qué fondos indexados del MSCI World se pueden contratar en España
+
+El MSCI World es un índice de grandes y medianas empresas de países desarrollados, con mucho peso de Estados Unidos (en qué
+se diferencia del S&P 500 lo explicamos en [S&P 500 o MSCI World](/blog/sp500-vs-msci-world/)). Estos son los fondos que
+lo replican en nuestro comparador, ordenados de menor a mayor TER:
+
+<table>
+  <thead>
+    <tr><th>Fondo</th><th>ISIN</th><th>TER</th><th>Mínimo y clase</th></tr>
+  </thead>
+  <tbody>
+    {msci.map((f) => (
+      <tr key={f.isin}><td>{f.nombre}</td><td>{f.isin}</td><td>{pctTer(f.ter)}</td><td>{f.minimoNota}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+Las clases que recoge el comparador son de acumulación (reinvierten los dividendos dentro del fondo) y todas se pueden
+traspasar. El TER es el dato
+que publica cada gestora y lo cambian de vez en cuando: el comparador lo revisa cada mes cruzando dos fuentes, y antes de
+contratar conviene confirmarlo en el documento de datos fundamentales del propio fondo. Qué incluye exactamente esa comisión
+y por qué se resta cada día del valor liquidativo está en [qué es el TER de un fondo](/blog/ter-fondo-que-es/).
+
+## Cuánto cuesta en euros cada comisión
+
+Un TER del 0,1 % y uno del 0,3 % parecen casi lo mismo. La forma de verlo es pasarlo a euros. Supuestos del ejemplo, los
+mismos que usamos en el resto del sitio: **150 € al mes**, aportados a final de mes, **7 % de rentabilidad bruta anual** antes
+de comisiones y el TER de cada fondo restado de esa rentabilidad. El 7 % es un supuesto para comparar, no una previsión: el
+índice puede rendir más, menos o caer varios años seguidos. Lo único que cambia de una fila a otra es la comisión.
+
+<table>
+  <thead>
+    <tr><th>Fondo</th><th>TER</th><th>Valor a 20 años</th><th>Valor a 30 años</th><th>Diferencia con el de TER más bajo (30 años)</th></tr>
+  </thead>
+  <tbody>
+    {msci.map((f) => (
+      <tr key={f.isin}><td>{f.nombre}</td><td>{pctTer(f.ter)}</td><td>{formatEuros(valor(f.ter, 20))}</td><td>{formatEuros(valor(f.ter, 30))}</td><td>{f.isin === barato.isin ? '0 €' : '−' + formatEuros(valor(barato.ter, 30) - valor(f.ter, 30))}</td></tr>
+    ))}
+    <tr><td>Fondo de ejemplo con comisión alta</td><td>{pctTer(terCaro)}</td><td>{formatEuros(valor(terCaro, 20))}</td><td>{formatEuros(valor(terCaro, 30))}</td><td>−{formatEuros(valor(barato.ter, 30) - valor(terCaro, 30))}</td></tr>
+  </tbody>
+</table>
+
+En ambos casos has aportado lo mismo: {formatEuros(aportado(20))} en 20 años y {formatEuros(aportado(30))} en 30. Tres
+lecturas de la tabla:
+
+- **Entre fondos indexados del mismo índice, la diferencia existe pero es moderada.** A 20 años, pasar del TER más bajo al más
+  alto de la lista cuesta unos {formatEuros(difCaro20)}; a 30 años, unos {formatEuros(difCaro30)}. Crece con el tiempo porque
+  lo que no pagas en comisiones también genera rentabilidad.
+- **El salto grande está frente a un fondo caro.** La última fila (un fondo cualquiera con un TER del {pctTer(terCaro)}, puesto solo
+  para comparar) deja decenas de miles de euros por el camino con las mismas aportaciones.
+- **El orden de magnitud importa más que el segundo decimal.** Elegir un fondo indexado frente a uno caro pesa mucho más que
+  elegir entre dos indexados con TER parecido.
+
+Puedes repetir el cálculo con tu aportación, tu plazo y otra rentabilidad en la calculadora de
+[rentabilidad neta de un fondo indexado](/blog/rentabilidad-neta-fondo-indexado/), o comparar fondos concretos en
+[Carteras](/carteras/).
+
+## Cuánto queda después de impuestos
+
+Mientras no vendes, un fondo de acumulación no paga IRPF. Cuando reembolsas, la ganancia (lo que recibes menos lo que
+aportaste) tributa en la base del ahorro con los tramos progresivos del IRPF. Si en el ejemplo vendieras todo de una vez a
+los 30 años, sin otras rentas del ahorro ese año:
+
+<table>
+  <thead>
+    <tr><th>Fondo</th><th>Valor a 30 años</th><th>IRPF al vender todo</th><th>Neto</th></tr>
+  </thead>
+  <tbody>
+    {msci.map((f) => (
+      <tr key={f.isin}><td>{f.nombre}</td><td>{formatEuros(valor(f.ter, 30))}</td><td>{formatEuros(calcularImpuestoAhorro(valor(f.ter, 30) - aportado(30)))}</td><td>{formatEuros(neto(f.ter, 30))}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+Después de impuestos la distancia entre fondos se estrecha un poco (Hacienda se lleva una parte de la ganancia extra), pero
+no desaparece: entre el de TER más bajo y el más alto quedan unos {formatEuros(neto(barato.ter, 30) - neto(caro.ter, 30))}
+netos. Vender poco a poco a lo largo de varios años suele bajar el impuesto, porque cada año empiezas de nuevo por el primer
+tramo. Cómo funciona el cálculo, el método FIFO y la retención al reembolsar está en
+[cómo tributan los fondos de inversión](/blog/como-tributan-los-fondos-de-inversion-en-espana/), y puedes probar tu caso en la
+[calculadora de impuestos al vender un fondo](/herramientas/calculadora-impuestos-venta-fondos/).
+
+## Qué más mirar además del TER
+
+El TER es lo más fácil de comparar, pero no lo único que decide cuánto te queda:
+
+- **La diferencia de seguimiento.** Es lo que de verdad se separa el fondo de su índice en un año: incluye el TER, pero también
+  costes de compraventa, impuestos sobre dividendos dentro del fondo y pequeños ingresos (por ejemplo, por préstamo de
+  valores). Dos fondos con el mismo TER pueden seguir el índice algo distinto. Se ve comparando su rentabilidad anual con la
+  del índice en la ficha del fondo.
+- **La clase y el mínimo.** Un mismo fondo tiene varias clases con comisiones distintas. Algunas tienen mínimos altos que
+  ciertas plataformas eliminan por acuerdos con la gestora: es lo que pasa con una de las clases de la tabla.
+- **Lo que cobra la plataforma.** Aparte del TER, algunos bancos o brokers cobran custodia o comisiones por fondos concretos.
+  Un fondo barato en una plataforma cara puede salir peor que uno algo más caro sin custodia.
+- **La divisa.** Las empresas del índice cotizan en dólares, yenes, libras… aunque compres el fondo en euros. Los movimientos
+  del euro te afectan; las versiones cubiertas de divisa existen, con su coste (lo explicamos en el
+  [glosario](/glosario/euro-hedged/)).
+
+## Fondo indexado o ETF del MSCI World: la diferencia fiscal
+
+Existen ETF que replican el mismo índice, a veces con TER todavía más bajo. La diferencia para un inversor en España es
+fiscal: la Ley del IRPF (art. 94) permite pasar el dinero de un fondo de inversión a otro sin tributar en ese momento, el
+**traspaso**, y excluye expresamente de esa regla a los fondos cotizados. Con un ETF, cada vez que vendes para cambiar de
+producto pagas el impuesto de la ganancia acumulada. Con un fondo indexado, si mañana aparece uno más barato del mismo índice
+puedes cambiarte sin pasar por Hacienda: el nuevo fondo conserva la fecha y el valor de compra del anterior. En
+[fondo indexado o ETF](/blog/fondo-indexado-vs-etf-diferencias/) están las cuentas completas y en el
+[comparador de fondo indexado frente a ETF](/herramientas/comparador-fondo-indexado-vs-etf/) puedes ponerles tus números.
+
+Para fondos extranjeros (todos los de la tabla son irlandeses o luxemburgueses) el traspaso funciona igual siempre que el
+fondo esté inscrito en la CNMV para comercializarse en España y la operación se haga a través de una entidad que lo gestione
+como traspaso: si el dinero pasa por tu cuenta, deja de ser un traspaso y tributa.
+
+## Preguntas frecuentes
+
+**¿Cuál es el fondo indexado MSCI World con menos comisión?**
+En nuestro comparador, revisado el {fechaLarga(datos.fecha)}, el de TER más bajo es el {barato.nombre}, con un
+{pctTer(barato.ter)}. El TER cambia con el tiempo y no es el único coste (mira también la diferencia de seguimiento y lo que
+cobra tu plataforma).
+
+**¿Merece la pena traspasar a un fondo MSCI World con menos comisión?**
+El traspaso no tributa, así que, si tu plataforma no cobra por hacerlo, el cálculo es la diferencia de TER sobre tu saldo
+cada año. Con 20.000 € invertidos, 0,1 puntos menos de TER son unos 20 € al año
+que se quedan en el fondo y siguen rindiendo.
+
+**¿Tributo por los dividendos de las empresas del MSCI World?**
+En un fondo de acumulación, no hasta que vendes: los dividendos se reinvierten dentro y solo tributas por la ganancia al
+reembolsar. En un producto de distribución sí tributas cada año por lo que cobras. La diferencia está explicada en
+[cómo tributan los dividendos](/blog/impuesto-dividendos-espana/).
+
+**¿Un fondo MSCI World es suficiente para diversificar?**
+Reparte el dinero entre muchas empresas y países desarrollados, pero deja fuera los mercados emergentes y las empresas
+pequeñas, y tiene mucho peso de Estados Unidos. Cómo combinarlo con otros fondos está en
+[cómo montar una cartera de fondos indexados](/blog/como-montar-cartera-fondos-indexados/).

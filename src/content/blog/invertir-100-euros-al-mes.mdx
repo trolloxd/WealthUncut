@@ -18,6 +18,7 @@ draft: false
 
 import { simular } from '../../components/IndexFundCalculator';
 import { formatEuros } from '../../components/CalculatorUI';
+import ArticleLink from '../../components/ArticleLink.astro';
 
 export const base = { aportacionInicial: 0, rentabilidadBrutaAnual: 7, terAnual: 0.2, comisionBrokerAnual: 0 };
 export const por = (mensual, anios, rent = 7) => simular({ ...base, aportacionMensual: mensual, anios, rentabilidadBrutaAnual: rent });
@@ -94,7 +95,7 @@ Cambia la aportación, los años, la rentabilidad y el TER en el
 varios fondos en [Carteras](/carteras/). Si aún no sabes cuánto puedes destinar cada mes, prueba la calculadora de
 [cuánto ahorrar al mes](/herramientas/cuanto-ahorrar-al-mes/).
 
-**Para seguir:** Los [tramos del IRPF del ahorro](/blog/tramos-irpf-ahorro/) tienen su propia guía, con la tabla de tipos y más ejemplos calculados. Para ver cuánto pagarías al vender, la [calculadora de impuestos al vender fondos](/herramientas/calculadora-impuestos-venta-fondos/) usa tus compras reales y aplica el FIFO. Para ver el efecto en euros, la [calculadora de inflación](/herramientas/calculadora-inflacion/) muestra cuánto poder de compra pierde un dinero parado. Para mirar fondos concretos con su TER, su índice y su ISIN, usa el [comparador de fondos indexados](/herramientas/comparador-fondos-indexados/).
+**Para seguir:** Los [tramos del IRPF del ahorro](/blog/tramos-irpf-ahorro/) tienen su propia guía, con la tabla de tipos y más ejemplos calculados. Para ver cuánto pagarías al vender, la [calculadora de impuestos al vender fondos](/herramientas/calculadora-impuestos-venta-fondos/) usa tus compras reales y aplica el FIFO. Para ver el efecto en euros, la [calculadora de inflación](/herramientas/calculadora-inflacion/) muestra cuánto poder de compra pierde un dinero parado. Para mirar fondos concretos con su TER, su índice y su ISIN, usa el [comparador de fondos indexados](/herramientas/comparador-fondos-indexados/); la diferencia en euros entre los fondos del MSCI World está en <ArticleLink href="/blog/fondo-indexado-msci-world-comisiones/">fondos indexados del MSCI World: comisiones y coste</ArticleLink>.
 
 ## Preguntas frecuentes
 
