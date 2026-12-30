@@ -1,0 +1,59 @@
+---
+title: "El euro baja a 1,0662 dólares con el BCE en el 2,75%"
+description: "El euro cerró ayer a 1,0662 dólares según el BCE y el tipo de depósito sigue en el 2,75%. Qué dicen los datos oficiales y cómo afectan a tu hipoteca."
+pubDate: 2026-12-30
+author: "Alex Serra Rodríguez"
+tags: ["mercados", "bce", "euribor", "tipos-de-interes", "euro-dolar"]
+sources:
+  - label: "BCE: tipos de interés oficiales (serie del tipo de depósito)"
+    url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+  - label: "BCE: tipos de cambio de referencia del euro frente al dólar"
+    url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+  - label: "BCE: calendario de reuniones de política monetaria"
+    url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  - label: "BOE: tipos oficiales de referencia del mercado hipotecario (euríbor a un año, noviembre de 2026)"
+    url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25354"
+---
+
+import datos from '../../data/mercados/2026-12-30.json';
+import MarketSnapshot from '../../components/MarketSnapshot.astro';
+import MarketChart from '../../components/MarketChart.astro';
+
+El tipo de depósito del Banco Central Europeo (BCE) sigue en el 2,75% y el euro cerró ayer, según el tipo de referencia del BCE, a 1,0662 dólares, su nivel más bajo de la última semana con dato. Esta edición se limita a datos oficiales: no recogemos cierres de bolsa de ayer porque no hemos podido contrastarlos con dos fuentes.
+
+## Lo más importante en 30 segundos
+
+- **BCE**: el tipo de depósito está en el 2,75%, el nivel vigente desde el 23 de diciembre de 2026.
+- **Euro/dólar**: el BCE fijó el euro en 1,0662 dólares el 29 de diciembre, frente a 1,0677 el 28 y 1,0695 el 24.
+- **Deuda**: el 28 de diciembre, la rentabilidad del bono a 10 años de la zona euro (curva AAA) fue del 3,31% y la del bono a 2 años, del 3,00%.
+- **Euríbor**: el valor oficial a un año de noviembre, publicado en el BOE, fue del 3,314%.
+
+## Euro y dólar: un movimiento pequeño
+
+El euro cedió algo frente al dólar en los últimos días con dato: de 1,0695 el 24 de diciembre a 1,0662 el 29, una bajada de 0,0033 dólares. Frente a la libra, el BCE fijó 0,8342 libras por euro el 29 de diciembre, y frente al yen, 173,57 yenes.
+
+Con estas cifras no se puede atribuir el movimiento a una causa concreta, y en los días entre Navidad y Fin de Año el volumen de operaciones suele ser menor, así que las variaciones dicen poco por sí solas.
+
+### A qué te afecta
+
+Si inviertes en fondos indexados globales, parte de tu cartera está en dólares: cuando el euro baja frente al dólar, el valor en euros de esa parte sube, y al revés. Unos días no cambian una estrategia a largo plazo. Si quieres ver cuánto pesan los costes y no solo el cambio, mira la guía sobre [rentabilidad neta de un fondo indexado](/blog/rentabilidad-neta-fondo-indexado/).
+
+## Tipos y deuda: el 2,75% ya en vigor
+
+El tipo de depósito es lo que el BCE paga a los bancos por dejarle dinero y es la referencia que más influye en el resto de tipos de la zona euro. El €STR, el tipo a muy corto plazo del mercado, fue del 2,705% el 28 de diciembre, ya con el nuevo tipo en vigor.
+
+La rentabilidad del bono a 10 años subió del 3,28% del 22 de diciembre al 3,31% del 28. Cuando la rentabilidad de la deuda sube, los bonos ya emitidos valen menos, y los tipos de los préstamos nuevos tienden a seguirla, aunque no de forma automática.
+
+### A qué te afecta
+
+Si tienes una hipoteca variable, la cuota depende del euríbor a un año, que en noviembre tuvo un valor oficial del 3,314%. El valor de diciembre lo publicará el BOE a principios de enero. Para estimar el efecto en tu próxima revisión, mira la guía sobre [cuánto sube la hipoteca en la revisión del euríbor](/blog/revision-hipoteca-euribor-cuanto-sube/).
+
+<MarketSnapshot datos={datos} />
+
+<MarketChart datos={datos} serie="eurusd" titulo="Euro/dólar, tipo de referencia del BCE" ultimas={90} />
+
+## Qué vigilar hoy
+
+No hemos podido verificar la agenda de datos de hoy con fuentes oficiales, así que no damos horas. Lo confirmado:
+
+- **Principios de enero**: el BOE publicará el valor oficial del euríbor de diciembre.
