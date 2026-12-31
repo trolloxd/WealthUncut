@@ -3,6 +3,14 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2026-12-31
+- Actualizado: nada (el BCE ya tenía la instantánea de hoy y no había nada vencido que pudiera corregirse).
+- Verificado sin cambios: BCE, euro/dólar, euríbor (2026-11), cuentas (2026-12-28), portada en producción, IPC, cifras fiscales, calendario fiscal.
+- Solo informar (no es de esta rutina): `cola-articulos` por vencer (3 programados; la reposición actúa con menos de 7).
+- Próximos 14 días: mercados-edicion, euríbor de enero (desde 2027-01-04), cuentas y ofertas con fecha, histórico, newsletter.
+- Pendiente de David: `keywords-search-console`, `lssi-direccion`.
+- Estado del registro al terminar: POR VENCER (cola-articulos); el resto al día.
+
 ## 2026-12-30
 - Actualizado: nada (la instantánea del BCE de 2026-12-30 ya estaba publicada; dfr 2,75).
 - Verificado sin cambios: BCE, euríbor (2026-11), cuentas (2026-12-28), portada en producción, IPC, cifras fiscales, calendario fiscal.
