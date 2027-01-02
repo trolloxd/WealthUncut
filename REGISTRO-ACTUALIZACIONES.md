@@ -3,6 +3,14 @@
 Lo escribe la rutina diaria de actualización (`ACTUALIZACION-PROCEDIMIENTO.md`, apartado 4), lo más nuevo arriba. Una entrada por día:
 qué se actualizó (con fuente y commit), qué se verificó sin cambios, qué no pudo verificarse y qué queda para David.
 
+## 2027-01-02
+- Actualizado: `bce-otras-series`: instantánea `src/data/mercados/2027-01-02.json` con `node scripts/datos-mercados.mjs` (BCE Data Portal; dfr 2,75 de 2027-01-02, euro/dólar 1,0585 y euro/libra 0,833 de 2026-12-31, €STR de 2026-12-30, bonos de 2026-12-29).
+- Verificado sin cambios: comprobador de frescura OK (BCE, euríbor 2026-11, cuentas 2026-12-28, portada).
+- Solo informar (no es de esta rutina): `cola-articulos` por vencer (2 programados; la reposición actúa con menos de 7).
+- Próximos 14 días: mercados-edicion (desde 2027-01-03), euríbor de enero (2027-01-04), cuentas (2027-01-05), newsletter (2027-01-04), fondos, carteras y modelo 720 (2027-01-15). Calendario fiscal 2027: sustituir las fechas previstas por las oficiales cuando la AEAT las publique.
+- Pendiente de David: `keywords-search-console`, `lssi-direccion`.
+- Estado del registro al terminar: POR VENCER (cola-articulos); el resto al día.
+
 ## 2027-01-01
 - Actualizado: `bce-otras-series`: instantánea `src/data/mercados/2027-01-01.json` con `node scripts/datos-mercados.mjs` (BCE Data Portal; dfr 2,75 de 2027-01-01, euro/dólar 1,0585 y euro/libra 0,833 de 2026-12-31, €STR de 2026-12-30, bonos de 2026-12-29).
 - Verificado sin cambios: euríbor (2026-11), cuentas (2026-12-28), portada en producción, IPC, cifras fiscales, calendario fiscal.
